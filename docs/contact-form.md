@@ -65,6 +65,8 @@ Or **Settings > Environments > production > Environment variables > Add variable
 
 ## Test real delivery before a release
 
+> **Pending:** real delivery has not been tested yet. The procedure below was validated only in simulation (no remote binding, example values). Run it once with the real destination address before the first release that contains the form (tracked in `odd/tasks/release-0-1-0.md`, T11).
+
 Previews never send email, and production only gets the form with a release. To check that Email Routing, the destination address, and `MAIL_FROM` work, run the Worker locally with a remote `send_email` binding: the code runs on your machine and sends one real email through your Cloudflare account ([docs](https://developers.cloudflare.com/email-service/observability/local-development/sending/)).
 
 1. Log in and build:
