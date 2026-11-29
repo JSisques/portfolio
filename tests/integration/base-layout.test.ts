@@ -29,6 +29,25 @@ function header(html: string): string {
   return html.match(/<header\b[\s\S]*?<\/header>/)?.[0] ?? "";
 }
 
+// ADR-0040: the brand is the owner's handle, JSisques: the wordmark links
+// home from the header and the "JS" mark is the favicon.
+describe("base layout brand", () => {
+  it("shows the JSisques wordmark as the home link", async () => {
+    const html = header(await render([]));
+    expect(html).toMatch(/<a\b[^>]*href="\/es\/"[^>]*>\s*JSisques\s*<\/a>/);
+  });
+
+  it("declares the SVG favicon and the touch icon", async () => {
+    const html = await render([]);
+    expect(html).toMatch(
+      /<link\b[^>]*rel="icon"[^>]*href="\/personal\/favicon\.svg"[^>]*type="image\/svg\+xml"/,
+    );
+    expect(html).toMatch(
+      /<link\b[^>]*rel="apple-touch-icon"[^>]*href="\/personal\/apple-touch-icon\.png"/,
+    );
+  });
+});
+
 describe("base layout navigation", () => {
   it("links to every declared section, labeled", async () => {
     const html = header(

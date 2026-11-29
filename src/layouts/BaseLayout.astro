@@ -42,7 +42,9 @@ const alternates = site ? alternateLinks(pathname, site.href) : [];
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <title>{title}</title>
-    <link rel="icon" href="data:," />
+    <!-- ADR-0040: the "JS" mark, personal content (ADR-0027). -->
+    <link rel="icon" href="/personal/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/personal/apple-touch-icon.png" />
     {canonical && <link rel="canonical" href={canonical} />}
     {
       alternates.map((alt) => (
@@ -72,7 +74,7 @@ const alternates = site ? alternateLinks(pathname, site.href) : [];
           href={`/${locale}/`}
           class="inline-flex min-h-11 items-center font-display text-lg font-extrabold tracking-tight text-heading hover:no-underline"
         >
-          Javier Plaza Sisqués
+          JSisques
         </a>
         <nav
           aria-label={t(locale, "navLabel")}

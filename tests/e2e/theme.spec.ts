@@ -96,6 +96,30 @@ test.describe("theme toggle", () => {
     await expect(toggle).toHaveAttribute("aria-pressed", "false");
   });
 
+  // The pressed state must be visible, not only announced: a switch track
+  // filled with the accent when the dark theme is on, empty when it is off.
+  test("shows its on and off state visually", async ({ page }) => {
+    await page.goto("/es/");
+    const toggle = page.getByRole("button", { name: "Tema oscuro" });
+    const track = toggle.locator("[data-switch-track]");
+    await expect(track).toBeVisible();
+    const accent = () =>
+      page.evaluate(() => {
+        const probe = document.createElement("div");
+        probe.style.backgroundColor = "var(--accent)";
+        document.body.appendChild(probe);
+        const color = getComputedStyle(probe).backgroundColor;
+        probe.remove();
+        return color;
+      });
+    const trackColor = () =>
+      track.evaluate((el) => getComputedStyle(el).backgroundColor);
+    await expect.poll(trackColor).toBe(await accent());
+    await toggle.click();
+    await expect(toggle).toHaveAttribute("aria-pressed", "false");
+    await expect.poll(trackColor).not.toBe(await accent());
+  });
+
   test("is labeled in the page language", async ({ page }) => {
     await page.goto("/en/");
     await expect(

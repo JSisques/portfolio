@@ -51,6 +51,10 @@ Rules:
 - A type scale with a clear weight hierarchy, defined as tokens (ADR-0017).
 - No monospace used as decoration. No uppercase labels with wide letter spacing.
 
+## Brand mark
+
+- Wordmark "JSisques" (the owner's handle) in Archivo Black as the header home link; favicon "JS" in white on a petrol square (ADR-0040).
+
 ## Identity motif
 
 **Margin notes.** Small editorial annotations next to projects and experience that link to the real decisions behind them (for example, "Why Astro: ADR-0004").
