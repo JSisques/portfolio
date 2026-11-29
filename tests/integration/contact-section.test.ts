@@ -83,6 +83,8 @@ describe("contact section", () => {
     it(`renders the privacy notice and the aria-live status region (${locale})`, async () => {
       const html = await render(locale);
       expect(html).toContain(t(locale, "contactPrivacy"));
+      // ADR-0025: the privacy notice mentions analytics.
+      expect(html).toContain(t(locale, "analyticsPrivacy"));
       expect(html).toMatch(/<p\b[^>]*aria-live="polite"/);
     });
   }

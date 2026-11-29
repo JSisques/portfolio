@@ -35,16 +35,18 @@ export function scriptHash(source: string): string {
 // its hash, no framing, no objects, no unsafe-inline or unsafe-eval.
 // Turnstile loads its script and its challenge frame from
 // challenges.cloudflare.com, so that origin is allowed by `script-src` and
-// `frame-src` (S5); Cloudflare Web Analytics is added by its own task.
+// `frame-src` (S5). Cloudflare Web Analytics (ADR-0025) loads only its beacon
+// script and reports to cloudflareinsights.com, the endpoint of the manually
+// embedded snippet (https://developers.cloudflare.com/web-analytics/faq/).
 // `upgrade-insecure-requests` is deliberately omitted: it would break the
 // http://localhost preview.
 export const contentSecurityPolicy = [
   "default-src 'self'",
-  `script-src 'self' ${scriptHash(themeScript)} https://challenges.cloudflare.com`,
+  `script-src 'self' ${scriptHash(themeScript)} https://challenges.cloudflare.com https://static.cloudflareinsights.com/beacon.min.js`,
   "style-src 'self'",
   "img-src 'self' data:",
   "font-src 'self'",
-  "connect-src 'self'",
+  "connect-src 'self' https://cloudflareinsights.com",
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",

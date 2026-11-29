@@ -40,6 +40,7 @@ describe("ui strings", () => {
       "contactSpam",
       "contactError",
       "contactPrivacy",
+      "analyticsPrivacy",
     ] as const;
     for (const locale of locales) {
       for (const key of keys) {
