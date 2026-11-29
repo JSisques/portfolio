@@ -1,0 +1,8 @@
+# Source: the owner's LinkedIn profile (2026-11-29), translated from Spanish.
+# CV-only entry (ADR-0029): it appears in the PDF, never on the site.
+locale: en
+visibility: cv
+order: 2
+degree: "Cross-Platform Application Development"
+institution: "Universidad Europea"
+period: "2018 – 2020"

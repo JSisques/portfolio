@@ -1,0 +1,13 @@
+# Source: the owner's LinkedIn profile (2026-11-29), translated from Spanish.
+locale: en
+visibility: both
+order: 1
+role: "Software Engineer"
+company: "NEXT DIGITAL"
+period: "Aug 2025 – present"
+responsibilities:
+  - "I build an operations platform used by several Spanish airports for a client in the aviation sector, with TypeScript, NestJS, GraphQL, MikroORM, PostgreSQL, BullMQ, React and AWS."
+  - "I design the modules with DDD and CQRS on an event-driven architecture and expose their data through GraphQL resolvers."
+impact:
+  - "Built the module that receives the aeronautical telegrams of departing flights and processes their load information, in production at one of the largest airports in Spain."
+  - "Built the system ground handling staff use to manage hundreds of aircraft movements on the ground every day, also at one of the largest airports in Spain."

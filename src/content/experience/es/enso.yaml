@@ -1,0 +1,13 @@
+# Source: the owner's LinkedIn profile (2026-11-29).
+locale: es
+visibility: both
+order: 2
+role: "Full Stack Engineer"
+company: "Enso"
+period: "dic. 2024 – ago. 2025"
+responsibilities:
+  - "Startup de recomendación de productos con LLMs: construí el frontend con Next.js y TypeScript y mantuve el backend en NestJS."
+  - "Ajusté los prompts de los modelos de lenguaje que generan las recomendaciones."
+  - "Modelé la base de datos con Prisma e integré Mixpanel para medir el uso de la plataforma."
+impact:
+  - "Desarrollé la web generativa del producto: recomienda productos según los intereses de cada usuario y genera su contenido en tiempo real con IA."

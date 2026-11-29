@@ -1,7 +1,7 @@
-# Placeholder until the owner provides the project narrative (AGENTS.md: no fabricated content).
+# Source: the repository description and its ADRs (2026-11-29).
 locale: es
 visibility: both
 repository: "JSisques/portfolio"
-title: "[REAL DATA]"
-summary: "[REAL DATA]"
-story: "[REAL DATA]"
+title: "jsisques.net"
+summary: "Esta web: portfolio en español e inglés, con el CV en PDF generado a partir del mismo contenido."
+story: "La construyo con Astro, TypeScript estricto y Tailwind CSS sobre Cloudflare, con TDD. Agentes de IA escriben el código siguiendo un flujo documentado, y cada decisión queda registrada como ADR en el repositorio."

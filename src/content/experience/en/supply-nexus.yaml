@@ -1,0 +1,16 @@
+# Source: the owner's LinkedIn profile (2026-11-29), translated from Spanish:
+# three junior roles at the same company (internship, part time, full time)
+# merged into one entry.
+locale: en
+visibility: both
+order: 4
+role: "Junior Developer"
+company: "Supply Nexus"
+period: "Nov 2021 – Oct 2023"
+responsibilities:
+  - "Built extensions in C# and JavaScript and PL/SQL procedures, and solved technical issues with SQL."
+  - "Provided technical support related to logistics."
+  - "Reviewed code to keep good practices, find bugs and propose improvements."
+impact:
+  - "Built user interfaces with React.js."
+  - "Wrote technical documentation that helped the team understand and maintain the code."

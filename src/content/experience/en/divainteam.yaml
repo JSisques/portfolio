@@ -1,0 +1,15 @@
+# Source: the owner's LinkedIn profile (2026-11-29), translated from Spanish.
+locale: en
+visibility: both
+order: 3
+role: "Full Stack Team Leader"
+company: "DIVAINteam SL"
+period: "Oct 2024 – Dec 2024"
+responsibilities:
+  - "Led a team of 3 developers, myself included, plus a freelancer, and set the development priorities."
+  - "Analyzed the functional and technical requirements with the business before each development."
+  - "Defined the architecture of new developments and designed their APIs with Node.js and Python."
+impact:
+  - "Took over the projects that external companies had built for the company."
+  - "Introduced Jira and Confluence to plan the work and document the processes."
+  - "Built the company's websites with React."

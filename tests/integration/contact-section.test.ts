@@ -44,7 +44,9 @@ describe("contact section", () => {
       expect(html).toMatch(
         /<a\b[^>]*href="mailto:hello@jsisques\.net"[^>]*>hello@jsisques\.net<\/a>/,
       );
-      expect(html).toMatch(/<a\b[^>]*href="\[REAL DATA\]"[^>]*>LinkedIn<\/a>/);
+      expect(html).toMatch(
+        /<a\b[^>]*href="https:\/\/www\.linkedin\.com\/in\/jsisques"[^>]*>LinkedIn<\/a>/,
+      );
       expect(html).toMatch(
         /<a\b[^>]*href="https:\/\/github\.com\/JSisques"[^>]*>github\.com\/JSisques<\/a>/,
       );
