@@ -1,0 +1,8 @@
+# Placeholder until the owner provides real studies (AGENTS.md: no fabricated content).
+# CV-only entry (ADR-0029): it appears in the PDF, never on the site.
+locale: es
+visibility: cv
+order: 1
+degree: "[REAL DATA]"
+institution: "[REAL DATA]"
+period: "[REAL DATA]"

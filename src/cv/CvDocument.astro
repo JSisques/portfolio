@@ -1,0 +1,130 @@
+---
+import "../styles/global.css";
+import type {
+  About,
+  Education,
+  Experience,
+  ProjectNarrative,
+} from "../content/schemas.js";
+import type { Locale } from "../i18n/locales.js";
+import { t } from "../i18n/ui.js";
+
+// ADR-0029: the CV document the build prints to PDF, never deployed as a
+// page. It always uses the light palette: it is meant for paper.
+interface Props {
+  locale: Locale;
+  about: About | undefined;
+  experience: Experience[];
+  projects: ProjectNarrative[];
+  education: Education[];
+}
+
+const { locale, about, experience, projects, education } = Astro.props;
+const roles = [...experience].sort((a, b) => a.order - b.order);
+const studies = [...education].sort((a, b) => a.order - b.order);
+---
+
+<!doctype html>
+<html lang={locale} data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <title>{t(locale, "cvTitle")}</title>
+  </head>
+  <body class="text-sm">
+    <main class="mx-auto max-w-3xl space-y-6 px-8 py-8">
+      <header>
+        <h1 class="font-serif text-3xl font-semibold text-heading">
+          Javier Plaza Sisqués
+        </h1>
+        <p class="mt-1">
+          <a href="https://jsisques.net" class="text-accent">jsisques.net</a>
+        </p>
+      </header>
+
+      {
+        about && (
+          <section>
+            <h2 class="font-serif text-xl font-semibold text-heading">
+              {t(locale, "aboutHeading")}
+            </h2>
+            <p class="mt-2">{about.summary}</p>
+            <p class="mt-2">{about.stack}</p>
+            <p class="mt-2">{about.workingStyle}</p>
+          </section>
+        )
+      }
+
+      {
+        roles.length > 0 && (
+          <section>
+            <h2 class="font-serif text-xl font-semibold text-heading">
+              {t(locale, "experienceHeading")}
+            </h2>
+            {roles.map((entry) => (
+              <article class="mt-4 break-inside-avoid">
+                <h3 class="font-semibold text-heading">{entry.role}</h3>
+                <p>
+                  {entry.company} · {entry.period}
+                </p>
+                <h4 class="mt-2 font-semibold">
+                  {t(locale, "responsibilitiesHeading")}
+                </h4>
+                <ul class="list-disc pl-5">
+                  {entry.responsibilities.map((item) => (
+                    <li>{item}</li>
+                  ))}
+                </ul>
+                <h4 class="mt-2 font-semibold">{t(locale, "impactHeading")}</h4>
+                <ul class="list-disc pl-5">
+                  {entry.impact.map((item) => (
+                    <li>{item}</li>
+                  ))}
+                </ul>
+              </article>
+            ))}
+          </section>
+        )
+      }
+
+      {
+        projects.length > 0 && (
+          <section>
+            <h2 class="font-serif text-xl font-semibold text-heading">
+              {t(locale, "projectsHeading")}
+            </h2>
+            {projects.map((project) => (
+              <article class="mt-4 break-inside-avoid">
+                <h3 class="font-semibold text-heading">{project.title}</h3>
+                <p>{project.summary}</p>
+                <a
+                  href={`https://github.com/${project.repository}`}
+                  class="text-accent"
+                >
+                  github.com/{project.repository}
+                </a>
+              </article>
+            ))}
+          </section>
+        )
+      }
+
+      {
+        studies.length > 0 && (
+          <section>
+            <h2 class="font-serif text-xl font-semibold text-heading">
+              {t(locale, "educationHeading")}
+            </h2>
+            {studies.map((entry) => (
+              <article class="mt-4 break-inside-avoid">
+                <h3 class="font-semibold text-heading">{entry.degree}</h3>
+                <p>
+                  {entry.institution} · {entry.period}
+                </p>
+              </article>
+            ))}
+          </section>
+        )
+      }
+    </main>
+  </body>
+</html>

@@ -1,6 +1,8 @@
 import { describe, it, expect } from "vitest";
 import {
   aboutSchema,
+  cvEntries,
+  educationSchema,
   experienceSchema,
   isVisibleOnSite,
   marginNoteSchema,
@@ -142,4 +144,48 @@ describe("siteEntries", () => {
     ];
     expect(siteEntries(entries, "es").map((e) => e.id)).toEqual(["a", "c"]);
   });
+});
+
+describe("cvEntries", () => {
+  const entry = (id: string, locale: string, visibility: string) => ({
+    id,
+    data: { locale, visibility } as {
+      locale: "es" | "en";
+      visibility: "site" | "cv" | "both";
+    },
+  });
+
+  it("keeps the CV-visible entries of one locale", () => {
+    const entries = [
+      entry("a", "es", "site"),
+      entry("b", "es", "cv"),
+      entry("c", "es", "both"),
+      entry("d", "en", "cv"),
+    ];
+    expect(cvEntries(entries, "es").map((e) => e.id)).toEqual(["b", "c"]);
+  });
+});
+
+describe("education", () => {
+  const education = {
+    locale: "es",
+    visibility: "cv",
+    order: 1,
+    degree: "[REAL DATA]",
+    institution: "[REAL DATA]",
+    period: "[REAL DATA]",
+  };
+
+  it("accepts a CV-only entry", () => {
+    expect(educationSchema.safeParse(education).success).toBe(true);
+  });
+
+  it.each(["degree", "institution", "period"])(
+    "rejects an empty %s",
+    (field) => {
+      expect(
+        educationSchema.safeParse({ ...education, [field]: "" }).success,
+      ).toBe(false);
+    },
+  );
 });

@@ -10,6 +10,10 @@ export function isVisibleOnSite(visibility: Visibility): boolean {
   return visibility !== "cv";
 }
 
+export function isVisibleOnCv(visibility: Visibility): boolean {
+  return visibility !== "site";
+}
+
 // DESIGN.md: margin notes always link to something real (an ADR, a pull
 // request, a repository), so only absolute https URLs are accepted.
 export const marginNoteSchema = z.object({
@@ -52,6 +56,16 @@ export const projectSchema = z.object({
 });
 export type ProjectNarrative = z.infer<typeof projectSchema>;
 
+// CV-only data (ADR-0029): the site has no education section.
+export const educationSchema = z.object({
+  ...entryBase,
+  order: z.number().int(),
+  degree: z.string().min(1),
+  institution: z.string().min(1),
+  period: z.string().min(1),
+});
+export type Education = z.infer<typeof educationSchema>;
+
 interface LocalizedEntry {
   data: { locale: Locale; visibility: Visibility };
 }
@@ -62,5 +76,14 @@ export function siteEntries<T extends LocalizedEntry>(
 ): T[] {
   return entries.filter(
     (e) => e.data.locale === locale && isVisibleOnSite(e.data.visibility),
+  );
+}
+
+export function cvEntries<T extends LocalizedEntry>(
+  entries: T[],
+  locale: Locale,
+): T[] {
+  return entries.filter(
+    (e) => e.data.locale === locale && isVisibleOnCv(e.data.visibility),
   );
 }
