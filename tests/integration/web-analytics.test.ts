@@ -41,7 +41,7 @@ async function render(component: unknown, props: Record<string, unknown>) {
 describe("Cloudflare Web Analytics beacon", () => {
   it("renders the beacon script with the site token", async () => {
     const html = await render(WebAnalytics, { token: "abc123" });
-    const script = html.match(/<script\b[^>]*>/)?.[0] ?? "";
+    const script = html.match(/<script\b[^>]*>/i)?.[0] ?? "";
     expect(script).toContain(`src="${BEACON}"`);
     expect(script).toContain('type="module"');
     expect(script).toContain(
