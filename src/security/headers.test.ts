@@ -53,6 +53,15 @@ describe("contentSecurityPolicy", () => {
     );
   });
 
+  it("allows the Cloudflare Web Analytics beacon and its endpoint (ADR-0025)", () => {
+    expect(contentSecurityPolicy).toContain(
+      `script-src 'self' ${scriptHash(themeScript)} https://challenges.cloudflare.com https://static.cloudflareinsights.com/beacon.min.js;`,
+    );
+    expect(contentSecurityPolicy).toContain(
+      "connect-src 'self' https://cloudflareinsights.com;",
+    );
+  });
+
   it("allows the inline theme script by its hash only", () => {
     expect(contentSecurityPolicy).toContain(
       `script-src 'self' ${scriptHash(themeScript)}`,

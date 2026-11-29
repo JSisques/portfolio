@@ -96,12 +96,23 @@ jobs:
             echo "::error::Set the TURNSTILE_SITE_KEY variable in the production environment."
             exit 1
           fi
+      # ADR-0025: Cloudflare Web Analytics loads only in production, so only
+      # this build gets the site token. Without it the site works and simply
+      # reports no analytics, so the deploy warns instead of failing.
+      - name: Check the Web Analytics token
+        env:
+          CF_WEB_ANALYTICS_TOKEN: ${{ vars.CF_WEB_ANALYTICS_TOKEN }}
+        run: |
+          if [ -z "$CF_WEB_ANALYTICS_TOKEN" ]; then
+            echo "::warning::Set the CF_WEB_ANALYTICS_TOKEN variable in the production environment to enable Cloudflare Web Analytics."
+          fi
       # ADR-0029: the build prints the CV PDFs with Chromium.
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm build
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PUBLIC_TURNSTILE_SITE_KEY: ${{ vars.TURNSTILE_SITE_KEY }}
+          PUBLIC_CF_WEB_ANALYTICS_TOKEN: ${{ vars.CF_WEB_ANALYTICS_TOKEN }}
       - name: Deploy to Cloudflare
         env:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

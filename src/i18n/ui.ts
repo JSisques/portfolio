@@ -28,6 +28,7 @@ interface UiStrings {
   contactSpam: string;
   contactError: string;
   contactPrivacy: string;
+  analyticsPrivacy: string;
   cvTitle: string;
   educationHeading: string;
 }
@@ -64,6 +65,8 @@ const es: UiStrings = {
   educationHeading: "Formación",
   contactPrivacy:
     "Al enviar este formulario compartes tu nombre, tu correo electrónico y tu mensaje. Solo se usan para responder a tu consulta: se envían por correo y no se almacenan en ningún sitio. Cloudflare Turnstile comprueba que el envío no es spam.",
+  analyticsPrivacy:
+    "Este sitio mide sus visitas con Cloudflare Web Analytics, que no usa cookies.",
 };
 
 const en: UiStrings = {
@@ -98,6 +101,8 @@ const en: UiStrings = {
   educationHeading: "Education",
   contactPrivacy:
     "When you submit this form you share your name, your email address and your message. They are only used to reply to your inquiry: they are sent by email and not stored anywhere. Cloudflare Turnstile checks that the submission is not spam.",
+  analyticsPrivacy:
+    "This site measures its visits with Cloudflare Web Analytics, which uses no cookies.",
 };
 
 export const ui: Record<Locale, UiStrings> = { es, en };

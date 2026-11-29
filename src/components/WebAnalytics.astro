@@ -1,0 +1,23 @@
+---
+// ADR-0025: Cloudflare Web Analytics, production only. The beacon renders
+// only when a site token is given; only the production deploy sets one, so
+// previews, local builds, and the container image report nothing.
+// `type="module"` keeps it out of browsers too old to run it (Cloudflare FAQ).
+interface Props {
+  token?: string | undefined;
+}
+
+const { token } = Astro.props;
+const beacon = token ? JSON.stringify({ token }) : undefined;
+---
+
+{
+  beacon && (
+    <script
+      is:inline
+      type="module"
+      src="https://static.cloudflareinsights.com/beacon.min.js"
+      data-cf-beacon={beacon}
+    />
+  )
+}

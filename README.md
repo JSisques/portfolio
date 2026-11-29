@@ -80,6 +80,16 @@ Production needs a one-time setup by the owner (Email Routing, a verified destin
 
 Previews and local builds use Cloudflare's public Turnstile test keys. For `pnpm dev`, put `TURNSTILE_SECRET_KEY=1x0000000000000000000000000000000AA` in `.dev.vars` (ignored by git).
 
+### Web analytics
+
+Cloudflare Web Analytics runs in production only (ADR-0025). The beacon is added to every page only when the build gets `PUBLIC_CF_WEB_ANALYTICS_TOKEN`, which only the production deploy sets, so previews, local builds, and the container image report nothing. To enable it, the owner adds the site `jsisques.net` in Cloudflare (Web Analytics > Add a site) and, in Manage site, changes the automatic setup to **Enable with JS Snippet installation**: the domain is proxied through Cloudflare, so the default automatic injection would add a second beacon (https://developers.cloudflare.com/web-analytics/get-started/). Then the owner copies the token from the snippet and sets it as a variable of the `production` GitHub environment:
+
+```sh
+gh variable set CF_WEB_ANALYTICS_TOKEN --env production --repo JSisques/portfolio --body "<token>"
+```
+
+Without the variable the deploy warns and the site ships without analytics. The CSP allows the beacon script and its `cloudflareinsights.com` endpoint (ADR-0033).
+
 ### Container image
 
 Every push to `main` publishes a container image of the complete site to GHCR as `sha-<full commit>`, and every release tag as `<version>` (ADR-0013). The image runs the Node build target (`BUILD_TARGET=node pnpm build`), applies the same security headers, and takes all its configuration, SMTP and Turnstile included, from environment variables. The pull request job `Container` builds the image and tests a running container. Usage and variables: [docs/container.md](docs/container.md).
