@@ -9,6 +9,8 @@ import { t } from "../i18n/ui.js";
 // portrait, set on the warm surface, next to the name at poster scale. The
 // contact action is the only accent-filled element. Without a portrait the
 // slot is labeled as a placeholder, never filled with a generated image.
+// On desktop the hero fills the first screen: the text is centered next to
+// the photo, whose height is capped so nothing falls below the fold.
 interface Props {
   locale: Locale;
   headline?: string | undefined;
@@ -18,8 +20,10 @@ interface Props {
 const { locale, headline, photo } = Astro.props;
 ---
 
-<div class="grid gap-10 pt-6 sm:pt-10 lg:grid-cols-12 lg:items-end lg:gap-12">
-  <div class="lg:col-span-7 lg:pb-6">
+<div
+  class="grid gap-10 pt-6 sm:pt-10 lg:min-h-hero lg:grid-cols-12 lg:items-center lg:gap-12 lg:pt-0"
+>
+  <div class="lg:col-span-7">
     <h1
       class="text-6xl leading-none font-black tracking-tighter sm:text-8xl xl:text-9xl"
     >
@@ -58,12 +62,12 @@ const { locale, headline, photo } = Astro.props;
           sizes="(min-width: 1024px) 40vw, 28rem"
           loading="eager"
           fetchpriority="high"
-          class="aspect-4/5 max-h-svh w-full rounded-md bg-surface object-contain object-bottom"
+          class="aspect-4/5 w-full rounded-md bg-surface object-contain object-bottom lg:max-h-hero"
         />
       ) : (
         <div
           data-photo-placeholder
-          class="flex aspect-4/5 max-h-svh w-full items-center justify-center rounded-md bg-surface text-sm font-semibold"
+          class="flex aspect-4/5 w-full items-center justify-center rounded-md bg-surface text-sm font-semibold lg:max-h-hero"
         >
           [FOTO]
         </div>

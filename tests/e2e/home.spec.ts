@@ -52,6 +52,33 @@ test.describe("home page", () => {
     await expect(page.locator("html")).toHaveAttribute("lang", "es");
   });
 
+  // The hero fits the first screen on desktop: the name, the headline, and
+  // both actions are in view without scrolling, centered next to the photo.
+  for (const viewport of [
+    { width: 1440, height: 900 },
+    { width: 1855, height: 900 },
+  ]) {
+    test(`hero fits the first screen at ${viewport.width}x${viewport.height}`, async ({
+      page,
+    }) => {
+      await page.setViewportSize(viewport);
+      await page.goto("/es/");
+      for (const name of ["Escríbeme", "Descargar CV (PDF)"]) {
+        const box = await page
+          .getByRole("link", { name, exact: true })
+          .boundingBox();
+        expect(box, `${name} is not rendered`).not.toBeNull();
+        expect(box!.y + box!.height).toBeLessThanOrEqual(viewport.height);
+      }
+      const photo = await page
+        .locator("[data-photo-placeholder], main picture img")
+        .first()
+        .boundingBox();
+      expect(photo).not.toBeNull();
+      expect(photo!.y + photo!.height).toBeLessThanOrEqual(viewport.height);
+    });
+  }
+
   test("has no horizontal overflow at 320px", async ({ page }) => {
     await page.setViewportSize(MOBILE_VIEWPORT);
     await page.goto("/es/");

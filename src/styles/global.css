@@ -126,6 +126,17 @@
   }
 }
 
+/* Hero height on desktop: the first screen minus the header and the page
+   top padding, so the name, the actions, and the photo fit without
+   scrolling at any width. */
+@utility max-h-hero {
+  max-height: calc(100svh - --spacing(32));
+}
+
+@utility min-h-hero {
+  min-height: calc(100svh - --spacing(32));
+}
+
 /* ADR-0039 full width: side margins instead of a centered maximum width. */
 @utility page-gutter {
   padding-inline: --spacing(5);
