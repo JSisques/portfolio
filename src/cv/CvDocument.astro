@@ -33,7 +33,7 @@ const studies = [...education].sort((a, b) => a.order - b.order);
   <body class="text-sm">
     <main class="mx-auto max-w-3xl space-y-6 px-8 py-8">
       <header>
-        <h1 class="font-serif text-3xl font-semibold text-heading">
+        <h1 class="font-display text-3xl font-semibold text-heading">
           Javier Plaza Sisqués
         </h1>
         <p class="mt-1">
@@ -44,7 +44,7 @@ const studies = [...education].sort((a, b) => a.order - b.order);
       {
         about && (
           <section>
-            <h2 class="font-serif text-xl font-semibold text-heading">
+            <h2 class="font-display text-xl font-semibold text-heading">
               {t(locale, "aboutHeading")}
             </h2>
             <p class="mt-2">{about.summary}</p>
@@ -57,7 +57,7 @@ const studies = [...education].sort((a, b) => a.order - b.order);
       {
         roles.length > 0 && (
           <section>
-            <h2 class="font-serif text-xl font-semibold text-heading">
+            <h2 class="font-display text-xl font-semibold text-heading">
               {t(locale, "experienceHeading")}
             </h2>
             {roles.map((entry) => (
@@ -89,7 +89,7 @@ const studies = [...education].sort((a, b) => a.order - b.order);
       {
         projects.length > 0 && (
           <section>
-            <h2 class="font-serif text-xl font-semibold text-heading">
+            <h2 class="font-display text-xl font-semibold text-heading">
               {t(locale, "projectsHeading")}
             </h2>
             {projects.map((project) => (
@@ -111,7 +111,7 @@ const studies = [...education].sort((a, b) => a.order - b.order);
       {
         studies.length > 0 && (
           <section>
-            <h2 class="font-serif text-xl font-semibold text-heading">
+            <h2 class="font-display text-xl font-semibold text-heading">
               {t(locale, "educationHeading")}
             </h2>
             {studies.map((entry) => (

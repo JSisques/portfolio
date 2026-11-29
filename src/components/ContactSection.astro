@@ -18,106 +18,117 @@ const siteKey =
 ---
 
 <!--
-  DESIGN.md RHYTHM 2: contact is the closing action and breaks the shared
-  section grid: direct links on the left, the form on the right.
+  DESIGN.md (ADR-0038): contact is the closing action and the single
+  full-bleed accent block. Text, links, and focus rings use the on-accent
+  color; the form fields keep the page background for legibility.
 -->
 <section
   id="contact"
   aria-labelledby="contact-heading"
-  class="border-t border-rule pt-12 lg:grid lg:grid-cols-2 lg:gap-x-16 lg:pt-16"
+  data-on-accent
+  class="bg-accent text-on-accent"
 >
-  <div>
-    <h2 id="contact-heading" class="text-4xl font-semibold sm:text-5xl">
-      {t(locale, "contactHeading")}
-    </h2>
-    <p class="mt-4 text-lg">{t(locale, "contactIntro")}</p>
-    <ul class="mt-6 text-lg">
-      <li>
-        <a
-          href="mailto:hello@jsisques.net"
-          class="inline-flex min-h-11 items-center font-semibold break-all"
-          >hello@jsisques.net</a
-        >
-      </li>
-      <li>
-        <a href="[REAL DATA]" class="inline-flex min-h-11 items-center"
-          >LinkedIn</a
-        >
-      </li>
-      <li>
-        <a
-          href="https://github.com/JSisques"
-          class="inline-flex min-h-11 items-center break-all"
-          >github.com/JSisques</a
-        >
-      </li>
-    </ul>
-  </div>
-  <form
-    id="contact-form"
-    method="post"
-    action="/api/contact"
-    class="mt-10 space-y-5 lg:mt-2"
-    data-loading={t(locale, "contactLoading")}
-    data-success={t(locale, "contactSuccess")}
-    data-invalid={t(locale, "contactInvalid")}
-    data-spam={t(locale, "contactSpam")}
-    data-error={t(locale, "contactError")}
+  <div
+    class="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:grid lg:grid-cols-12 lg:gap-x-12 lg:px-8 lg:py-32"
   >
-    <div>
-      <label for="contact-name" class="block font-semibold">
-        {t(locale, "contactName")}
-      </label>
-      <input
-        id="contact-name"
-        name="name"
-        type="text"
-        required
-        autocomplete="name"
-        class="mt-1 min-h-11 w-full rounded-sm border border-body bg-background px-3"
-      />
+    <div class="lg:col-span-5">
+      <h2
+        id="contact-heading"
+        class="text-6xl font-black tracking-tighter text-on-accent sm:text-8xl"
+      >
+        {t(locale, "contactHeading")}
+      </h2>
+      <p class="mt-6 text-xl">{t(locale, "contactIntro")}</p>
+      <ul class="mt-8 text-xl">
+        <li>
+          <a
+            href="mailto:hello@jsisques.net"
+            class="inline-flex min-h-11 items-center font-semibold break-all text-on-accent underline underline-offset-4"
+            >hello@jsisques.net</a
+          >
+        </li>
+        <li>
+          <a
+            href="[REAL DATA]"
+            class="inline-flex min-h-11 items-center text-on-accent underline underline-offset-4"
+            >LinkedIn</a
+          >
+        </li>
+        <li>
+          <a
+            href="https://github.com/JSisques"
+            class="inline-flex min-h-11 items-center break-all text-on-accent underline underline-offset-4"
+            >github.com/JSisques</a
+          >
+        </li>
+      </ul>
     </div>
-    <div>
-      <label for="contact-email" class="block font-semibold">
-        {t(locale, "contactEmail")}
-      </label>
-      <input
-        id="contact-email"
-        name="email"
-        type="email"
-        required
-        autocomplete="email"
-        class="mt-1 min-h-11 w-full rounded-sm border border-body bg-background px-3"
-      />
-    </div>
-    <div>
-      <label for="contact-message" class="block font-semibold">
-        {t(locale, "contactMessage")}
-      </label>
-      <textarea
-        id="contact-message"
-        name="message"
-        required
-        rows="5"
-        class="mt-1 w-full rounded-sm border border-body bg-background px-3 py-2"
-      ></textarea>
-    </div>
-    <div class="cf-turnstile" data-sitekey={siteKey}></div>
-    <button
-      id="contact-submit"
-      type="submit"
-      class="min-h-11 rounded-sm bg-accent px-5 font-semibold text-on-accent"
+    <form
+      id="contact-form"
+      method="post"
+      action="/api/contact"
+      class="mt-14 space-y-5 lg:col-span-6 lg:col-start-7 lg:mt-4"
+      data-loading={t(locale, "contactLoading")}
+      data-success={t(locale, "contactSuccess")}
+      data-invalid={t(locale, "contactInvalid")}
+      data-spam={t(locale, "contactSpam")}
+      data-error={t(locale, "contactError")}
     >
-      {t(locale, "contactSubmit")}
-    </button>
-    <p id="contact-status" aria-live="polite"></p>
-    <p class="text-sm">{t(locale, "contactPrivacy")}</p>
-    <p class="text-sm">{t(locale, "analyticsPrivacy")}</p>
-  </form>
-  <script
-    src="https://challenges.cloudflare.com/turnstile/v0/api.js"
-    async
-    defer
-    is:inline></script>
-  <script src="./contact-form.ts"></script>
+      <div>
+        <label for="contact-name" class="block font-semibold">
+          {t(locale, "contactName")}
+        </label>
+        <input
+          id="contact-name"
+          name="name"
+          type="text"
+          required
+          autocomplete="name"
+          class="mt-1 min-h-11 w-full rounded-sm border border-transparent bg-background px-3 text-body"
+        />
+      </div>
+      <div>
+        <label for="contact-email" class="block font-semibold">
+          {t(locale, "contactEmail")}
+        </label>
+        <input
+          id="contact-email"
+          name="email"
+          type="email"
+          required
+          autocomplete="email"
+          class="mt-1 min-h-11 w-full rounded-sm border border-transparent bg-background px-3 text-body"
+        />
+      </div>
+      <div>
+        <label for="contact-message" class="block font-semibold">
+          {t(locale, "contactMessage")}
+        </label>
+        <textarea
+          id="contact-message"
+          name="message"
+          required
+          rows="5"
+          class="mt-1 w-full rounded-sm border border-transparent bg-background px-3 py-2 text-body"
+        ></textarea>
+      </div>
+      <div class="cf-turnstile" data-sitekey={siteKey}></div>
+      <button
+        id="contact-submit"
+        type="submit"
+        class="min-h-12 rounded-sm bg-on-accent px-6 text-lg font-semibold text-accent"
+      >
+        {t(locale, "contactSubmit")}
+      </button>
+      <p id="contact-status" aria-live="polite"></p>
+      <p class="text-sm">{t(locale, "contactPrivacy")}</p>
+      <p class="text-sm">{t(locale, "analyticsPrivacy")}</p>
+    </form>
+    <script
+      src="https://challenges.cloudflare.com/turnstile/v0/api.js"
+      async
+      defer
+      is:inline></script>
+    <script src="./contact-form.ts"></script>
+  </div>
 </section>

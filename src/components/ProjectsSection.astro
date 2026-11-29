@@ -4,8 +4,10 @@ import { t } from "../i18n/ui.js";
 import type { Project } from "../projects/types.js";
 import MarginNotes from "./MarginNotes.astro";
 
-// DESIGN.md: projects are comparable entries separated by hairline rules,
-// never by shadow. GitHub facts read as one line under the story.
+// DESIGN.md (ADR-0038): each project is a wide row separated by hairline
+// rules, never by shadow: the title at display scale on the left, the story
+// and GitHub facts on the right, which spans five of twelve columns so the
+// margin notes fit beside it.
 interface Props {
   locale: Locale;
   projects: Project[];
@@ -22,73 +24,75 @@ const formatUpdated = (iso: string) =>
 
 {
   projects.length > 0 && (
-    <section
-      id="projects"
-      aria-labelledby="projects-heading"
-      class="home-section"
-    >
+    <section id="projects" aria-labelledby="projects-heading">
       <h2
         id="projects-heading"
-        class="text-3xl font-semibold lg:sticky lg:top-8 lg:self-start"
+        class="text-5xl font-black tracking-tighter sm:text-6xl"
       >
         {t(locale, "projectsHeading")}
       </h2>
-      <ul class="mt-4 divide-y divide-rule lg:-mt-2">
+      <ul class="mt-10 divide-y divide-rule border-y border-rule lg:mt-14">
         {projects.map((project) => (
-          <li class="relative py-10 first:pt-4 last:pb-0">
-            <h3 class="text-2xl font-semibold">{project.title}</h3>
-            <p class="mt-2 text-lg text-heading">{project.summary}</p>
-            <h4 class="mt-6 font-sans text-sm font-semibold">
-              {t(locale, "projectStoryHeading")}
-            </h4>
-            <p class="mt-1">{project.story}</p>
-            <dl class="mt-6 flex flex-wrap gap-x-6 gap-y-1 text-sm">
-              {project.github.language !== null && (
+          <li class="py-10 lg:grid lg:grid-cols-12 lg:gap-x-12 lg:py-14">
+            <div class="lg:col-span-4">
+              <h3 class="text-3xl font-black tracking-tight sm:text-4xl">
+                {project.title}
+              </h3>
+              <p class="mt-3 text-lg text-heading">{project.summary}</p>
+            </div>
+            <div class="relative mt-6 lg:col-span-5 lg:mt-1">
+              <h4 class="font-sans text-sm font-semibold">
+                {t(locale, "projectStoryHeading")}
+              </h4>
+              <p class="mt-1">{project.story}</p>
+              <dl class="mt-6 flex flex-wrap gap-x-6 gap-y-1 text-sm">
+                {project.github.language !== null && (
+                  <div class="flex gap-1.5">
+                    <dt class="font-semibold text-heading">
+                      {t(locale, "projectLanguage")}
+                    </dt>
+                    <dd>{project.github.language}</dd>
+                  </div>
+                )}
+                {project.github.stars > 0 && (
+                  <div class="flex gap-1.5">
+                    <dt class="font-semibold text-heading">
+                      {t(locale, "projectStars")}
+                    </dt>
+                    <dd>{project.github.stars}</dd>
+                  </div>
+                )}
                 <div class="flex gap-1.5">
                   <dt class="font-semibold text-heading">
-                    {t(locale, "projectLanguage")}
+                    {t(locale, "projectUpdated")}
                   </dt>
-                  <dd>{project.github.language}</dd>
+                  <dd>
+                    <time datetime={project.github.updatedAt}>
+                      {formatUpdated(project.github.updatedAt)}
+                    </time>
+                  </dd>
                 </div>
-              )}
-              {project.github.stars > 0 && (
-                <div class="flex gap-1.5">
-                  <dt class="font-semibold text-heading">
-                    {t(locale, "projectStars")}
-                  </dt>
-                  <dd>{project.github.stars}</dd>
-                </div>
-              )}
-              <div class="flex gap-1.5">
-                <dt class="font-semibold text-heading">
-                  {t(locale, "projectUpdated")}
-                </dt>
-                <dd>
-                  <time datetime={project.github.updatedAt}>
-                    {formatUpdated(project.github.updatedAt)}
-                  </time>
-                </dd>
-              </div>
-            </dl>
-            <p class="mt-3 flex flex-wrap gap-x-6">
-              <a
-                href={project.github.url}
-                class="inline-flex min-h-11 items-center font-semibold"
-              >
-                <span class="sr-only">{project.title}: </span>
-                {t(locale, "projectRepositoryLink")}
-              </a>
-              {project.github.homepage && (
+              </dl>
+              <p class="mt-3 flex flex-wrap gap-x-6">
                 <a
-                  href={project.github.homepage}
+                  href={project.github.url}
                   class="inline-flex min-h-11 items-center font-semibold"
                 >
                   <span class="sr-only">{project.title}: </span>
-                  {t(locale, "projectHomepageLink")}
+                  {t(locale, "projectRepositoryLink")}
                 </a>
-              )}
-            </p>
-            <MarginNotes notes={project.notes} />
+                {project.github.homepage && (
+                  <a
+                    href={project.github.homepage}
+                    class="inline-flex min-h-11 items-center font-semibold"
+                  >
+                    <span class="sr-only">{project.title}: </span>
+                    {t(locale, "projectHomepageLink")}
+                  </a>
+                )}
+              </p>
+              <MarginNotes notes={project.notes} />
+            </div>
           </li>
         ))}
       </ul>

@@ -4,9 +4,10 @@ import type { Locale } from "../i18n/locales.js";
 import { t } from "../i18n/ui.js";
 import MarginNotes from "./MarginNotes.astro";
 
-// DESIGN.md: the experience is a timeline, the break in the shared section
-// structure: a rule along the roles with a marker per role, the period first
-// so the chronology reads at a glance.
+// DESIGN.md (ADR-0038): the experience is a timeline beside a sticky
+// heading: a rule along the roles with a marker per role, the period first
+// so the chronology reads at a glance. The timeline spans five of twelve
+// columns so the margin notes fit beside it.
 interface Props {
   locale: Locale;
   entries: Experience[];
@@ -21,15 +22,15 @@ const roles = [...entries].sort((a, b) => a.order - b.order);
     <section
       id="experience"
       aria-labelledby="experience-heading"
-      class="home-section"
+      class="lg:grid lg:grid-cols-12 lg:gap-x-12"
     >
       <h2
         id="experience-heading"
-        class="text-3xl font-semibold lg:sticky lg:top-8 lg:self-start"
+        class="text-5xl font-black tracking-tighter sm:text-6xl lg:sticky lg:top-8 lg:col-span-4 lg:self-start"
       >
         {t(locale, "experienceHeading")}
       </h2>
-      <ol class="mt-8 border-l-2 border-rule lg:mt-1">
+      <ol class="mt-10 border-l-2 border-rule lg:col-span-5 lg:mt-3">
         {roles.map((entry) => (
           <li class="relative pb-14 pl-8 last:pb-0">
             <span
@@ -37,7 +38,9 @@ const roles = [...entries].sort((a, b) => a.order - b.order);
               class="absolute top-1.5 -left-1.5 size-2.5 rounded-full bg-heading ring-4 ring-background"
             />
             <p class="text-sm font-semibold tabular-nums">{entry.period}</p>
-            <h3 class="mt-1 text-2xl font-semibold">{entry.role}</h3>
+            <h3 class="mt-1 text-3xl font-extrabold tracking-tight">
+              {entry.role}
+            </h3>
             <p class="mt-1 text-lg">{entry.company}</p>
             <div class="relative">
               <h4 class="mt-6 font-sans text-sm font-semibold">

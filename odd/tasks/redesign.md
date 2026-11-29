@@ -13,6 +13,7 @@ Branch: `feat/redesign`. Delivery: `ask-on-risk`. Test runner: Vitest (`pnpm tes
 - S6. Contact breaks the grid into two columns on desktop: direct links left, form right; inputs on the page background; no horizontal overflow on mobile.
 - S7. Footer with a link to the source code.
 - S8. Both themes pass the axe audit; no horizontal overflow at 320px; all quality gates pass.
+- S9. New direction (ADR-0038) from the owner's references https://rezaghz.com/ https://dennissnellenberg.com/ https://watracz.com/: ENERGY 3 / RHYTHM 3 / MOTION 1, Archivo headings, portrait-led hero with a labeled `[FOTO]` slot until the photo exists, full-bleed petrol contact block, varied section compositions. DESIGN.md rewritten to match.
 
 ## Tasks
 
@@ -23,9 +24,12 @@ Branch: `feat/redesign`. Delivery: `ask-on-risk`. Test runner: Vitest (`pnpm tes
 | T3  | S5     | inline | done   | see L3   |
 | T4  | S6, S7 | inline | done   | see L3   |
 | T5  | S8     | inline | done   | see L3   |
+| T6  | S9     | inline | done   | see L5   |
 
 ## Log
 
 - L1 (2026-11-29, user): "Mira la web https://pr-23-jsisques-net-preview.javierplazasisques.workers.dev/es/ es horrible necesitamos mejorar el disño muchisimo, usa la ia de antislpo, Los colores me gustan pero parece una página del año 2000"
 - L2 (2026-11-29): audit against antislop: no focal point, uniform section rhythm, margin notes detached from text, experience and projects read as raw data, contact without hierarchy, no footer. Plan approved by the user ("Si"). No real photo exists yet, so the hero ships without a photo slot rather than a placeholder presented as final.
 - L3 (2026-11-29): RED observed for 7 new tests (schema headline, hero, stars hidden at 0, nav anchors only to rendered sections, footer source link). GREEN: `pnpm test` 238 passed; `pnpm check`, `pnpm lint`, `pnpm format:check` pass; `pnpm test:e2e` 75 passed (axe in both themes, no overflow at 320px). Visual check at 1440px light/dark and 390px light. Two e2e specs adapted to the new layout: header tap targets count only visible elements; desktop margin notes are measured against the text block instead of `main`. `pdfPath` moved to `src/cv/paths.ts` so pages do not load Playwright.
+- L4 (2026-11-29, user): "Puff sigue sin convencerme nada", then "Te paso referencias mejor: https://rezaghz.com/ https://dennissnellenberg.com/ https://watracz.com/". Owner confirmed a portrait is possible and approved the direction recorded in ADR-0038.
+- L5 (2026-11-29): RED observed for the labeled photo slot. GREEN: `pnpm test` 239 passed, `pnpm check`, `pnpm lint` exit 0, `pnpm test:e2e` 75 passed. Visual check at 1440px light and dark and 390px. Only the Archivo weight axis ships (35 KB). Source Serif 4 removed, CV headings move to Archivo. Pending: the portrait (`src/assets/personal/portrait.*`) and project screenshots from the owner.

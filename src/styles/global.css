@@ -2,11 +2,11 @@
 
 /* ADR-0034: self-hosted, latin subset only (the site is ES/EN). */
 @font-face {
-  font-family: "Source Serif 4 Variable";
+  font-family: "Archivo Variable";
   font-style: normal;
   font-display: swap;
-  font-weight: 200 900;
-  src: url("@fontsource-variable/source-serif-4/files/source-serif-4-latin-wght-normal.woff2")
+  font-weight: 100 900;
+  src: url("@fontsource-variable/archivo/files/archivo-latin-wght-normal.woff2")
     format("woff2-variations");
   unicode-range:
     U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
@@ -94,27 +94,12 @@
   /* Hairline rule between sections and list entries, derived from the heading
      color so it follows the theme. Separates by line, never by shadow. */
   --color-rule: color-mix(in oklab, var(--heading) 15%, transparent);
-  --font-serif: "Source Serif 4 Variable", ui-serif, Georgia, serif;
+  --font-display: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Source Sans 3 Variable", ui-sans-serif, system-ui, sans-serif;
   /* --radius-sm: small controls (buttons, inputs, badges). */
   --radius-sm: 0.25rem;
   /* --radius-md: surfaces (cards, panels). */
   --radius-md: 0.5rem;
-}
-
-/* DESIGN.md editorial grid: on desktop the section heading sits in its own
-   column and the content keeps a reading measure, leaving the right margin
-   for the margin notes. Below lg the heading stacks above the content. */
-@utility home-section {
-  border-top: 1px solid var(--color-rule);
-  padding-top: --spacing(12);
-
-  @media (width >= 64rem) {
-    display: grid;
-    grid-template-columns: 12rem minmax(0, 40rem);
-    column-gap: --spacing(12);
-    padding-top: --spacing(16);
-  }
 }
 
 @layer base {
@@ -129,9 +114,11 @@
   h4,
   h5,
   h6 {
-    @apply font-serif;
+    @apply font-display;
     color: var(--heading);
-    line-height: 1.2;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
     text-wrap: balance;
   }
 
@@ -147,5 +134,10 @@
   :focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 2px;
+  }
+
+  /* On an accent-filled block the accent outline would vanish. */
+  [data-on-accent] :focus-visible {
+    outline-color: var(--on-accent);
   }
 }
