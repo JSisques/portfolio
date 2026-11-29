@@ -28,6 +28,8 @@ interface UiStrings {
   contactSpam: string;
   contactError: string;
   contactPrivacy: string;
+  cvTitle: string;
+  educationHeading: string;
 }
 
 const es: UiStrings = {
@@ -58,6 +60,8 @@ const es: UiStrings = {
   contactInvalid: "Revisa los campos marcados.",
   contactSpam: "No se ha podido comprobar que eres humano. Inténtalo de nuevo.",
   contactError: "No se ha podido enviar el mensaje. Inténtalo de nuevo.",
+  cvTitle: "Javier Plaza Sisqués · CV",
+  educationHeading: "Formación",
   contactPrivacy:
     "Al enviar este formulario compartes tu nombre, tu correo electrónico y tu mensaje. Solo se usan para responder a tu consulta: se envían por correo y no se almacenan en ningún sitio. Cloudflare Turnstile comprueba que el envío no es spam.",
 };
@@ -90,6 +94,8 @@ const en: UiStrings = {
   contactInvalid: "Please check the highlighted fields.",
   contactSpam: "We could not verify that you are human. Please try again.",
   contactError: "The message could not be sent. Please try again.",
+  cvTitle: "Javier Plaza Sisqués · CV",
+  educationHeading: "Education",
   contactPrivacy:
     "When you submit this form you share your name, your email address and your message. They are only used to reply to your inquiry: they are sent by email and not stored anywhere. Cloudflare Turnstile checks that the submission is not spam.",
 };

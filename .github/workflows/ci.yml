@@ -117,6 +117,8 @@ jobs:
           node-version-file: .nvmrc
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      # ADR-0029: the build prints the CV PDFs with Chromium.
+      - run: pnpm exec playwright install --with-deps chromium
       # ADR-0036: tests never call the real GitHub API.
       - run: pnpm build
         env:
@@ -143,6 +145,8 @@ jobs:
           node-version-file: .nvmrc
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      # ADR-0029: the build prints the CV PDFs with Chromium.
+      - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm build
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

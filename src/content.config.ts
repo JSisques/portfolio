@@ -2,6 +2,7 @@ import { defineCollection } from "astro:content";
 import { glob } from "astro/loaders";
 import {
   aboutSchema,
+  educationSchema,
   experienceSchema,
   projectSchema,
 } from "./content/schemas.js";
@@ -23,4 +24,9 @@ const projects = defineCollection({
   schema: projectSchema,
 });
 
-export const collections = { about, experience, projects };
+const education = defineCollection({
+  loader: glob({ pattern: "**/*.yaml", base: "./src/content/education" }),
+  schema: educationSchema,
+});
+
+export const collections = { about, experience, projects, education };

@@ -1,0 +1,39 @@
+---
+import { getCollection } from "astro:content";
+import { cvEntries } from "../content/schemas.js";
+import {
+  defaultLocale,
+  isLocale,
+  locales,
+  type Locale,
+} from "../i18n/locales.js";
+import CvDocument from "./CvDocument.astro";
+
+// ADR-0029: injected only in `astro build` (see integration.ts), printed to
+// PDF and then removed from the output.
+export function getStaticPaths() {
+  return locales.map((locale) => ({ params: { lang: locale } }));
+}
+
+const lang = Astro.params.lang;
+const locale: Locale = isLocale(lang) ? lang : defaultLocale;
+
+const about = cvEntries(await getCollection("about"), locale)[0]?.data;
+const experience = cvEntries(await getCollection("experience"), locale).map(
+  (entry) => entry.data,
+);
+const projects = cvEntries(await getCollection("projects"), locale).map(
+  (entry) => entry.data,
+);
+const education = cvEntries(await getCollection("education"), locale).map(
+  (entry) => entry.data,
+);
+---
+
+<CvDocument
+  locale={locale}
+  about={about}
+  experience={experience}
+  projects={projects}
+  education={education}
+/>

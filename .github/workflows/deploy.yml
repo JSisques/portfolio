@@ -96,6 +96,8 @@ jobs:
             echo "::error::Set the TURNSTILE_SITE_KEY variable in the production environment."
             exit 1
           fi
+      # ADR-0029: the build prints the CV PDFs with Chromium.
+      - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm build
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

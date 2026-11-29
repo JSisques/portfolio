@@ -2,6 +2,7 @@
 import cloudflare from "@astrojs/cloudflare";
 import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "astro/config";
+import { cvIntegration } from "./src/cv/integration.ts";
 import { securityHeadersIntegration } from "./src/security/integration.ts";
 
 // ADR-0026: locale-prefixed routes, Spanish is the default locale.
@@ -27,7 +28,8 @@ export default defineConfig({
     },
   },
   // ADR-0033: security headers and the strict CSP on every response.
-  integrations: [securityHeadersIntegration()],
+  // ADR-0029: the CV PDFs are printed at the end of the build.
+  integrations: [securityHeadersIntegration(), cvIntegration()],
   vite: {
     plugins: [tailwindcss()],
     // Astro inlines small bundled scripts and styles, which the hash-only
