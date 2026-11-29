@@ -52,7 +52,7 @@ describe("contact section", () => {
       for (const [href, name] of expected) {
         const link = anchors.find((a) => a.includes(`href="${href}"`));
         expect(link).toBeDefined();
-        expect(link).toMatch(new RegExp(`aria-label="${name}"`));
+        expect(link).toContain(`aria-label="${name}"`);
         expect(link).toMatch(/<svg\b[^>]*aria-hidden="true"/);
       }
     });
