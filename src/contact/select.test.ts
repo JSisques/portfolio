@@ -107,13 +107,50 @@ describe("selectMailAdapter", () => {
     expect((error as Error).message).toContain("MAIL_FROM");
   });
 
-  it("reserves the smtp slot for #13", () => {
+  it("selects the smtp adapter the Node target provides, with the environment", async () => {
+    const sent: ContactMessage[] = [];
+    const received: unknown[] = [];
+    const env = {
+      MAIL_ADAPTER: "smtp",
+      SMTP_HOST: "smtp.example.com",
+      CONTACT_RECIPIENT: "owner@example.com",
+      MAIL_FROM: "noreply@example.com",
+    };
+    const port = selectMailAdapter(env, {
+      smtp: (smtpEnv) => {
+        received.push(smtpEnv);
+        return {
+          send: async (message) => {
+            sent.push(message);
+          },
+        };
+      },
+    });
+    await port.send(submission);
+    expect(received).toEqual([env]);
+    expect(sent).toEqual([submission]);
+  });
+
+  it("throws when the build target provides no smtp adapter (Cloudflare)", () => {
     const error = captureError(() =>
       selectMailAdapter({ MAIL_ADAPTER: "smtp" }),
     );
     expect(error).toBeInstanceOf(Error);
     expect((error as Error).message).toBe(
-      "SMTP adapter not available until #13",
+      "The smtp mail adapter is not available on this build target",
     );
+  });
+
+  it("never calls the smtp adapter for the other values", async () => {
+    const log = vi.spyOn(console, "log").mockImplementation(() => {});
+    try {
+      const smtp = vi.fn();
+      await selectMailAdapter({ MAIL_ADAPTER: "log" }, { smtp }).send(
+        submission,
+      );
+      expect(smtp).not.toHaveBeenCalled();
+    } finally {
+      log.mockRestore();
+    }
   });
 });

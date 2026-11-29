@@ -1,4 +1,4 @@
-import { mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
@@ -81,6 +81,21 @@ describe("astro:build:done hook", () => {
     expect(readFileSync(join(dir, "_headers"), "utf8")).toBe(
       toCloudflareHeaders(securityHeaders),
     );
+  });
+});
+
+describe("Node container target", () => {
+  it("writes no _headers file, which the Node server would publish as a page", async () => {
+    const done = securityHeadersIntegration({ cloudflareHeadersFile: false })
+      .hooks["astro:build:done"];
+    const dir = tempDir();
+    await done?.({
+      pages: [],
+      dir: pathToFileURL(dir),
+      assets: new Map<string, URL[]>(),
+      logger: {} as SetupOptions["logger"],
+    });
+    expect(existsSync(join(dir, "_headers"))).toBe(false);
   });
 });
 

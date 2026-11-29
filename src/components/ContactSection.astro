@@ -1,17 +1,20 @@
 ---
+import { TURNSTILE_TEST_SITE_KEY } from "../contact/site-key.js";
 import type { Locale } from "../i18n/locales.js";
 import { t } from "../i18n/ui.js";
 
 // S1, S2, S6: presentational contact section. The page hands in the locale;
-// the site key is a build-time env var (T4 deploys the real one) with
-// Cloudflare's public always-pass test key as the fallback.
+// the site key is a build-time env var (the Cloudflare deploy sets the real
+// one) with Cloudflare's public always-pass test key as the fallback. The
+// container image keeps the test key and the Node server swaps in the
+// runtime key (ADR-0013).
 interface Props {
   locale: Locale;
 }
 
 const { locale } = Astro.props;
 const siteKey =
-  import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || "1x00000000000000000000AA";
+  import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || TURNSTILE_TEST_SITE_KEY;
 ---
 
 <section id="contact" aria-labelledby="contact-heading">

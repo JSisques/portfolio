@@ -1,3 +1,4 @@
+import { composeMail, type MailAddresses } from "../compose.js";
 import type { ContactMessage, MailPort } from "../port.js";
 
 // Structural shape of the Cloudflare `send_email` binding's structured
@@ -13,10 +14,7 @@ export interface SendEmailBinding {
   }): Promise<unknown>;
 }
 
-export interface CloudflareMailConfig {
-  recipient: string;
-  sender: string;
-}
+export type CloudflareMailConfig = MailAddresses;
 
 export function createCloudflareMailPort(
   binding: SendEmailBinding,
@@ -24,13 +22,7 @@ export function createCloudflareMailPort(
 ): MailPort {
   return {
     async send(message: ContactMessage) {
-      await binding.send({
-        to: config.recipient,
-        from: config.sender,
-        subject: `Contact form: ${message.name}`,
-        text: `Name: ${message.name}\nEmail: ${message.email}\n\n${message.message}`,
-        replyTo: message.email,
-      });
+      await binding.send(composeMail(message, config));
     },
   };
 }

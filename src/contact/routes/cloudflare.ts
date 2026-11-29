@@ -1,11 +1,9 @@
 import type { APIRoute } from "astro";
 import { env } from "cloudflare:workers";
-import {
-  createContactEndpoint,
-  type ContactEnv,
-} from "../../contact/endpoint.js";
+import { createContactEndpoint, type ContactEnv } from "../endpoint.js";
 
-// ADR-0007: the only on-demand route. Every page stays prerendered.
+// ADR-0007: the only on-demand route, injected on the Cloudflare target
+// (src/build/target.ts). Every page stays prerendered.
 export const prerender = false;
 
 // The Worker environment: vars and the send_email binding from wrangler.jsonc,
