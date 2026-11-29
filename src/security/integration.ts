@@ -16,7 +16,16 @@ export async function writeCloudflareHeaders(outDir: string): Promise<void> {
   );
 }
 
-export function securityHeadersIntegration(): AstroIntegration {
+export interface SecurityHeadersOptions {
+  // The `_headers` file is for Cloudflare only. The Node container server
+  // applies the headers itself (src/server/listener.ts) and would otherwise
+  // publish the file as `/_headers`.
+  cloudflareHeadersFile?: boolean;
+}
+
+export function securityHeadersIntegration({
+  cloudflareHeadersFile = true,
+}: SecurityHeadersOptions = {}): AstroIntegration {
   return {
     name: "security-headers",
     hooks: {
@@ -28,6 +37,7 @@ export function securityHeadersIntegration(): AstroIntegration {
         }
       },
       "astro:build:done": async ({ dir }) => {
+        if (!cloudflareHeadersFile) return;
         await writeCloudflareHeaders(fileURLToPath(dir));
       },
     },

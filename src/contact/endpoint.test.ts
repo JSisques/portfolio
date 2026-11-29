@@ -183,6 +183,34 @@ describe("createContactEndpoint", () => {
     expect(String(error.mock.calls[0]?.[0])).toContain("CONTACT_RECIPIENT");
   });
 
+  it("delivers through the smtp adapter the Node target provides", async () => {
+    const sent: unknown[] = [];
+    const { fetchFn } = fakeSiteVerify(true);
+    const endpoint = createContactEndpoint(
+      { MAIL_ADAPTER: "smtp", TURNSTILE_SECRET_KEY: "secret" },
+      fetchFn,
+      {
+        smtp: () => ({
+          send: async (message) => {
+            sent.push(message);
+          },
+        }),
+      },
+    );
+
+    const response = await endpoint(formRequest(validFields));
+
+    expect(response.status).toBe(200);
+    expect(await body(response)).toEqual({ status: "sent" });
+    expect(sent).toEqual([
+      {
+        name: "Ada Lovelace",
+        email: "ada@example.com",
+        message: "Hello there",
+      },
+    ]);
+  });
+
   it("is never cached and never sniffed", async () => {
     const { binding } = spyBinding();
     const { fetchFn } = fakeSiteVerify(true);

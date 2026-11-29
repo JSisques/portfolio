@@ -1,6 +1,6 @@
 import type { SendEmailBinding } from "./adapters/cloudflare.js";
 import { handleContact, json } from "./handler.js";
-import { selectMailAdapter } from "./select.js";
+import { selectMailAdapter, type TargetMailAdapters } from "./select.js";
 import { createTurnstileVerifier } from "./turnstile.js";
 
 // Worker variables, secrets, and bindings the contact endpoint reads
@@ -16,9 +16,12 @@ export interface ContactEnv {
 // Composes the contact handler from the runtime environment (ADR-0014,
 // ADR-0021). A missing setting is the owner's configuration error, never
 // the visitor's: it is logged and answered as a delivery error.
-export function createContactEndpoint(
-  env: ContactEnv,
+// `adapters` are the mail adapters only this build target can load (the
+// Node target passes `smtp`).
+export function createContactEndpoint<Env extends ContactEnv>(
+  env: Env,
   fetchFn: typeof fetch = fetch,
+  adapters: TargetMailAdapters<Env> = {},
 ): (request: Request) => Promise<Response> {
   return async (request) => {
     try {
@@ -34,7 +37,7 @@ export function createContactEndpoint(
         mail: {
           send: async (message) => {
             try {
-              await selectMailAdapter(env).send(message);
+              await selectMailAdapter(env, adapters).send(message);
             } catch (error) {
               console.error(`contact endpoint: ${String(error)}`);
               throw error;

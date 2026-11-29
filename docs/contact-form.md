@@ -7,11 +7,11 @@ How the contact form delivers email, the one-time production setup, and how to t
 - The form posts to `/api/contact`, the only route the Worker renders on demand; every page is prerendered.
 - `MAIL_ADAPTER` selects the mail adapter:
 
-  | Value                    | Where                        | Effect                                                                 |
-  | ------------------------ | ---------------------------- | ---------------------------------------------------------------------- |
-  | `cloudflare`             | production `vars`            | Sends through the `send_email` binding, visitor address as `Reply-To`. |
-  | `log`, unset, or unknown | Previews (`previews.vars`)   | Logs one line without the message; never sends.                        |
-  | `smtp`                   | reserved for the Node target | Not available yet (T13).                                               |
+  | Value                    | Where                      | Effect                                                                 |
+  | ------------------------ | -------------------------- | ---------------------------------------------------------------------- |
+  | `cloudflare`             | production `vars`          | Sends through the `send_email` binding, visitor address as `Reply-To`. |
+  | `log`, unset, or unknown | Previews (`previews.vars`) | Logs one line without the message; never sends.                        |
+  | `smtp`                   | Container image (Node)     | Sends through an SMTP server ([container.md](container.md), ADR-0037). |
 
 - Nothing is persisted. The recipient, the sender, and the Turnstile secret are Worker secrets and never appear in the repository.
 - Turnstile runs before delivery. Previews and local builds use Cloudflare's public test keys, which always pass.

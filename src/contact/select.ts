@@ -10,7 +10,16 @@ export interface MailAdapterEnv {
   MAIL_FROM?: string;
 }
 
-export function selectMailAdapter(env: MailAdapterEnv): MailPort {
+// Adapters only some build targets can load. The Node target provides `smtp`
+// (ADR-0014); the Worker bundle never imports it.
+export interface TargetMailAdapters<Env> {
+  smtp?: (env: Env) => MailPort;
+}
+
+export function selectMailAdapter<Env extends MailAdapterEnv>(
+  env: Env,
+  adapters: TargetMailAdapters<Env> = {},
+): MailPort {
   if (env.MAIL_ADAPTER === "cloudflare") {
     if (!env.SEND_EMAIL) {
       throw new Error(
@@ -31,9 +40,12 @@ export function selectMailAdapter(env: MailAdapterEnv): MailPort {
     });
   }
   if (env.MAIL_ADAPTER === "smtp") {
-    // Reserved slot: the SMTP adapter and its library move to #13 with the
-    // Node target (owner decision L2).
-    throw new Error("SMTP adapter not available until #13");
+    if (!adapters.smtp) {
+      throw new Error(
+        "The smtp mail adapter is not available on this build target",
+      );
+    }
+    return adapters.smtp(env);
   }
   // "log", unset, and unknown values fall back to log-only so a preview or a
   // misconfigured environment never sends mail (ADR-0021).
