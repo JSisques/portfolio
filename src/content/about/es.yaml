@@ -1,9 +1,10 @@
-# Placeholder until the owner provides the real text (AGENTS.md: no fabricated content).
+# Source: the owner's LinkedIn profile (2026-11-29).
 locale: es
 visibility: both
-summary: "[REAL DATA]"
-stack: "[REAL DATA]"
-workingStyle: "[REAL DATA]"
+headline: "Ingeniero de software que disfruta construyendo sistemas."
+summary: "Desarrollo sistemas para una plataforma de operaciones que usan varios aeropuertos españoles, en producción en algunos de los más grandes del país."
+stack: "Trabajo con TypeScript, Node.js, NestJS, MikroORM, PostgreSQL, BullMQ y AWS, y con React cuando toca frontend. Aplico DDD, CQRS y eventos cuando el dominio lo pide."
+workingStyle: "Me importa menos que algo funcione hoy y más que siga funcionando bien dentro de dos años, así que cuido el diseño y automatizo todo lo que puedo. Fuera del trabajo construyo las herramientas que me faltan y las publico como open source."
 notes:
   - label: "Por qué Astro: ADR-0004"
     href: https://github.com/JSisques/portfolio/blob/main/docs/adr/0004-astro-as-web-framework.md

@@ -6,6 +6,9 @@ import MarginNotes from "./MarginNotes.astro";
 
 // Presentational (L3 in the task doc): the page reads the collection and
 // hands the visible entry in as a prop; no collection access here.
+// DESIGN.md (ADR-0038): the summary reads as a lead statement in the display
+// face; the text spans seven of twelve columns so the margin notes fit
+// beside it.
 interface Props {
   locale: Locale;
   about: About;
@@ -14,14 +17,28 @@ interface Props {
 const { locale, about } = Astro.props;
 ---
 
-<section id="about" aria-labelledby="about-heading">
-  <h2 id="about-heading" class="text-3xl font-semibold">
+<section
+  id="about"
+  aria-labelledby="about-heading"
+  class="page-gutter pb-24 lg:grid lg:grid-cols-12 lg:gap-x-12 lg:pb-36"
+>
+  <h2
+    data-reveal
+    id="about-heading"
+    class="text-5xl font-black tracking-tighter sm:text-6xl lg:col-span-12"
+  >
     {t(locale, "aboutHeading")}
   </h2>
-  <div class="relative mt-4 space-y-4">
-    <p>{about.summary}</p>
-    <p>{about.stack}</p>
-    <p>{about.workingStyle}</p>
+  <div data-reveal class="relative mt-8 lg:col-span-7 lg:mt-12">
+    <p
+      class="max-w-3xl font-display text-2xl leading-snug font-semibold tracking-tight text-heading sm:text-3xl"
+    >
+      {about.summary}
+    </p>
+    <div class="mt-8 max-w-2xl space-y-5 text-lg">
+      <p>{about.stack}</p>
+      <p>{about.workingStyle}</p>
+    </div>
     <MarginNotes notes={about.notes} />
   </div>
 </section>

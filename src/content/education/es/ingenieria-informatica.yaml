@@ -1,0 +1,8 @@
+# Source: the owner's LinkedIn profile (2026-11-29).
+# CV-only entry (ADR-0029): it appears in the PDF, never on the site.
+locale: es
+visibility: cv
+order: 1
+degree: "Ingeniería Informática"
+institution: "Universidad Europea"
+period: "2020 – 2024"

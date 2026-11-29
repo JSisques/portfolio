@@ -39,15 +39,22 @@ describe("contact section", () => {
       );
     });
 
-    it(`renders the direct contact links (${locale})`, async () => {
+    // ADR-0039: the direct links are icon links; the accessible name carries
+    // the destination and the icon is hidden from assistive technology.
+    it(`renders the direct contact links as named icon links (${locale})`, async () => {
       const html = await render(locale);
-      expect(html).toMatch(
-        /<a\b[^>]*href="mailto:hello@jsisques\.net"[^>]*>hello@jsisques\.net<\/a>/,
-      );
-      expect(html).toMatch(/<a\b[^>]*href="\[REAL DATA\]"[^>]*>LinkedIn<\/a>/);
-      expect(html).toMatch(
-        /<a\b[^>]*href="https:\/\/github\.com\/JSisques"[^>]*>github\.com\/JSisques<\/a>/,
-      );
+      const anchors = html.match(/<a\b[^>]*>[\s\S]*?<\/a>/g) ?? [];
+      const expected = [
+        ["mailto:hello@jsisques.net", t(locale, "contactEmailLink")],
+        ["https://www.linkedin.com/in/jsisques", "LinkedIn"],
+        ["https://github.com/JSisques", "GitHub"],
+      ] as const;
+      for (const [href, name] of expected) {
+        const link = anchors.find((a) => a.includes(`href="${href}"`));
+        expect(link).toBeDefined();
+        expect(link).toContain(`aria-label="${name}"`);
+        expect(link).toMatch(/<svg\b[^>]*aria-hidden="true"/);
+      }
     });
 
     it(`renders the form posting to the contact endpoint (${locale})`, async () => {

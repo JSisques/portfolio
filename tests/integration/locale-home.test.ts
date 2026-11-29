@@ -73,6 +73,29 @@ describe("localized home page", () => {
     },
   );
 
+  it("links only to the sections the page renders", async () => {
+    // Under Vitest the content collections are empty and there are no
+    // featured repositories: only the contact section is rendered.
+    const html = await renderHome("es");
+    expect(html).toMatch(/<section\b[^>]*id="contact"/);
+    expect(html).toMatch(/<a\b[^>]*href="#contact"/);
+    for (const id of ["about", "experience", "projects"]) {
+      expect(html).not.toMatch(new RegExp(`<section\\b[^>]*id="${id}"`));
+      expect(html).not.toContain(`href="#${id}"`);
+    }
+  });
+
+  it.each(locales)(
+    "links to the source code from the footer in %s",
+    async (locale) => {
+      const html = await renderHome(locale);
+      const footer = html.match(/<footer\b[\s\S]*?<\/footer>/)?.[0] ?? "";
+      expect(footer).toMatch(
+        /<a\b[^>]*href="https:\/\/github\.com\/JSisques\/portfolio"/,
+      );
+    },
+  );
+
   it("links the Spanish home to the English home, labeled in English", async () => {
     const html = await renderHome("es");
     expect(html).toMatch(

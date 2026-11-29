@@ -1,7 +1,7 @@
-# Placeholder until the owner provides the project narrative (AGENTS.md: no fabricated content).
+# Source: the owner's LinkedIn post and the repository description (2026-11-29), translated from Spanish.
 locale: en
 visibility: both
 repository: "JSisques/agent-radar"
-title: "[REAL DATA]"
-summary: "[REAL DATA]"
-story: "[REAL DATA]"
+title: "opencode-agent-radar"
+summary: "OpenCode TUI plugin that shows what every subagent is doing: current tool, elapsed time, context, tokens and cost."
+story: "I work with an orchestrator agent that delegates to subagents, and when I launched several at once I only knew they were working. I built it to see one line per subagent in the sidebar and a panel with the details of the session, and to learn how OpenCode works inside. It is open source and published on npm."

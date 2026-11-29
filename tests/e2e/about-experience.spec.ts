@@ -75,8 +75,11 @@ for (const locale of LOCALES) {
       const noteBox = await box(
         page.locator("section#about [data-margin-notes]"),
       );
-      const mainBox = await box(page.locator("main"));
-      expect(noteBox.x).toBeGreaterThanOrEqual(mainBox.x + mainBox.width);
+      const textBox = await box(page.locator("section#about p").first());
+      // Beside the text, not below it: right of the text column, starting
+      // at the height of the block it annotates.
+      expect(noteBox.x).toBeGreaterThanOrEqual(textBox.x + textBox.width);
+      expect(noteBox.y).toBeLessThanOrEqual(textBox.y + textBox.height);
       expect(noteBox.x + noteBox.width).toBeLessThanOrEqual(
         DESKTOP_VIEWPORT.width,
       );

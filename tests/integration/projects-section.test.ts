@@ -135,6 +135,18 @@ describe("projects section", () => {
     },
   );
 
+  it.each(locales)(
+    "omits the stars when the repository has none in %s",
+    async (locale) => {
+      const html = await render({
+        locale,
+        projects: [project({ github: github({ stars: 0 }) })],
+      });
+      expect(html).not.toContain(t(locale, "projectStars"));
+      expect(html).not.toContain("<dd>0</dd>");
+    },
+  );
+
   it("links the repository always and the homepage only when GitHub has one", async () => {
     const withHomepage = project();
     const htmlWith = await render({ locale: "es", projects: [withHomepage] });
@@ -229,6 +241,36 @@ describe("projects section", () => {
       projects: [project({ notes: [] })],
     });
     expect(html).not.toMatch(/data-margin-notes/);
+  });
+
+  // ADR-0039: a screenshot is shown when the owner provides one, with the
+  // project title as alt text; otherwise the project is text only.
+  it("shows the screenshot of a project that has one", async () => {
+    const image = {
+      src: "/src/assets/personal/projects/portfolio.png",
+      width: 1600,
+      height: 1000,
+      format: "png",
+    };
+    const withImage = project({ title: "With image" });
+    const withoutImage = project({
+      title: "Without image",
+      repository: "JSisques/agent-radar",
+      github: github({ url: "https://github.com/JSisques/agent-radar" }),
+    });
+    const html = await render({
+      locale: "es",
+      projects: [withImage, withoutImage],
+      images: { "JSisques/portfolio": image },
+    });
+    const images = html.match(/<img\b[^>]*>/g) ?? [];
+    expect(images).toHaveLength(1);
+    expect(images[0]).toContain('alt="With image"');
+  });
+
+  it("shows no image when no project has a screenshot", async () => {
+    const html = await render({ locale: "es", projects: [project()] });
+    expect(html).not.toMatch(/<img\b/);
   });
 
   it("renders nothing without projects", async () => {

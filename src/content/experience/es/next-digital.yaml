@@ -1,0 +1,13 @@
+# Source: the owner's LinkedIn profile (2026-11-29).
+locale: es
+visibility: both
+order: 1
+role: "Ingeniero de software"
+company: "NEXT DIGITAL"
+period: "ago. 2025 – actualidad"
+responsibilities:
+  - "Desarrollo para un cliente del sector aeronáutico una plataforma de operaciones que usan varios aeropuertos españoles, con TypeScript, NestJS, GraphQL, MikroORM, PostgreSQL, BullMQ, React y AWS."
+  - "Diseño los módulos con DDD y CQRS sobre una arquitectura orientada a eventos, y expongo sus datos con resolvers de GraphQL."
+impact:
+  - "Desarrollé el módulo que recibe los telegramas aeronáuticos de los vuelos de salida y procesa su información de carga, en producción en uno de los aeropuertos más grandes de España."
+  - "Desarrollé el sistema con el que el personal de handling gestiona cientos de movimientos de aviones en tierra cada día, también en uno de los aeropuertos más grandes de España."

@@ -6,6 +6,14 @@ interface UiStrings {
   languageSwitcher: string;
   navLabel: string;
   themeToggle: string;
+  heroContact: string;
+  heroCv: string;
+  sourceCode: string;
+  footerNavLabel: string;
+  backToTop: string;
+  decisionRecords: string;
+  contactIntro: string;
+  contactEmailLink: string;
   aboutHeading: string;
   experienceHeading: string;
   responsibilitiesHeading: string;
@@ -39,6 +47,14 @@ const es: UiStrings = {
   languageSwitcher: "English",
   navLabel: "Principal",
   themeToggle: "Tema oscuro",
+  heroContact: "Escríbeme",
+  heroCv: "Descargar CV (PDF)",
+  sourceCode: "Código fuente de esta web",
+  footerNavLabel: "Pie de página",
+  backToTop: "Volver arriba",
+  decisionRecords: "Decisiones documentadas (ADR)",
+  contactIntro: "Escríbeme directamente o usa el formulario.",
+  contactEmailLink: "Correo: hello@jsisques.net",
   aboutHeading: "Sobre mí",
   experienceHeading: "Experiencia",
   responsibilitiesHeading: "Responsabilidades",
@@ -75,6 +91,14 @@ const en: UiStrings = {
   languageSwitcher: "Español",
   navLabel: "Main",
   themeToggle: "Dark theme",
+  heroContact: "Write to me",
+  heroCv: "Download CV (PDF)",
+  sourceCode: "Source code of this site",
+  footerNavLabel: "Footer",
+  backToTop: "Back to top",
+  decisionRecords: "Documented decisions (ADRs)",
+  contactIntro: "Write to me directly or use the form.",
+  contactEmailLink: "Email: hello@jsisques.net",
   aboutHeading: "About me",
   experienceHeading: "Experience",
   responsibilitiesHeading: "Responsibilities",

@@ -1,4 +1,5 @@
 ---
+import type { ImageMetadata } from "astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import {
   defaultLocale,
@@ -13,6 +14,7 @@ import AboutSection from "../../components/AboutSection.astro";
 import ExperienceSection from "../../components/ExperienceSection.astro";
 import ProjectsSection from "../../components/ProjectsSection.astro";
 import ContactSection from "../../components/ContactSection.astro";
+import Hero from "../../components/Hero.astro";
 import { featuredRepositories } from "../../projects/featured.js";
 import { loadRepositoryData } from "../../projects/load.js";
 import { buildProjects } from "../../projects/build.js";
@@ -42,18 +44,61 @@ const projects = buildProjects(
   await loadRepositoryData(featuredRepositories),
   locale,
 );
+
+// ADR-0038: the hero portrait is personal content (ADR-0027). The first
+// matching file is used; without one the hero shows a labeled slot.
+const portraits = import.meta.glob<{ default: ImageMetadata }>(
+  "../../assets/personal/portrait.{jpg,jpeg,png,webp,avif}",
+  { eager: true },
+);
+const portrait = Object.values(portraits)[0]?.default;
+
+// ADR-0039: project screenshots, keyed by repository from the file name
+// (`agent-radar.png` belongs to `JSisques/agent-radar`).
+const screenshots = import.meta.glob<{ default: ImageMetadata }>(
+  "../../assets/personal/projects/*.{jpg,jpeg,png,webp,avif}",
+  { eager: true },
+);
+const projectImages: Record<string, ImageMetadata> = {};
+for (const repository of featuredRepositories) {
+  const name = repository.split("/")[1];
+  const match = Object.entries(screenshots).find(([path]) =>
+    path.split("/").pop()?.startsWith(`${name}.`),
+  );
+  if (match) projectImages[repository] = match[1].default;
+}
+
+// The same conditions decide whether each section renders below, so the
+// header links only to sections that exist.
+const sections = [
+  { id: "about", label: t(locale, "aboutHeading"), shown: about !== undefined },
+  {
+    id: "experience",
+    label: t(locale, "experienceHeading"),
+    shown: experience.length > 0,
+  },
+  {
+    id: "projects",
+    label: t(locale, "projectsHeading"),
+    shown: projects.length > 0,
+  },
+  { id: "contact", label: t(locale, "contactHeading"), shown: true },
+]
+  .filter((section) => section.shown)
+  .map(({ id, label }) => ({ id, label }));
 ---
 
 <BaseLayout
   title="Javier Plaza Sisqués"
   description={t(locale, "siteDescription")}
   locale={locale}
+  sections={sections}
 >
-  <h1>Javier Plaza Sisqués</h1>
-  <div class="mt-10 space-y-16">
-    {about && <AboutSection locale={locale} about={about} />}
-    <ExperienceSection locale={locale} entries={experience} />
-    <ProjectsSection locale={locale} projects={projects} />
-    <ContactSection locale={locale} />
+  <div class="page-gutter pt-6 pb-24 lg:pb-36">
+    <Hero locale={locale} headline={about?.headline} photo={portrait} />
   </div>
+  {about && <AboutSection locale={locale} about={about} />}
+  <ExperienceSection locale={locale} entries={experience} />
+  <ProjectsSection locale={locale} projects={projects} images={projectImages} />
+  <ContactSection locale={locale} />
 </BaseLayout>

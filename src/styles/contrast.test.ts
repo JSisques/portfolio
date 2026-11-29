@@ -77,4 +77,22 @@ describe("DESIGN.md palette contrast (WCAG 2 AA)", () => {
       }
     });
   }
+
+  // ADR-0039: the ink band puts the dark palette on --dark-ink in the dark
+  // theme, so its text and links must hold AA there too.
+  it("dark ink band pairs meet a 4.5:1 contrast ratio", () => {
+    const css = readFileSync(
+      fileURLToPath(new URL("./global.css", import.meta.url)),
+      "utf8",
+    );
+    const ink = /--dark-ink:\s*(#[0-9a-f]{6})\b/i.exec(css)?.[1];
+    expect(ink, "--dark-ink is missing").toBeDefined();
+    for (const role of ["body", "heading", "accent"] as const) {
+      const ratio = contrastRatio(tokens.dark[role] as string, ink as string);
+      expect(
+        ratio,
+        `dark ${role}/ink is ${ratio.toFixed(2)}`,
+      ).toBeGreaterThanOrEqual(MIN_RATIO);
+    }
+  });
 });

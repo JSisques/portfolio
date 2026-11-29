@@ -1,0 +1,13 @@
+# Source: the owner's LinkedIn profile (2026-11-29), translated from Spanish.
+locale: en
+visibility: both
+order: 2
+role: "Full Stack Engineer"
+company: "Enso"
+period: "Dec 2024 – Aug 2025"
+responsibilities:
+  - "Product recommendation startup built on LLMs: I built the frontend with Next.js and TypeScript and maintained the NestJS backend."
+  - "Tuned the prompts of the language models that generate the recommendations."
+  - "Modeled the database with Prisma and integrated Mixpanel to measure how the platform was used."
+impact:
+  - "Built the product's generative website: it recommends products based on each user's interests and generates their content in real time with AI."

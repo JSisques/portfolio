@@ -1,0 +1,77 @@
+---
+import type { ImageMetadata } from "astro";
+import { Picture } from "astro:assets";
+import { pdfPath } from "../cv/paths.js";
+import type { Locale } from "../i18n/locales.js";
+import { t } from "../i18n/ui.js";
+
+// DESIGN.md (ADR-0038): the hero is built around the owner's cut-out
+// portrait, set on the warm surface, next to the name at poster scale. The
+// contact action is the only accent-filled element. Without a portrait the
+// slot is labeled as a placeholder, never filled with a generated image.
+// On desktop the hero fills the first screen: the text is centered next to
+// the photo, whose height is capped so nothing falls below the fold.
+interface Props {
+  locale: Locale;
+  headline?: string | undefined;
+  photo?: ImageMetadata | undefined;
+}
+
+const { locale, headline, photo } = Astro.props;
+---
+
+<div
+  class="grid gap-10 pt-6 sm:pt-10 lg:min-h-hero lg:grid-cols-12 lg:items-center lg:gap-12 lg:pt-0"
+>
+  <div class="lg:col-span-7">
+    <h1
+      class="text-6xl leading-none font-black tracking-tighter sm:text-8xl xl:text-9xl"
+    >
+      Javier Plaza Sisqués
+    </h1>
+    {
+      headline && (
+        <p class="mt-6 max-w-xl text-xl text-heading sm:mt-8 sm:text-2xl">
+          {headline}
+        </p>
+      )
+    }
+    <div class="mt-10 flex flex-wrap gap-3">
+      <a
+        href="#contact"
+        class="inline-flex min-h-12 items-center rounded-sm bg-accent px-6 text-lg font-semibold text-on-accent hover:no-underline"
+      >
+        {t(locale, "heroContact")}
+      </a>
+      <a
+        href={pdfPath(locale)}
+        class="inline-flex min-h-12 items-center rounded-sm border-2 border-heading px-6 text-lg font-semibold text-heading hover:bg-heading hover:text-background hover:no-underline motion-safe:transition-colors"
+      >
+        {t(locale, "heroCv")}
+      </a>
+    </div>
+  </div>
+  <div class="max-w-md lg:col-span-5 lg:max-w-none">
+    {
+      photo ? (
+        <Picture
+          src={photo}
+          alt="Javier Plaza Sisqués"
+          formats={["avif", "webp"]}
+          widths={[480, 800, 1200]}
+          sizes="(min-width: 1024px) 40vw, 28rem"
+          loading="eager"
+          fetchpriority="high"
+          class="aspect-4/5 w-full rounded-md bg-surface object-contain object-bottom lg:max-h-hero"
+        />
+      ) : (
+        <div
+          data-photo-placeholder
+          class="flex aspect-4/5 w-full items-center justify-center rounded-md bg-surface text-sm font-semibold lg:max-h-hero"
+        >
+          [FOTO]
+        </div>
+      )
+    }
+  </div>
+</div>

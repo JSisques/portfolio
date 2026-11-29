@@ -4,15 +4,15 @@ Visual direction for jsisques.net. Defined by the site owner through a Socratic 
 
 ## Design read
 
-> A professional showcase portfolio for recruiters and technical profiles, in a restrained and warm visual language.
+> A professional showcase portfolio for recruiters and technical profiles, in a bold, warm, portrait-led visual language (ADR-0038).
 >
-> Dial: ENERGY 2 / RHYTHM 2 / MOTION 1
+> Dial: ENERGY 3 / RHYTHM 3 / MOTION 2
 
-| Dial   | Value                     | Reason                                                                                                                                                        |
-| ------ | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ENERGY | 2, balanced               | Calm alone falls into a sterile default and loses the "approachable" trait. Balanced adds one accent and one identity motif on a restrained base.             |
-| RHYTHM | 2, consistent with breaks | Sections have different shapes (a timeline, comparable projects, a personal text, an action). A shared structure, broken where the content requires it.       |
-| MOTION | 1, minimal                | Hover and focus states, plus brief purposeful transitions (for example, theme change). Protects performance (ADR-0023) and respects `prefers-reduced-motion`. |
+| Dial   | Value     | Reason                                                                                                                                                                        |
+| ------ | --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| ENERGY | 3, bold   | The owner's references (ADR-0038) lead with a large portrait and poster-scale type. Calm areas set off a few very large elements.                                             |
+| RHYTHM | 3, varied | Each section takes the shape its content needs: a lead statement, a timeline, large project rows, a full-bleed contact block.                                                 |
+| MOTION | 2, subtle | Sections fade and rise once as they enter the viewport; project rows shift on hover (ADR-0039). Nothing in view on load is hidden, and `prefers-reduced-motion` turns it off. |
 
 ## Personality
 
@@ -36,19 +36,24 @@ Palette: **warm neutrals as the base, petrol blue as the single accent.** Both t
 Rules:
 
 - Values are starting points. Each pairing is tuned to meet WCAG AA contrast in both themes before shipping.
-- **The accent is used at key moments only:** links, the contact action, focus indicators, and the identity motif. It is not spread over headings, icons, or backgrounds.
+- **The accent is used at key moments only:** links, the contact action, focus indicators, the identity motif, and one full-bleed color block (the contact section). It is not spread over headings, icons, or other backgrounds.
+- **Color bands (ADR-0039):** sections alternate full-bleed backgrounds so the page has a light and dark rhythm: experience on an ink band, projects on the surface, contact on the accent. A band redefines the color tokens, so contrast holds inside it.
 - No gradients, glows, or background patterns.
 
 ## Typography
 
-| Role        | Typeface           | Reason                                                                                                                                      |
-| ----------- | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| Headings    | **Source Serif 4** | A serif gives craft and an editorial, human character to a serious base.                                                                    |
-| Body and UI | **Source Sans 3**  | Sister family designed to pair with Source Serif 4: harmony and maximum readability. A serious base that does not compete with the content. |
+| Role        | Typeface          | Reason                                                                                                                                         |
+| ----------- | ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| Headings    | **Archivo**       | A grotesque with weight up to black: carries the name at poster scale, as in the owner's references, and is not an AI-default sans (ADR-0038). |
+| Body and UI | **Source Sans 3** | Maximum readability for long text; a quiet base that lets the display type carry the energy.                                                   |
 
 - Fonts are self-hosted (ADR-0034).
 - A type scale with a clear weight hierarchy, defined as tokens (ADR-0017).
 - No monospace used as decoration. No uppercase labels with wide letter spacing.
+
+## Brand mark
+
+- Wordmark "JSisques" (the owner's handle) in Archivo Black as the header home link; favicon "JS" in white on a petrol square (ADR-0040).
 
 ## Identity motif
 
@@ -58,6 +63,10 @@ Rules:
 - **Desktop:** notes sit in the margin, next to the text they annotate.
 - **Mobile:** there is no margin. Notes are integrated inline in the text flow without breaking reading.
 - Notes always link to something real (an ADR, a pull request, a repository). No decorative notes.
+
+## Layout
+
+- Full width: pages span the viewport with side margins, no centered maximum width (ADR-0039). Long text keeps a readable measure inside its grid columns.
 
 ## Mobile
 
@@ -75,5 +84,6 @@ Mobile is designed from the start, not adapted at the end:
 
 ## Imagery
 
-- A real photo of the owner. No generated avatars or placeholders presented as final.
-- No generic illustrations, stock images, or decorative icons.
+- A real cut-out portrait of the owner is the center of the hero. Until it exists, the hero shows a slot labeled `[FOTO]`. No generated avatars or placeholders presented as final.
+- Projects may show a large screenshot provided by the owner; without one, the project is text only.
+- No generic illustrations, stock images, or decorative icons. Functional brand icons that identify a destination (the contact links) are allowed (ADR-0039).
