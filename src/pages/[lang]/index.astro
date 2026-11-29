@@ -53,6 +53,21 @@ const portraits = import.meta.glob<{ default: ImageMetadata }>(
 );
 const portrait = Object.values(portraits)[0]?.default;
 
+// ADR-0039: project screenshots, keyed by repository from the file name
+// (`agent-radar.png` belongs to `JSisques/agent-radar`).
+const screenshots = import.meta.glob<{ default: ImageMetadata }>(
+  "../../assets/personal/projects/*.{jpg,jpeg,png,webp,avif}",
+  { eager: true },
+);
+const projectImages: Record<string, ImageMetadata> = {};
+for (const repository of featuredRepositories) {
+  const name = repository.split("/")[1];
+  const match = Object.entries(screenshots).find(([path]) =>
+    path.split("/").pop()?.startsWith(`${name}.`),
+  );
+  if (match) projectImages[repository] = match[1].default;
+}
+
 // The same conditions decide whether each section renders below, so the
 // header links only to sections that exist.
 const sections = [
@@ -79,13 +94,11 @@ const sections = [
   locale={locale}
   sections={sections}
 >
-  <div
-    class="mx-auto max-w-7xl space-y-24 px-4 pb-24 sm:px-6 lg:space-y-36 lg:px-8 lg:pb-36"
-  >
+  <div class="page-gutter pt-6 pb-24 lg:pb-36">
     <Hero locale={locale} headline={about?.headline} photo={portrait} />
-    {about && <AboutSection locale={locale} about={about} />}
-    <ExperienceSection locale={locale} entries={experience} />
-    <ProjectsSection locale={locale} projects={projects} />
   </div>
+  {about && <AboutSection locale={locale} about={about} />}
+  <ExperienceSection locale={locale} entries={experience} />
+  <ProjectsSection locale={locale} projects={projects} images={projectImages} />
   <ContactSection locale={locale} />
 </BaseLayout>

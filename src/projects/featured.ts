@@ -2,4 +2,5 @@
 export const featuredRepositories = [
   "JSisques/portfolio",
   "JSisques/agent-radar",
+  "JSisques/homelab",
 ] as const;

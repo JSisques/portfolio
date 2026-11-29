@@ -58,12 +58,12 @@ const { locale, headline, photo } = Astro.props;
           sizes="(min-width: 1024px) 40vw, 28rem"
           loading="eager"
           fetchpriority="high"
-          class="aspect-4/5 w-full rounded-md bg-surface object-contain object-bottom"
+          class="aspect-4/5 max-h-svh w-full rounded-md bg-surface object-contain object-bottom"
         />
       ) : (
         <div
           data-photo-placeholder
-          class="flex aspect-4/5 w-full items-center justify-center rounded-md bg-surface text-sm font-semibold"
+          class="flex aspect-4/5 max-h-svh w-full items-center justify-center rounded-md bg-surface text-sm font-semibold"
         >
           [FOTO]
         </div>

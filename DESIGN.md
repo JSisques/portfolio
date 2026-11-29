@@ -6,13 +6,13 @@ Visual direction for jsisques.net. Defined by the site owner through a Socratic 
 
 > A professional showcase portfolio for recruiters and technical profiles, in a bold, warm, portrait-led visual language (ADR-0038).
 >
-> Dial: ENERGY 3 / RHYTHM 3 / MOTION 1
+> Dial: ENERGY 3 / RHYTHM 3 / MOTION 2
 
-| Dial   | Value      | Reason                                                                                                                                                        |
-| ------ | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ENERGY | 3, bold    | The owner's references (ADR-0038) lead with a large portrait and poster-scale type. Calm areas set off a few very large elements.                             |
-| RHYTHM | 3, varied  | Each section takes the shape its content needs: a lead statement, a timeline, large project rows, a full-bleed contact block.                                 |
-| MOTION | 1, minimal | Hover and focus states, plus brief purposeful transitions (for example, theme change). Protects performance (ADR-0023) and respects `prefers-reduced-motion`. |
+| Dial   | Value     | Reason                                                                                                                                                                        |
+| ------ | --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| ENERGY | 3, bold   | The owner's references (ADR-0038) lead with a large portrait and poster-scale type. Calm areas set off a few very large elements.                                             |
+| RHYTHM | 3, varied | Each section takes the shape its content needs: a lead statement, a timeline, large project rows, a full-bleed contact block.                                                 |
+| MOTION | 2, subtle | Sections fade and rise once as they enter the viewport; project rows shift on hover (ADR-0039). Nothing in view on load is hidden, and `prefers-reduced-motion` turns it off. |
 
 ## Personality
 
@@ -37,6 +37,7 @@ Rules:
 
 - Values are starting points. Each pairing is tuned to meet WCAG AA contrast in both themes before shipping.
 - **The accent is used at key moments only:** links, the contact action, focus indicators, the identity motif, and one full-bleed color block (the contact section). It is not spread over headings, icons, or other backgrounds.
+- **Color bands (ADR-0039):** sections alternate full-bleed backgrounds so the page has a light and dark rhythm: experience on an ink band, projects on the surface, contact on the accent. A band redefines the color tokens, so contrast holds inside it.
 - No gradients, glows, or background patterns.
 
 ## Typography
@@ -59,6 +60,10 @@ Rules:
 - **Mobile:** there is no margin. Notes are integrated inline in the text flow without breaking reading.
 - Notes always link to something real (an ADR, a pull request, a repository). No decorative notes.
 
+## Layout
+
+- Full width: pages span the viewport with side margins, no centered maximum width (ADR-0039). Long text keeps a readable measure inside its grid columns.
+
 ## Mobile
 
 Mobile is designed from the start, not adapted at the end:
@@ -77,4 +82,4 @@ Mobile is designed from the start, not adapted at the end:
 
 - A real cut-out portrait of the owner is the center of the hero. Until it exists, the hero shows a slot labeled `[FOTO]`. No generated avatars or placeholders presented as final.
 - Projects may show a large screenshot provided by the owner; without one, the project is text only.
-- No generic illustrations, stock images, or decorative icons.
+- No generic illustrations, stock images, or decorative icons. Functional brand icons that identify a destination (the contact links) are allowed (ADR-0039).

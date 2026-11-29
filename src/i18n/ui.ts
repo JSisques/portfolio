@@ -10,6 +10,7 @@ interface UiStrings {
   heroCv: string;
   sourceCode: string;
   contactIntro: string;
+  contactEmailLink: string;
   aboutHeading: string;
   experienceHeading: string;
   responsibilitiesHeading: string;
@@ -47,6 +48,7 @@ const es: UiStrings = {
   heroCv: "Descargar CV (PDF)",
   sourceCode: "Código fuente de esta web",
   contactIntro: "Escríbeme directamente o usa el formulario.",
+  contactEmailLink: "Correo: hello@jsisques.net",
   aboutHeading: "Sobre mí",
   experienceHeading: "Experiencia",
   responsibilitiesHeading: "Responsabilidades",
@@ -87,6 +89,7 @@ const en: UiStrings = {
   heroCv: "Download CV (PDF)",
   sourceCode: "Source code of this site",
   contactIntro: "Write to me directly or use the form.",
+  contactEmailLink: "Email: hello@jsisques.net",
   aboutHeading: "About me",
   experienceHeading: "Experience",
   responsibilitiesHeading: "Responsibilities",

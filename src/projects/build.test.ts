@@ -26,9 +26,19 @@ const radar: RepositoryData = {
   homepage: null,
 };
 
+const homelab: RepositoryData = {
+  fullName: "JSisques/homelab",
+  language: null,
+  stars: 0,
+  updatedAt: "2026-11-28T08:00:00Z",
+  url: "https://github.com/JSisques/homelab",
+  homepage: null,
+};
+
 const githubData: Record<string, RepositoryData> = {
   "JSisques/portfolio": portfolio,
   "JSisques/agent-radar": radar,
+  "JSisques/homelab": homelab,
 };
 
 function narrativeFor(

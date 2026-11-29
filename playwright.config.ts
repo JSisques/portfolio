@@ -12,6 +12,10 @@ export default defineConfig({
   use: {
     baseURL: "http://localhost:4321",
     trace: "on-first-retry",
+    // ADR-0039: with reduced motion no block waits hidden for the scroll
+    // reveal, so audits and layout checks see every section. The reveal
+    // has its own spec with motion allowed.
+    contextOptions: { reducedMotion: "reduce" },
   },
   projects: [
     {

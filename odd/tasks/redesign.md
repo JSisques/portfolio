@@ -14,17 +14,27 @@ Branch: `feat/redesign`. Delivery: `ask-on-risk`. Test runner: Vitest (`pnpm tes
 - S7. Footer with a link to the source code.
 - S8. Both themes pass the axe audit; no horizontal overflow at 320px; all quality gates pass.
 - S9. New direction (ADR-0038) from the owner's references https://rezaghz.com/ https://dennissnellenberg.com/ https://watracz.com/: ENERGY 3 / RHYTHM 3 / MOTION 1, Archivo headings, portrait-led hero with a labeled `[FOTO]` slot until the photo exists, full-bleed petrol contact block, varied section compositions. DESIGN.md rewritten to match.
+- S10. Color bands (ADR-0039): experience on an ink band, projects on the surface band, contact on the accent; every band keeps WCAG AA in both themes.
+- S11. Project images: a screenshot at `src/assets/personal/projects/<repository name>.<ext>` is shown, optimized, with the project title as alt text; without one the project is text only.
+- S12. Motion (MOTION 2): sections fade and rise once on entering the viewport; content in view on load, no-JS visitors, and `prefers-reduced-motion: reduce` never see hidden content; project rows shift slightly on hover.
+- S13. "Y esto deberían ser iconos hello@jsisques.net LinkedIn github.com/JSisques": the three contact links are icon links with accessible names.
+- S15. "Y habría que meter el proyecto de homelab tambien": `JSisques/homelab` is a featured project (design phase, said as such).
+- S14. "Y tambien que la web ocupe todo el ancho de la pantalla": no centered maximum width; side margins only.
 
 ## Tasks
 
-| ID  | Specs  | Route  | Status | Evidence |
-| --- | ------ | ------ | ------ | -------- |
-| T1  | S1, S2 | inline | done   | see L3   |
-| T2  | S3, S4 | inline | done   | see L3   |
-| T3  | S5     | inline | done   | see L3   |
-| T4  | S6, S7 | inline | done   | see L3   |
-| T5  | S8     | inline | done   | see L3   |
-| T6  | S9     | inline | done   | see L5   |
+| ID  | Specs    | Route  | Status | Evidence |
+| --- | -------- | ------ | ------ | -------- |
+| T1  | S1, S2   | inline | done   | see L3   |
+| T2  | S3, S4   | inline | done   | see L3   |
+| T3  | S5       | inline | done   | see L3   |
+| T4  | S6, S7   | inline | done   | see L3   |
+| T5  | S8       | inline | done   | see L3   |
+| T6  | S9       | inline | done   | see L5   |
+| T7  | S10, S14 | inline | done   | see L8   |
+| T8  | S11      | inline | done   | see L8   |
+| T9  | S12      | inline | done   | see L8   |
+| T10 | S13      | inline | done   | see L8   |
 
 ## Log
 
@@ -34,3 +44,5 @@ Branch: `feat/redesign`. Delivery: `ask-on-risk`. Test runner: Vitest (`pnpm tes
 - L4 (2026-11-29, user): "Puff sigue sin convencerme nada", then "Te paso referencias mejor: https://rezaghz.com/ https://dennissnellenberg.com/ https://watracz.com/". Owner confirmed a portrait is possible and approved the direction recorded in ADR-0038.
 - L5 (2026-11-29): RED observed for the labeled photo slot. GREEN: `pnpm test` 239 passed, `pnpm check`, `pnpm lint` exit 0, `pnpm test:e2e` 75 passed. Visual check at 1440px light and dark and 390px. Only the Archivo weight axis ships (35 KB). Source Serif 4 removed, CV headings move to Archivo. Pending: the portrait (`src/assets/personal/portrait.*`) and project screenshots from the owner.
 - L6 (2026-11-29, user): "Rellenemos los real data", source: the owner's LinkedIn profile export. Filled about, four experience entries (Supply Nexus's three junior roles merged), two CV-only studies, both project narratives, and the LinkedIn URL, in ES and EN (EN translated). No metrics added beyond the profile. `pnpm test` 239, `pnpm test:e2e` 75, `check`, `lint`, `format:check` pass.
+- L7 (2026-11-29, user): "Pufff hay algo del diseño que sigue sin convencerme la web es muy plana". Chosen levers: project images, subtle motion (MOTION 2), color bands. Then: "Y esto deberían ser iconos hello@jsisques.net LinkedIn github.com/JSisques" and "Y tambien que la web ocupe todo el ancho de la pantalla". Recorded in ADR-0039. No README in the repositories has a screenshot, so project images need the owner's screenshots.
+- L8 (2026-11-29, user): "Y habría que meter el proyecto de homelab tambien", "Tambien falta diseñar un logo y un favicon o algo" (logo needs the owner's confirmation, antislop R-23, not built yet). Done: ink and surface bands (new `--dark-ink` #0e0d0b for the dark theme, contrast pinned in `contrast.test.ts`), full width with `page-gutter`, contact icon links, optional project screenshots, scroll reveal and hover shift (MOTION 2), homelab featured. RED observed for contact icons and project image; the reveal spec was written before the script but not run in between. GREEN: `pnpm test` 242, `pnpm test:e2e` 78 (e2e now default to reduced motion; `reveal.spec.ts` runs with motion), `check`, `lint`, `format:check` pass. Visual check at 1440 light/dark, 1920, 390.

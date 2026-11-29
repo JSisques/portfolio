@@ -41,6 +41,9 @@
   --dark-heading: #f2ede5;
   --dark-accent: #6bb3c8;
   --dark-on-accent: #0a1519;
+  /* ADR-0039: ink band in the dark theme, deeper than the background so it
+     stays distinct from both the page and the surface band. */
+  --dark-ink: #0e0d0b;
 
   /* Semantic tokens. Dark is the fallback theme (ADR-0028). */
   --background: var(--dark-background);
@@ -49,6 +52,7 @@
   --heading: var(--dark-heading);
   --accent: var(--dark-accent);
   --on-accent: var(--dark-on-accent);
+  --ink-band: var(--dark-ink);
   color-scheme: dark;
 }
 
@@ -60,6 +64,7 @@
     --heading: var(--light-heading);
     --accent: var(--light-accent);
     --on-accent: var(--light-on-accent);
+    --ink-band: var(--dark-background);
     color-scheme: light;
   }
 }
@@ -71,6 +76,7 @@
   --heading: var(--light-heading);
   --accent: var(--light-accent);
   --on-accent: var(--light-on-accent);
+  --ink-band: var(--dark-background);
   color-scheme: light;
 }
 
@@ -81,7 +87,56 @@
   --heading: var(--dark-heading);
   --accent: var(--dark-accent);
   --on-accent: var(--dark-on-accent);
+  --ink-band: var(--dark-ink);
   color-scheme: dark;
+}
+
+/* ADR-0039 color bands. A band redefines the semantic tokens for everything
+   inside it, so components keep their contrast without overrides. The ink
+   band uses the dark palette: on the dark background in the light theme, on
+   a deeper ink in the dark theme so it still reads as a separate band. */
+[data-band="ink"] {
+  --background: var(--ink-band);
+  --surface: var(--dark-surface);
+  --body: var(--dark-body);
+  --heading: var(--dark-heading);
+  --accent: var(--dark-accent);
+  --on-accent: var(--dark-on-accent);
+  color-scheme: dark;
+  background-color: var(--background);
+  color: var(--body);
+}
+
+[data-band="surface"] {
+  background-color: var(--surface);
+}
+
+/* ADR-0039 (MOTION 2): the reveal script marks blocks below the fold as
+   pending; they fade and rise once when they enter the viewport. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal] {
+    transition:
+      opacity 700ms ease-out,
+      transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  [data-reveal-pending] {
+    opacity: 0;
+    transform: translateY(--spacing(8));
+  }
+}
+
+/* ADR-0039 full width: side margins instead of a centered maximum width. */
+@utility page-gutter {
+  padding-inline: --spacing(5);
+
+  @media (width >= 40rem) {
+    padding-inline: --spacing(8);
+  }
+
+  @media (width >= 80rem) {
+    padding-inline: --spacing(16);
+  }
 }
 
 @theme inline {

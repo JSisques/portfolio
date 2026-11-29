@@ -1,0 +1,24 @@
+<script>
+  // ADR-0039 (MOTION 2): blocks marked `data-reveal` below the fold wait
+  // hidden (`data-reveal-pending`) and reveal once as they enter the
+  // viewport. Nothing in view on load is hidden, nothing is hidden without
+  // JavaScript, and reduced motion turns the whole behavior off.
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!reduce && "IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          entry.target.removeAttribute("data-reveal-pending");
+          observer.unobserve(entry.target);
+        }
+      },
+      { rootMargin: "0px 0px -10% 0px" },
+    );
+    for (const block of document.querySelectorAll("[data-reveal]")) {
+      if (block.getBoundingClientRect().top < window.innerHeight) continue;
+      block.setAttribute("data-reveal-pending", "");
+      observer.observe(block);
+    }
+  }
+</script>
