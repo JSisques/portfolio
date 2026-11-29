@@ -66,7 +66,7 @@ const alternates = site ? alternateLinks(pathname, site.href) : [];
     >
       {t(locale, "skipLink")}
     </a>
-    <header>
+    <header id="top">
       <div
         class="flex flex-wrap items-center justify-between gap-x-6 page-gutter py-3"
       >
@@ -111,17 +111,61 @@ const alternates = site ? alternateLinks(pathname, site.href) : [];
     <main id="content">
       <slot />
     </main>
-    <footer>
+    <!--
+      The footer closes the page on the ink band (ADR-0039), after the accent
+      contact block: the wordmark at poster scale, the same section links as
+      the header plus back to top, and a bottom line with the copyright and
+      links to the source code and the recorded decisions.
+    -->
+    <footer data-band="ink" class="page-gutter pt-20 pb-8 lg:pt-28">
       <div
-        class="flex flex-col gap-x-6 page-gutter py-6 text-sm sm:flex-row sm:items-center sm:justify-between"
+        class="flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between"
       >
-        <p>Javier Plaza Sisqués</p>
-        <a
-          href="https://github.com/JSisques/portfolio"
-          class="inline-flex min-h-11 items-center"
+        <p
+          class="font-display text-display leading-none font-black tracking-tighter text-heading"
         >
-          {t(locale, "sourceCode")}
-        </a>
+          JSisques
+        </p>
+        <nav aria-label={t(locale, "footerNavLabel")}>
+          <ul class="flex flex-wrap gap-x-6 text-lg lg:flex-col lg:items-end">
+            {
+              sections.map((section) => (
+                <li>
+                  <a
+                    href={`#${section.id}`}
+                    class="inline-flex min-h-11 items-center text-body hover:text-heading"
+                  >
+                    {section.label}
+                  </a>
+                </li>
+              ))
+            }
+            <li>
+              <a href="#top" class="inline-flex min-h-11 items-center">
+                {t(locale, "backToTop")}
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+      <div
+        class="mt-12 flex flex-col gap-x-8 border-t border-rule pt-4 text-sm sm:flex-row sm:items-center sm:justify-between"
+      >
+        <p class="py-3">© {new Date().getFullYear()} Javier Plaza Sisqués</p>
+        <p class="flex flex-wrap gap-x-6">
+          <a
+            href="https://github.com/JSisques/portfolio"
+            class="inline-flex min-h-11 items-center"
+          >
+            {t(locale, "sourceCode")}
+          </a>
+          <a
+            href="https://github.com/JSisques/portfolio/tree/main/docs/adr"
+            class="inline-flex min-h-11 items-center"
+          >
+            {t(locale, "decisionRecords")}
+          </a>
+        </p>
       </div>
     </footer>
     <Reveal />

@@ -48,6 +48,36 @@ describe("base layout brand", () => {
   });
 });
 
+function footer(html: string): string {
+  return html.match(/<footer\b[\s\S]*?<\/footer>/)?.[0] ?? "";
+}
+
+// The footer closes the page: it repeats the section links the page
+// declares, links back to the top, to the source code and to the recorded
+// decisions, and carries the copyright of the build year.
+describe("base layout footer", () => {
+  it("links to every declared section and back to the top", async () => {
+    const html = footer(await render([{ id: "projects", label: "Proyectos" }]));
+    expect(html).toMatch(/<a\b[^>]*href="#projects"[^>]*>\s*Proyectos\s*<\/a>/);
+    expect(html).toMatch(/<a\b[^>]*href="#top"[^>]*>\s*Volver arriba\s*<\/a>/);
+  });
+
+  it("links to the source code and to the decision records", async () => {
+    const html = footer(await render([]));
+    expect(html).toContain('href="https://github.com/JSisques/portfolio"');
+    expect(html).toContain(
+      'href="https://github.com/JSisques/portfolio/tree/main/docs/adr"',
+    );
+  });
+
+  it("carries the copyright of the build year", async () => {
+    const html = footer(await render([]));
+    expect(html).toContain(
+      `© ${new Date().getFullYear()} Javier Plaza Sisqués`,
+    );
+  });
+});
+
 describe("base layout navigation", () => {
   it("links to every declared section, labeled", async () => {
     const html = header(

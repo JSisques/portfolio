@@ -137,6 +137,12 @@
   min-height: calc(100svh - --spacing(32));
 }
 
+/* Poster-scale wordmark in the footer: grows with the viewport and stays
+   inside it at 320 px. */
+@utility text-display {
+  font-size: clamp(3rem, 16vw, 18rem);
+}
+
 /* ADR-0039 full width: side margins instead of a centered maximum width. */
 @utility page-gutter {
   padding-inline: --spacing(5);
