@@ -7,7 +7,8 @@ export type BuildTarget = "cloudflare" | "node";
 export function buildTarget(env: {
   BUILD_TARGET?: string | undefined;
 }): BuildTarget {
-  const target = env.BUILD_TARGET ?? "cloudflare";
+  // Unset or empty (an unset CI variable) is the production build.
+  const target = env.BUILD_TARGET || "cloudflare";
   if (target !== "cloudflare" && target !== "node") {
     throw new Error(
       `Unknown BUILD_TARGET: ${target} (expected cloudflare or node)`,

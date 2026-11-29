@@ -31,6 +31,7 @@ describe("buildTarget", () => {
   it("is node only when BUILD_TARGET is node", () => {
     expect(buildTarget({ BUILD_TARGET: "node" })).toBe("node");
     expect(buildTarget({})).toBe("cloudflare");
+    expect(buildTarget({ BUILD_TARGET: "" })).toBe("cloudflare");
     expect(buildTarget({ BUILD_TARGET: "cloudflare" })).toBe("cloudflare");
   });
 

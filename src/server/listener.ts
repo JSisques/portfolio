@@ -41,6 +41,14 @@ export function createRequestListener({
         return;
       }
     }
-    void handler(req, res);
+    // An error the handler does not answer itself must not become an
+    // unhandled rejection, which would stop the process.
+    Promise.resolve()
+      .then(() => handler(req, res))
+      .catch((error: unknown) => {
+        console.error(`node server: ${String(error)}`);
+        if (!res.headersSent) res.writeHead(500);
+        res.end();
+      });
   };
 }
