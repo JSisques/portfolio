@@ -112,22 +112,20 @@ const alternates = site ? alternateLinks(pathname, site.href) : [];
       <slot />
     </main>
     <!--
-      The footer closes the page on the ink band (ADR-0039), after the accent
-      contact block: the wordmark at poster scale, the same section links as
-      the header plus back to top, and a bottom line with the copyright and
-      links to the source code and the recorded decisions.
+      A compact closing band on the ink background (ADR-0039): the wordmark,
+      the same section links as the header plus back to top, and a bottom
+      line with the copyright and links to the source code and the recorded
+      decisions.
     -->
-    <footer data-band="ink" class="page-gutter pt-20 pb-8 lg:pt-28">
+    <footer data-band="ink" class="page-gutter pt-10 pb-6">
       <div
-        class="flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between"
+        class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between"
       >
-        <p
-          class="font-display text-display leading-none font-black tracking-tighter text-heading"
-        >
+        <p class="font-display text-2xl font-black tracking-tight text-heading">
           JSisques
         </p>
         <nav aria-label={t(locale, "footerNavLabel")}>
-          <ul class="flex flex-wrap gap-x-6 text-lg lg:flex-col lg:items-end">
+          <ul class="flex flex-wrap gap-x-6">
             {
               sections.map((section) => (
                 <li>
@@ -149,7 +147,7 @@ const alternates = site ? alternateLinks(pathname, site.href) : [];
         </nav>
       </div>
       <div
-        class="mt-12 flex flex-col gap-x-8 border-t border-rule pt-4 text-sm sm:flex-row sm:items-center sm:justify-between"
+        class="mt-6 flex flex-col gap-x-8 border-t border-rule pt-2 text-sm sm:flex-row sm:items-center sm:justify-between"
       >
         <p class="py-3">© {new Date().getFullYear()} Javier Plaza Sisqués</p>
         <p class="flex flex-wrap gap-x-6">
