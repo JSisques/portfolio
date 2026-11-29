@@ -16,6 +16,7 @@ import {
 const about = {
   locale: "es",
   visibility: "both",
+  headline: "[REAL DATA]",
   summary: "[REAL DATA]",
   stack: "[REAL DATA]",
   workingStyle: "[REAL DATA]",
@@ -45,6 +46,18 @@ describe("visibility", () => {
     expect(aboutSchema.safeParse({ ...about, visibility: "web" }).success).toBe(
       false,
     );
+  });
+});
+
+describe("about", () => {
+  it("accepts an entry with a headline", () => {
+    expect(aboutSchema.safeParse(about).success).toBe(true);
+  });
+
+  it("requires the headline shown under the name in the hero", () => {
+    const withoutHeadline: Partial<typeof about> = { ...about };
+    delete withoutHeadline.headline;
+    expect(aboutSchema.safeParse(withoutHeadline).success).toBe(false);
   });
 });
 

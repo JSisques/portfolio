@@ -15,14 +15,14 @@ const { notes } = Astro.props;
   notes.length > 0 && (
     <aside
       data-margin-notes
-      class="mt-2 border-l-2 border-accent pl-3 text-sm xl:absolute xl:top-0 xl:left-full xl:mt-0 xl:ml-8 xl:w-56"
+      class="mt-4 border-l-2 border-accent pl-3 xl:absolute xl:top-0 xl:left-full xl:mt-0 xl:ml-10 xl:w-56"
     >
       <ul>
         {notes.map((note) => (
           <li>
             <a
               href={note.href}
-              class="inline-flex min-h-11 items-center text-accent underline-offset-2 hover:underline focus-visible:underline"
+              class="inline-flex min-h-11 items-center font-serif text-sm leading-snug text-accent italic underline-offset-2 hover:underline focus-visible:underline"
             >
               {note.label}
             </a>

@@ -13,6 +13,7 @@ import AboutSection from "../../components/AboutSection.astro";
 import ExperienceSection from "../../components/ExperienceSection.astro";
 import ProjectsSection from "../../components/ProjectsSection.astro";
 import ContactSection from "../../components/ContactSection.astro";
+import Hero from "../../components/Hero.astro";
 import { featuredRepositories } from "../../projects/featured.js";
 import { loadRepositoryData } from "../../projects/load.js";
 import { buildProjects } from "../../projects/build.js";
@@ -42,15 +43,35 @@ const projects = buildProjects(
   await loadRepositoryData(featuredRepositories),
   locale,
 );
+
+// The same conditions decide whether each section renders below, so the
+// header links only to sections that exist.
+const sections = [
+  { id: "about", label: t(locale, "aboutHeading"), shown: about !== undefined },
+  {
+    id: "experience",
+    label: t(locale, "experienceHeading"),
+    shown: experience.length > 0,
+  },
+  {
+    id: "projects",
+    label: t(locale, "projectsHeading"),
+    shown: projects.length > 0,
+  },
+  { id: "contact", label: t(locale, "contactHeading"), shown: true },
+]
+  .filter((section) => section.shown)
+  .map(({ id, label }) => ({ id, label }));
 ---
 
 <BaseLayout
   title="Javier Plaza Sisqués"
   description={t(locale, "siteDescription")}
   locale={locale}
+  sections={sections}
 >
-  <h1>Javier Plaza Sisqués</h1>
-  <div class="mt-10 space-y-16">
+  <Hero locale={locale} headline={about?.headline} />
+  <div class="space-y-20 lg:space-y-28">
     {about && <AboutSection locale={locale} about={about} />}
     <ExperienceSection locale={locale} entries={experience} />
     <ProjectsSection locale={locale} projects={projects} />

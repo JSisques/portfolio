@@ -1,0 +1,43 @@
+---
+import { pdfPath } from "../cv/paths.js";
+import type { Locale } from "../i18n/locales.js";
+import { t } from "../i18n/ui.js";
+
+// DESIGN.md: the single focal point of the home page. The contact action is
+// the only accent-filled element; the CV download is secondary.
+interface Props {
+  locale: Locale;
+  headline?: string | undefined;
+}
+
+const { locale, headline } = Astro.props;
+---
+
+<div class="pt-10 pb-20 sm:pt-16 lg:pt-24 lg:pb-28">
+  <h1
+    class="max-w-5xl text-5xl leading-none font-semibold tracking-tight text-balance sm:text-7xl lg:text-8xl"
+  >
+    Javier Plaza Sisqués
+  </h1>
+  {
+    headline && (
+      <p class="mt-6 max-w-2xl text-xl text-heading sm:mt-8 sm:text-2xl">
+        {headline}
+      </p>
+    )
+  }
+  <div class="mt-10 flex flex-wrap gap-3">
+    <a
+      href="#contact"
+      class="inline-flex min-h-11 items-center rounded-sm bg-accent px-5 font-semibold text-on-accent hover:no-underline"
+    >
+      {t(locale, "heroContact")}
+    </a>
+    <a
+      href={pdfPath(locale)}
+      class="inline-flex min-h-11 items-center rounded-sm border border-heading px-5 font-semibold text-heading hover:bg-surface hover:no-underline motion-safe:transition-colors"
+    >
+      {t(locale, "heroCv")}
+    </a>
+  </div>
+</div>

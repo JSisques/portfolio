@@ -67,11 +67,14 @@ test.describe("home page", () => {
   }) => {
     await page.setViewportSize(MOBILE_VIEWPORT);
     await page.goto("/es/");
+    // Section anchors are hidden below md; hidden elements are not targets.
     const boxes = await page.$$eval("header a, header button", (els) =>
-      els.map((el) => {
-        const rect = el.getBoundingClientRect();
-        return { width: rect.width, height: rect.height };
-      }),
+      els
+        .filter((el) => el.checkVisibility())
+        .map((el) => {
+          const rect = el.getBoundingClientRect();
+          return { width: rect.width, height: rect.height };
+        }),
     );
     expect(boxes.length).toBeGreaterThan(0);
     for (const box of boxes) {

@@ -30,6 +30,8 @@ const entryBase = {
 
 export const aboutSchema = z.object({
   ...entryBase,
+  // DESIGN.md: one line under the name in the home hero.
+  headline: z.string().min(1),
   summary: z.string().min(1),
   stack: z.string().min(1),
   workingStyle: z.string().min(1),

@@ -4,8 +4,8 @@ import { t } from "../i18n/ui.js";
 import type { Project } from "../projects/types.js";
 import MarginNotes from "./MarginNotes.astro";
 
-// DESIGN.md: projects are comparable entries on the secondary surface,
-// separated from the background by color, never by shadow.
+// DESIGN.md: projects are comparable entries separated by hairline rules,
+// never by shadow. GitHub facts read as one line under the story.
 interface Props {
   locale: Locale;
   projects: Project[];
@@ -22,36 +22,45 @@ const formatUpdated = (iso: string) =>
 
 {
   projects.length > 0 && (
-    <section id="projects" aria-labelledby="projects-heading">
-      <h2 id="projects-heading" class="text-3xl font-semibold">
+    <section
+      id="projects"
+      aria-labelledby="projects-heading"
+      class="home-section"
+    >
+      <h2
+        id="projects-heading"
+        class="text-3xl font-semibold lg:sticky lg:top-8 lg:self-start"
+      >
         {t(locale, "projectsHeading")}
       </h2>
-      <ul class="mt-8 space-y-6">
+      <ul class="mt-4 divide-y divide-rule lg:-mt-2">
         {projects.map((project) => (
-          <li class="relative rounded-md bg-surface p-6">
-            <h3 class="text-xl font-semibold">{project.title}</h3>
-            <p class="mt-1">{project.summary}</p>
-            <h4 class="mt-4 text-sm font-semibold">
+          <li class="relative py-10 first:pt-4 last:pb-0">
+            <h3 class="text-2xl font-semibold">{project.title}</h3>
+            <p class="mt-2 text-lg text-heading">{project.summary}</p>
+            <h4 class="mt-6 font-sans text-sm font-semibold">
               {t(locale, "projectStoryHeading")}
             </h4>
-            <p class="mt-2">{project.story}</p>
-            <dl class="mt-4 space-y-1">
+            <p class="mt-1">{project.story}</p>
+            <dl class="mt-6 flex flex-wrap gap-x-6 gap-y-1 text-sm">
               {project.github.language !== null && (
-                <div class="flex gap-2">
-                  <dt class="text-sm font-semibold">
+                <div class="flex gap-1.5">
+                  <dt class="font-semibold text-heading">
                     {t(locale, "projectLanguage")}
                   </dt>
                   <dd>{project.github.language}</dd>
                 </div>
               )}
-              <div class="flex gap-2">
-                <dt class="text-sm font-semibold">
-                  {t(locale, "projectStars")}
-                </dt>
-                <dd>{project.github.stars}</dd>
-              </div>
-              <div class="flex gap-2">
-                <dt class="text-sm font-semibold">
+              {project.github.stars > 0 && (
+                <div class="flex gap-1.5">
+                  <dt class="font-semibold text-heading">
+                    {t(locale, "projectStars")}
+                  </dt>
+                  <dd>{project.github.stars}</dd>
+                </div>
+              )}
+              <div class="flex gap-1.5">
+                <dt class="font-semibold text-heading">
                   {t(locale, "projectUpdated")}
                 </dt>
                 <dd>
@@ -61,13 +70,19 @@ const formatUpdated = (iso: string) =>
                 </dd>
               </div>
             </dl>
-            <p class="mt-3 flex flex-wrap gap-x-4">
-              <a href={project.github.url}>
+            <p class="mt-3 flex flex-wrap gap-x-6">
+              <a
+                href={project.github.url}
+                class="inline-flex min-h-11 items-center font-semibold"
+              >
                 <span class="sr-only">{project.title}: </span>
                 {t(locale, "projectRepositoryLink")}
               </a>
               {project.github.homepage && (
-                <a href={project.github.homepage}>
+                <a
+                  href={project.github.homepage}
+                  class="inline-flex min-h-11 items-center font-semibold"
+                >
                   <span class="sr-only">{project.title}: </span>
                   {t(locale, "projectHomepageLink")}
                 </a>

@@ -28,6 +28,7 @@ function fixture(locale: Locale, notes: MarginNote[]): About {
   return {
     locale,
     visibility: "site",
+    headline: "Headline text.",
     summary: "Summary text.",
     stack: "Stack text.",
     workingStyle: "Working style text.",

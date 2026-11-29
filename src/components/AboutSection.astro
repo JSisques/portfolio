@@ -14,12 +14,15 @@ interface Props {
 const { locale, about } = Astro.props;
 ---
 
-<section id="about" aria-labelledby="about-heading">
-  <h2 id="about-heading" class="text-3xl font-semibold">
+<section id="about" aria-labelledby="about-heading" class="home-section">
+  <h2
+    id="about-heading"
+    class="text-3xl font-semibold lg:sticky lg:top-8 lg:self-start"
+  >
     {t(locale, "aboutHeading")}
   </h2>
-  <div class="relative mt-4 space-y-4">
-    <p>{about.summary}</p>
+  <div class="relative mt-6 space-y-5 lg:mt-0">
+    <p class="text-xl text-heading">{about.summary}</p>
     <p>{about.stack}</p>
     <p>{about.workingStyle}</p>
     <MarginNotes notes={about.notes} />

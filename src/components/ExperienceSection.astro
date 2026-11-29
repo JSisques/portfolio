@@ -4,8 +4,9 @@ import type { Locale } from "../i18n/locales.js";
 import { t } from "../i18n/ui.js";
 import MarginNotes from "./MarginNotes.astro";
 
-// DESIGN.md: the experience is a timeline — the shared section structure,
-// broken here by the list shape with a rule along the roles.
+// DESIGN.md: the experience is a timeline, the break in the shared section
+// structure: a rule along the roles with a marker per role, the period first
+// so the chronology reads at a glance.
 interface Props {
   locale: Locale;
   entries: Experience[];
@@ -17,34 +18,46 @@ const roles = [...entries].sort((a, b) => a.order - b.order);
 
 {
   roles.length > 0 && (
-    <section id="experience" aria-labelledby="experience-heading">
-      <h2 id="experience-heading" class="text-3xl font-semibold">
+    <section
+      id="experience"
+      aria-labelledby="experience-heading"
+      class="home-section"
+    >
+      <h2
+        id="experience-heading"
+        class="text-3xl font-semibold lg:sticky lg:top-8 lg:self-start"
+      >
         {t(locale, "experienceHeading")}
       </h2>
-      <ol class="mt-8 border-l-2 border-surface pl-6">
+      <ol class="mt-8 border-l-2 border-rule lg:mt-1">
         {roles.map((entry) => (
-          <li class="relative pb-10 last:pb-0">
-            <h3 class="text-xl font-semibold">{entry.role}</h3>
-            <p class="mt-1">
-              {entry.company} · {entry.period}
-            </p>
-            <h4 class="mt-4 text-sm font-semibold">
-              {t(locale, "responsibilitiesHeading")}
-            </h4>
-            <ul class="mt-2 list-disc pl-5">
-              {entry.responsibilities.map((item) => (
-                <li class="mt-1">{item}</li>
-              ))}
-            </ul>
-            <h4 class="mt-4 text-sm font-semibold">
-              {t(locale, "impactHeading")}
-            </h4>
-            <ul class="mt-2 list-disc pl-5">
-              {entry.impact.map((item) => (
-                <li class="mt-1">{item}</li>
-              ))}
-            </ul>
-            <MarginNotes notes={entry.notes} />
+          <li class="relative pb-14 pl-8 last:pb-0">
+            <span
+              aria-hidden="true"
+              class="absolute top-1.5 -left-1.5 size-2.5 rounded-full bg-heading ring-4 ring-background"
+            />
+            <p class="text-sm font-semibold tabular-nums">{entry.period}</p>
+            <h3 class="mt-1 text-2xl font-semibold">{entry.role}</h3>
+            <p class="mt-1 text-lg">{entry.company}</p>
+            <div class="relative">
+              <h4 class="mt-6 font-sans text-sm font-semibold">
+                {t(locale, "responsibilitiesHeading")}
+              </h4>
+              <ul class="mt-2 list-disc space-y-1 pl-5">
+                {entry.responsibilities.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+              <h4 class="mt-6 font-sans text-sm font-semibold">
+                {t(locale, "impactHeading")}
+              </h4>
+              <ul class="mt-2 list-disc space-y-1 pl-5">
+                {entry.impact.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+              <MarginNotes notes={entry.notes} />
+            </div>
           </li>
         ))}
       </ol>

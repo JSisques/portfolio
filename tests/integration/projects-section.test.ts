@@ -135,6 +135,18 @@ describe("projects section", () => {
     },
   );
 
+  it.each(locales)(
+    "omits the stars when the repository has none in %s",
+    async (locale) => {
+      const html = await render({
+        locale,
+        projects: [project({ github: github({ stars: 0 }) })],
+      });
+      expect(html).not.toContain(t(locale, "projectStars"));
+      expect(html).not.toContain("<dd>0</dd>");
+    },
+  );
+
   it("links the repository always and the homepage only when GitHub has one", async () => {
     const withHomepage = project();
     const htmlWith = await render({ locale: "es", projects: [withHomepage] });

@@ -29,6 +29,7 @@ const about: About = {
   locale: "es",
   visibility: "both",
   notes: [],
+  headline: "Shared headline",
   summary: "Shared summary",
   stack: "Shared stack",
   workingStyle: "Shared working style",

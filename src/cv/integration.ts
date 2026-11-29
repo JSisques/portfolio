@@ -4,6 +4,7 @@ import { fileURLToPath } from "node:url";
 import type { AstroIntegration } from "astro";
 import { chromium } from "@playwright/test";
 import { locales } from "../i18n/locales.js";
+import { pdfDir, pdfPath } from "./paths.js";
 
 // ADR-0029: the CV template is a page that exists only during `astro build`.
 // Once the site is built, each locale is printed to PDF with Playwright and the
@@ -11,12 +12,6 @@ import { locales } from "../i18n/locales.js";
 // `astro dev` or in the deployed site.
 
 export const templateRoute = "cv-template";
-// ADR-0027: the PDFs are personal content.
-export const pdfDir = "personal";
-
-export function pdfPath(locale: string): string {
-  return `/${pdfDir}/cv-${locale}.pdf`;
-}
 
 const contentTypes: Record<string, string> = {
   ".html": "text/html; charset=utf-8",

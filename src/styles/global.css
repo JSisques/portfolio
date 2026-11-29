@@ -91,6 +91,9 @@
   --color-heading: var(--heading);
   --color-accent: var(--accent);
   --color-on-accent: var(--on-accent);
+  /* Hairline rule between sections and list entries, derived from the heading
+     color so it follows the theme. Separates by line, never by shadow. */
+  --color-rule: color-mix(in oklab, var(--heading) 15%, transparent);
   --font-serif: "Source Serif 4 Variable", ui-serif, Georgia, serif;
   --font-sans: "Source Sans 3 Variable", ui-sans-serif, system-ui, sans-serif;
   /* --radius-sm: small controls (buttons, inputs, badges). */
@@ -99,9 +102,25 @@
   --radius-md: 0.5rem;
 }
 
+/* DESIGN.md editorial grid: on desktop the section heading sits in its own
+   column and the content keeps a reading measure, leaving the right margin
+   for the margin notes. Below lg the heading stacks above the content. */
+@utility home-section {
+  border-top: 1px solid var(--color-rule);
+  padding-top: --spacing(12);
+
+  @media (width >= 64rem) {
+    display: grid;
+    grid-template-columns: 12rem minmax(0, 40rem);
+    column-gap: --spacing(12);
+    padding-top: --spacing(16);
+  }
+}
+
 @layer base {
   html {
     @apply bg-background font-sans text-body;
+    line-height: 1.65;
   }
 
   h1,
@@ -112,6 +131,8 @@
   h6 {
     @apply font-serif;
     color: var(--heading);
+    line-height: 1.2;
+    text-wrap: balance;
   }
 
   a {
