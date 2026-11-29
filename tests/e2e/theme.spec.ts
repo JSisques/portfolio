@@ -120,6 +120,16 @@ test.describe("theme toggle", () => {
     await expect.poll(trackColor).not.toBe(await accent());
   });
 
+  // The toggle is only a switch: no visible text, but the accessible name
+  // stays, and the label shows as a tooltip on hover.
+  test("is a bare switch with an accessible name", async ({ page }) => {
+    await page.goto("/es/");
+    const toggle = page.getByRole("button", { name: "Tema oscuro" });
+    await expect(toggle).toBeVisible();
+    expect((await toggle.innerText()).trim()).toBe("");
+    await expect(toggle).toHaveAttribute("title", "Tema oscuro");
+  });
+
   test("is labeled in the page language", async ({ page }) => {
     await page.goto("/en/");
     await expect(

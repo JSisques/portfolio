@@ -13,12 +13,14 @@ const { locale } = Astro.props;
   type="button"
   data-theme-toggle
   aria-pressed="false"
-  class="group inline-flex min-h-11 min-w-11 items-center gap-2 rounded-sm px-3 hover:bg-surface motion-safe:transition-colors"
+  aria-label={t(locale, "themeToggle")}
+  title={t(locale, "themeToggle")}
+  class="group inline-flex min-h-11 min-w-11 items-center justify-center rounded-sm px-2 hover:bg-surface motion-safe:transition-colors"
 >
-  {t(locale, "themeToggle")}
   <!--
-    The pressed state is visible, not only announced: an accent-filled
-    switch with the knob to the right when the dark theme is on.
+    A bare switch: no visible text, the label is the accessible name and a
+    tooltip. The pressed state is visible, not only announced: accent-filled
+    with the knob to the right when the dark theme is on.
   -->
   <span
     data-switch-track
