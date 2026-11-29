@@ -31,23 +31,25 @@ Single source of project rules for every AI agent working in this repository (AD
 - Tests never call real external services (GitHub, email). Use test doubles or mocked HTTP.
 - Use the design tokens defined in the Tailwind theme. Avoid arbitrary one-off values (ADR-0017).
 - Pin exact dependency versions (ADR-0032). `pnpm-lock.yaml` is the only lockfile.
-- Security headers and the CSP are defined once in `src/security/headers.ts` (ADR-0033). The build writes them to `dist/client/_headers` for Cloudflare and `astro preview` serves them on Node. Any new script, style, or external origin needs a CSP update; inline scripts are allowed only by hash.
+- Security headers and the CSP are defined once in `src/security/headers.ts` (ADR-0033). The build writes them to `dist/client/_headers` for Cloudflare, `astro preview` serves them locally, and the container's Node server (`src/server/main.ts`) applies them to every response. Any new script, style, or external origin needs a CSP update; inline scripts are allowed only by hash.
+- Two build targets (ADR-0013): the default Cloudflare build and `BUILD_TARGET=node` for the container image. Code that only one target can load (for example `cloudflare:workers` or the SMTP adapter) lives in that target's contact route (`src/contact/routes/`). Files the Node server loads directly (`src/server/`, `src/security/headers.ts`, `src/contact/site-key.ts`) use `.ts` import paths, because Node runs them with type stripping.
 
 ## Commands
 
-| Command                | Purpose                                                            |
-| ---------------------- | ------------------------------------------------------------------ |
-| `pnpm install`         | Install dependencies.                                              |
-| `pnpm dev`             | Start the local development server.                                |
-| `pnpm build`           | Build the production site.                                         |
-| `pnpm check`           | Type-check with `astro check` (strict).                            |
-| `pnpm lint`            | Lint with ESLint.                                                  |
-| `pnpm format`          | Format every file with Prettier.                                   |
-| `pnpm format:check`    | Check formatting without writing.                                  |
-| `pnpm test`            | Run unit and integration tests with Vitest.                        |
-| `pnpm test:changed`    | Run the Vitest tests affected by commits not yet on `origin/main`. |
-| `pnpm test:e2e`        | Run Playwright end-to-end tests against the built site.            |
-| `pnpm test:lighthouse` | Run Lighthouse CI audits on the built site.                        |
+| Command                | Purpose                                                                |
+| ---------------------- | ---------------------------------------------------------------------- |
+| `pnpm install`         | Install dependencies.                                                  |
+| `pnpm dev`             | Start the local development server.                                    |
+| `pnpm build`           | Build the production site.                                             |
+| `pnpm check`           | Type-check with `astro check` (strict).                                |
+| `pnpm lint`            | Lint with ESLint.                                                      |
+| `pnpm format`          | Format every file with Prettier.                                       |
+| `pnpm format:check`    | Check formatting without writing.                                      |
+| `pnpm test`            | Run unit and integration tests with Vitest.                            |
+| `pnpm test:changed`    | Run the Vitest tests affected by commits not yet on `origin/main`.     |
+| `pnpm test:e2e`        | Run Playwright end-to-end tests against the built site.                |
+| `pnpm test:lighthouse` | Run Lighthouse CI audits on the built site.                            |
+| `pnpm test:container`  | Run the container tests against a running image (`docs/container.md`). |
 
 `pnpm exec playwright install chromium` installs the Chromium browser binary once (required before running `pnpm build` and `pnpm test:e2e`). The build prints the CV PDFs with it (ADR-0029).
 
@@ -61,7 +63,9 @@ Before considering a change done, run the commands that exist in the table above
 
 ## CI
 
-GitHub Actions runs the following checks on every PR to `main` (ADR-0022): PR title (Conventional Commits via commitlint), Prettier formatting, ESLint, `astro check` (type-check), full Vitest suite, Playwright end-to-end, Lighthouse (accessibility, best practices, SEO, performance gates), and `astro build`. All are required for merge.
+GitHub Actions runs the following checks on every PR to `main` (ADR-0022): PR title (Conventional Commits via commitlint), Prettier formatting, ESLint, `astro check` (type-check), full Vitest suite, Playwright end-to-end, Lighthouse (accessibility, best practices, SEO, performance gates), `astro build`, and `Container` (builds the image and runs `pnpm test:container` against it). All are required for merge.
+
+The container image is published to `ghcr.io` by `.github/workflows/container.yml`: `sha-<full commit>` on every push to `main`, `<version>` on `v*` tags, no `latest` (ADR-0013).
 
 CodeQL scans the codebase on every PR and on a weekly schedule (ADR-0033). Dependency updates are handled by Renovate: every update is a `chore(deps):` PR, minor/patch/pin/digest updates are automerged when CI passes, and major updates open a PR for manual review (ADR-0032).
 

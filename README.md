@@ -41,9 +41,9 @@ pnpm dev
 
 ## CI
 
-All PRs to `main` are validated by a GitHub Actions pipeline: PR title (Conventional Commits), format and lint, type-check (`astro check`), full Vitest test suite, Playwright end-to-end, Lighthouse (accessibility, best practices, SEO, performance gates), and build. All checks are required to merge.
+All PRs to `main` are validated by a GitHub Actions pipeline: PR title (Conventional Commits), format and lint, type-check (`astro check`), full Vitest test suite, Playwright end-to-end, Lighthouse (accessibility, best practices, SEO, performance gates), build, and the container image test. All checks are required to merge.
 
-Security headers and a strict Content Security Policy are defined once in `src/security/headers.ts`, written to `dist/client/_headers` for Cloudflare, and served by `astro preview` (ADR-0033). The contact endpoint sets its own response headers, because Worker responses do not get `_headers`.
+Security headers and a strict Content Security Policy are defined once in `src/security/headers.ts`, written to `dist/client/_headers` for Cloudflare, and served by `astro preview` and by the container's Node server (ADR-0033). The contact endpoint sets its own response headers, because Worker responses do not get `_headers`.
 
 CodeQL scans the codebase on every PR and on a weekly schedule (ADR-0033). Dependency updates are handled by Renovate: every update is a `chore(deps):` PR, minor/patch/pin/digest updates are automerged when CI passes, and major updates open a PR for manual review (ADR-0032).
 
@@ -74,11 +74,15 @@ For rollback, the dispatch input accepts a published release tag. The alternativ
 
 ### Contact form
 
-The contact form posts to `/api/contact`, the only on-demand route; every page stays prerendered (ADR-0007, ADR-0014, ADR-0035). The mail adapter is selected by `MAIL_ADAPTER`: `cloudflare` (production `vars` in `wrangler.jsonc`) delivers through the `send_email` binding with the visitor as `Reply-To`; `log` (Previews), unset, or any unknown value only logs, so a Preview or a misconfigured environment never sends email (ADR-0021). `smtp` is reserved for the container target (T13). Nothing is persisted.
+The contact form posts to `/api/contact`, the only on-demand route; every page stays prerendered (ADR-0007, ADR-0014, ADR-0035). The mail adapter is selected by `MAIL_ADAPTER`: `cloudflare` (production `vars` in `wrangler.jsonc`) delivers through the `send_email` binding with the visitor as `Reply-To`; `log` (Previews), unset, or any unknown value only logs, so a Preview or a misconfigured environment never sends email (ADR-0021). `smtp` delivers through an SMTP server on the container target only (ADR-0037). Nothing is persisted.
 
 Production needs a one-time setup by the owner (Email Routing, a verified destination address, a Turnstile widget, three Worker secrets, and the `TURNSTILE_SITE_KEY` variable of the `production` GitHub environment, without which the deploy fails). The steps, a real delivery test from a local Worker, and troubleshooting are in [docs/contact-form.md](docs/contact-form.md).
 
 Previews and local builds use Cloudflare's public Turnstile test keys. For `pnpm dev`, put `TURNSTILE_SECRET_KEY=1x0000000000000000000000000000000AA` in `.dev.vars` (ignored by git).
+
+### Container image
+
+Every push to `main` publishes a container image of the complete site to GHCR as `sha-<full commit>`, and every release tag as `<version>` (ADR-0013). The image runs the Node build target (`BUILD_TARGET=node pnpm build`), applies the same security headers, and takes all its configuration, SMTP and Turnstile included, from environment variables. The pull request job `Container` builds the image and tests a running container. Usage and variables: [docs/container.md](docs/container.md).
 
 ### Releases
 
@@ -91,6 +95,7 @@ Releases are automated with [release-please](https://github.com/googleapis/relea
 - [Design direction](DESIGN.md): visual identity.
 - [Workflow](docs/workflow.md): how decisions are made and how changes reach a release.
 - [Contact form](docs/contact-form.md): production setup, delivery test, and troubleshooting.
+- [Container image](docs/container.md): tags, environment variables, and local build and test.
 - [Agent rules](AGENTS.md): instructions every AI agent follows in this repository.
 
 ## License

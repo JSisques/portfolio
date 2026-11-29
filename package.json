@@ -22,6 +22,7 @@
     "test:changed": "vitest run --changed origin/main --passWithNoTests",
     "test:e2e": "playwright test",
     "test:lighthouse": "lhci autorun",
+    "test:container": "playwright test --config playwright.container.config.ts",
     "prepare": "husky"
   },
   "dependencies": {
