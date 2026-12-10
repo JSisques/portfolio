@@ -1,0 +1,128 @@
+import { describe, it, expect } from "vitest";
+import {
+  experimental_AstroContainer as AstroContainer,
+  type ContainerRenderOptions,
+} from "astro/container";
+
+// ADR-0041: the detail page template of a featured project — the narrative
+// heading, the GitHub facts and links, the screenshot when there is one, the
+// Markdown body, and the margin notes.
+
+import ProjectDetail from "../../src/components/ProjectDetail.astro";
+import type { Project } from "../../src/projects/types.js";
+import { locales } from "../../src/i18n/locales.js";
+import { t } from "../../src/i18n/ui.js";
+
+async function render(
+  props: Record<string, unknown>,
+  body = "<h2>The problem</h2><p>Body text.</p>",
+) {
+  const container = await AstroContainer.create();
+  const renderToString = container.renderToString.bind(container) as (
+    component: unknown,
+    options?: ContainerRenderOptions,
+  ) => Promise<string>;
+  return renderToString(ProjectDetail, { props, slots: { default: body } });
+}
+
+function project(overrides: Partial<Project> = {}): Project {
+  return {
+    repository: "JSisques/homelab",
+    slug: "homelab",
+    title: "homelab",
+    summary: "Infrastructure as code for my homelab.",
+    story: "A short story for the home row.",
+    notes: [],
+    github: {
+      fullName: "JSisques/homelab",
+      language: "Python",
+      stars: 4,
+      updatedAt: "2026-12-09T10:00:00Z",
+      url: "https://github.com/JSisques/homelab",
+      homepage: "https://homelab.example",
+    },
+    ...overrides,
+  };
+}
+
+describe("project detail", () => {
+  it.each(locales)(
+    "shows the title as the only top-level heading with the summary in %s",
+    async (locale) => {
+      const p = project();
+      const html = await render({ locale, project: p });
+      const h1 = html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/g) ?? [];
+      expect(h1).toHaveLength(1);
+      expect(h1[0]).toContain(p.title);
+      expect(html).toContain(p.summary);
+    },
+  );
+
+  it.each(locales)(
+    "links back to the projects section of the %s home page",
+    async (locale) => {
+      const html = await render({ locale, project: project() });
+      expect(html).toMatch(
+        new RegExp(
+          `<a\\b[^>]*href="/${locale}/#projects"[^>]*>[\\s\\S]*?${t(locale, "projectBackLink")}`,
+        ),
+      );
+    },
+  );
+
+  it("renders the GitHub facts and links", async () => {
+    const p = project();
+    const html = await render({ locale: "en", project: p });
+    for (const text of [
+      p.github.language as string,
+      `<dd>${p.github.stars}</dd>`,
+      `<time datetime="${p.github.updatedAt}">`,
+      `href="${p.github.url}"`,
+      `href="${p.github.homepage}"`,
+    ]) {
+      expect(html).toContain(text);
+    }
+  });
+
+  it("renders the body passed to it", async () => {
+    const html = await render(
+      { locale: "es", project: project() },
+      "<h2>El problema</h2><p>Texto del cuerpo.</p>",
+    );
+    expect(html).toContain("<h2>El problema</h2><p>Texto del cuerpo.</p>");
+  });
+
+  it("links each margin note", async () => {
+    const note = {
+      label: "Why pull: ADR-0004",
+      href: "https://github.com/JSisques/homelab/blob/main/docs/decisions/0004-pull-based-deployment.md",
+    };
+    const html = await render({
+      locale: "en",
+      project: project({ notes: [note] }),
+    });
+    expect(html).toMatch(
+      new RegExp(`<a\\b[^>]*href="${note.href}"[^>]*>${note.label}</a>`),
+    );
+  });
+
+  it("shows the screenshot only when there is one", async () => {
+    const image = {
+      src: "/src/assets/personal/projects/homelab.png",
+      width: 1600,
+      height: 1000,
+      format: "png",
+    };
+    const withImage = await render({
+      locale: "es",
+      project: project(),
+      image,
+    });
+    const images = withImage.match(/<img\b[^>]*>/g) ?? [];
+    expect(images).toHaveLength(1);
+    expect(images[0]).toContain('alt="homelab"');
+
+    const without = await render({ locale: "es", project: project() });
+    expect(without).not.toMatch(/<img\b/);
+  });
+});

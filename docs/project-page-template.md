@@ -1,0 +1,38 @@
+# Project page template
+
+Every featured project has a detail page (ADR-0041). Its text lives in `src/content/projects/<locale>/<slug>.md`, one file per locale, where `<slug>` is the repository name.
+
+## Frontmatter
+
+The fields shared with the home row and the CV (ADR-0029):
+
+```yaml
+locale: es # or en
+visibility: both # site, cv, or both
+repository: "JSisques/<slug>"
+title: "Display name"
+summary: "One sentence: what it is."
+story: "One short paragraph for the home row: why and how it was built."
+notes: # optional margin notes, absolute https links only
+  - label: "Why X: ADR-0001"
+    href: "https://github.com/JSisques/<slug>/blob/main/docs/adr/0001-x.md"
+```
+
+## Body
+
+Use these second-level headings, in this order. Spanish files use the Spanish headings.
+
+| English               | Spanish                | Content                                                               |
+| --------------------- | ---------------------- | --------------------------------------------------------------------- |
+| `## The problem`      | `## El problema`       | What was missing or painful, and for whom.                            |
+| `## What it does`     | `## Qué hace`          | The behavior, in concrete terms. A short list is fine.                |
+| `## How it was built` | `## Cómo se construyó` | Stack, architecture, workflow, agents and harnesses, tests, delivery. |
+| `## Decisions`        | `## Decisiones`        | The decisions that shaped it, each with a link to its ADR or PR.      |
+| `## Status`           | `## Estado`            | Where it is today and what comes next.                                |
+
+Rules:
+
+- Only facts that can be checked in the repository or that the owner provided. Anything else is `[REAL DATA]`.
+- No invented metrics, users, or results.
+- No code blocks with syntax highlighting are rendered (ADR-0041); prefer prose and lists.
+- Both locales say the same thing.

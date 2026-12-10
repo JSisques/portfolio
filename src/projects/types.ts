@@ -23,6 +23,8 @@ export interface RepositoryData {
 export interface Project {
   /** `owner/name` of the featured repository. */
   repository: string;
+  /** Detail page slug: the repository name (ADR-0041). */
+  slug: string;
   title: string;
   summary: string;
   /** How the project was built. */

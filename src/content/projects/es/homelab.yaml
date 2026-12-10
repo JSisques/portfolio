@@ -1,7 +1,0 @@
-# Source: the repository README (2026-11-29).
-locale: es
-visibility: both
-repository: "JSisques/homelab"
-title: "homelab"
-summary: "Infraestructura como código para mi homelab: un servidor Proxmox que se reconstruye entero desde un único repositorio."
-story: "Está en fase de diseño: todavía no hay código, solo el diseño acordado y documentado. El repositorio y un archivo de secretos bastarán para levantarlo todo con Proxmox, OpenTofu, Ansible y Docker Compose, sin Kubernetes. Cada versión publicada la aplicará un agente dentro de la red local, así que nada entra desde internet para desplegar."

@@ -1,7 +1,0 @@
-# Source: the owner's LinkedIn post and the repository description (2026-11-29).
-locale: es
-visibility: both
-repository: "JSisques/agent-radar"
-title: "opencode-agent-radar"
-summary: "Plugin para la TUI de OpenCode que muestra qué hace cada subagente: herramienta actual, tiempo, contexto, tokens y coste."
-story: "Trabajo con un agente orquestador que delega en subagentes, y cuando lanzaba varios a la vez solo sabía que estaban trabajando. Lo construí para ver una línea por subagente en la barra lateral y un panel con el detalle de la sesión, y de paso entender cómo funciona OpenCode por dentro. Es open source y está publicado en npm."

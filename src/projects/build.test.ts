@@ -141,6 +141,24 @@ describe("buildProjects", () => {
     expect(message).toContain(repository);
   });
 
+  // ADR-0041: the detail page slug is the repository name.
+  it("derives each project's slug from its repository name", () => {
+    const narratives = featuredRepositories.map((repository) =>
+      narrativeFor(repository, "es"),
+    );
+    const projects = buildProjects(
+      featuredRepositories,
+      narratives,
+      githubData,
+      "es",
+    );
+    expect(projects.map((project) => project.slug)).toEqual([
+      "portfolio",
+      "agent-radar",
+      "homelab",
+    ]);
+  });
+
   it("does not mutate its inputs", () => {
     const narratives = featuredRepositories.map((repository) =>
       narrativeFor(repository, "es"),
@@ -162,20 +180,53 @@ describe("buildProjects", () => {
   });
 });
 
-describe("placeholder narratives", () => {
-  it("covers every featured repository in every locale", () => {
-    const projectsDir = fileURLToPath(
-      new URL("../content/projects/", import.meta.url),
+// docs/project-page-template.md: the body sections, in order, per locale.
+const templateSections = {
+  es: ["El problema", "Qué hace", "Cómo se construyó", "Decisiones", "Estado"],
+  en: [
+    "The problem",
+    "What it does",
+    "How it was built",
+    "Decisions",
+    "Status",
+  ],
+} as const;
+
+describe("project narratives", () => {
+  const projectsDir = fileURLToPath(
+    new URL("../content/projects/", import.meta.url),
+  );
+  const read = (locale: string, repository: string) => {
+    const name = repository.split("/").at(-1) as string;
+    const text = readFileSync(
+      path.join(projectsDir, locale, `${name}.md`),
+      "utf8",
     );
+    const [, frontmatter = "", body = ""] = text.split(/^---\s*$/m);
+    return { frontmatter, body };
+  };
+
+  it("covers every featured repository in every locale", () => {
     for (const locale of locales) {
       for (const repository of featuredRepositories) {
-        const name = repository.split("/").at(-1) as string;
-        const text = readFileSync(
-          path.join(projectsDir, locale, `${name}.yaml`),
-          "utf8",
-        );
-        const lines = text.split(/\r?\n/).map((line) => line.trim());
+        const lines = read(locale, repository)
+          .frontmatter.split(/\r?\n/)
+          .map((line) => line.trim());
         expect(lines).toContain(`repository: "${repository}"`);
+      }
+    }
+  });
+
+  // ADR-0041: every detail page body follows the template, in order.
+  it("follows the page template in every body", () => {
+    for (const locale of locales) {
+      for (const repository of featuredRepositories) {
+        const headings = [
+          ...read(locale, repository).body.matchAll(/^## (.+)$/gm),
+        ].map((match) => match[1]?.trim());
+        expect(headings, `${locale}/${repository}`).toEqual([
+          ...templateSections[locale],
+        ]);
       }
     }
   });

@@ -25,6 +25,7 @@ interface UiStrings {
   projectUpdated: string;
   projectRepositoryLink: string;
   projectHomepageLink: string;
+  projectBackLink: string;
   contactHeading: string;
   contactName: string;
   contactEmail: string;
@@ -66,6 +67,7 @@ const es: UiStrings = {
   projectUpdated: "Última actualización",
   projectRepositoryLink: "Repositorio",
   projectHomepageLink: "Sitio web",
+  projectBackLink: "Todos los proyectos",
   contactHeading: "Contacto",
   contactName: "Nombre",
   contactEmail: "Correo electrónico",
@@ -110,6 +112,7 @@ const en: UiStrings = {
   projectUpdated: "Last update",
   projectRepositoryLink: "Repository",
   projectHomepageLink: "Website",
+  projectBackLink: "All projects",
   contactHeading: "Contact",
   contactName: "Name",
   contactEmail: "Email address",
