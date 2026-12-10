@@ -41,6 +41,7 @@ function github(overrides: Partial<Project["github"]> = {}): Project["github"] {
 function project(overrides: Partial<Project> = {}): Project {
   return {
     repository: "JSisques/portfolio",
+    slug: "portfolio",
     title: "Portfolio",
     summary: "This personal website and portfolio.",
     story: "It started as a weekend experiment and grew into a portfolio.",
@@ -78,6 +79,7 @@ describe("projects section", () => {
   it("renders every narrative and GitHub field passed for each project", async () => {
     const project: Project = {
       repository: "JSisques/agent-radar",
+      slug: "agent-radar",
       title: "Agent Radar",
       summary: "A dashboard for following AI agent activity.",
       story: "It began as a script to follow a few models.",
@@ -186,7 +188,7 @@ describe("projects section", () => {
     });
     const projects = [third, first, second];
     const html = await render({ locale: "es", projects });
-    const position = (title: string) => html.indexOf(`>${title}</h3>`);
+    const position = (title: string) => html.indexOf(`>${title}</a>`);
     expect(position("Third project")).toBeGreaterThanOrEqual(0);
     expect(position("Third project")).toBeLessThan(position("First project"));
     expect(position("First project")).toBeLessThan(position("Second project"));
@@ -217,6 +219,23 @@ describe("projects section", () => {
       expect(link).toContain(p.title);
     }
   });
+
+  // ADR-0041: the title of each row opens the project's detail page.
+  it.each(locales)(
+    "links each project title to its detail page in %s",
+    async (locale) => {
+      const a = project();
+      const b = project({ title: "Agent Radar", slug: "agent-radar" });
+      const html = await render({ locale, projects: [a, b] });
+      for (const p of [a, b]) {
+        expect(html).toMatch(
+          new RegExp(
+            `<h3\\b[^>]*>\\s*<a\\b[^>]*href="/${locale}/projects/${p.slug}/"[^>]*>${p.title}</a>\\s*</h3>`,
+          ),
+        );
+      }
+    },
+  );
 
   it("links each note to its target", async () => {
     const notes: MarginNote[] = [

@@ -38,7 +38,11 @@ for (const locale of LOCALES) {
             item.locator(`a[href="${data.homepage}"]`),
           ).toBeVisible();
         } else {
-          await expect(item.locator("a")).toHaveCount(1);
+          // Without a homepage, every external link is a GitHub link (the
+          // repository and the margin notes).
+          await expect(
+            item.locator('a[href^="http"]:not([href^="https://github.com/"])'),
+          ).toHaveCount(0);
         }
       }
     });

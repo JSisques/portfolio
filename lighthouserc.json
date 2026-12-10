@@ -2,7 +2,12 @@
   "ci": {
     "collect": {
       "startServerCommand": "pnpm preview --port 4321",
-      "url": ["http://localhost:4321/es/", "http://localhost:4321/en/"],
+      "url": [
+        "http://localhost:4321/es/",
+        "http://localhost:4321/en/",
+        "http://localhost:4321/es/projects/portfolio/",
+        "http://localhost:4321/en/projects/portfolio/"
+      ],
       "numberOfRuns": 3
     },
     "assert": {

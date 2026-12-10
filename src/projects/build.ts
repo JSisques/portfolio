@@ -25,6 +25,7 @@ export function buildProjects(
     }
     return {
       repository,
+      slug: repository.split("/")[1] ?? repository,
       title: narrative.title,
       summary: narrative.summary,
       story: narrative.story,

@@ -17,7 +17,8 @@ export function localizePath(pathname: string, target: Locale): string {
     // No locale prefix: prefix the target locale instead of dropping a segment.
     segments.unshift(target);
   }
-  return `/${segments.join("/")}`;
+  const trailing = pathname.endsWith("/") ? "/" : "";
+  return `/${segments.join("/")}${trailing}`;
 }
 
 export interface AlternateLink {

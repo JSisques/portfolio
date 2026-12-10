@@ -22,6 +22,13 @@ describe("localizePath", () => {
     expect(localizePath("/en/projects/foo", "es")).toBe("/es/projects/foo");
   });
 
+  // ADR-0041: project pages are served at `/<locale>/projects/<slug>/`, so
+  // the switcher and the alternates must keep the trailing slash.
+  it("keeps the trailing slash of nested paths", () => {
+    expect(localizePath("/es/projects/foo/", "en")).toBe("/en/projects/foo/");
+    expect(localizePath("/projects/foo/", "en")).toBe("/en/projects/foo/");
+  });
+
   it("keeps the localized root canonical with a trailing slash", () => {
     expect(localizePath("/es/", "en")).toBe("/en/");
     expect(localizePath("/es", "en")).toBe("/en/");

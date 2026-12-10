@@ -18,6 +18,7 @@ import Hero from "../../components/Hero.astro";
 import { featuredRepositories } from "../../projects/featured.js";
 import { loadRepositoryData } from "../../projects/load.js";
 import { buildProjects } from "../../projects/build.js";
+import { projectImages } from "../../projects/images.js";
 
 export function getStaticPaths() {
   return locales.map((locale) => ({
@@ -53,20 +54,7 @@ const portraits = import.meta.glob<{ default: ImageMetadata }>(
 );
 const portrait = Object.values(portraits)[0]?.default;
 
-// ADR-0039: project screenshots, keyed by repository from the file name
-// (`agent-radar.png` belongs to `JSisques/agent-radar`).
-const screenshots = import.meta.glob<{ default: ImageMetadata }>(
-  "../../assets/personal/projects/*.{jpg,jpeg,png,webp,avif}",
-  { eager: true },
-);
-const projectImages: Record<string, ImageMetadata> = {};
-for (const repository of featuredRepositories) {
-  const name = repository.split("/")[1];
-  const match = Object.entries(screenshots).find(([path]) =>
-    path.split("/").pop()?.startsWith(`${name}.`),
-  );
-  if (match) projectImages[repository] = match[1].default;
-}
+const images = projectImages(featuredRepositories);
 
 // The same conditions decide whether each section renders below, so the
 // header links only to sections that exist.
@@ -99,6 +87,6 @@ const sections = [
   </div>
   {about && <AboutSection locale={locale} about={about} />}
   <ExperienceSection locale={locale} entries={experience} />
-  <ProjectsSection locale={locale} projects={projects} images={projectImages} />
+  <ProjectsSection locale={locale} projects={projects} images={images} />
   <ContactSection locale={locale} />
 </BaseLayout>

@@ -5,13 +5,15 @@ import type { Locale } from "../i18n/locales.js";
 import { t } from "../i18n/ui.js";
 import type { Project } from "../projects/types.js";
 import MarginNotes from "./MarginNotes.astro";
+import ProjectFacts from "./ProjectFacts.astro";
 
 // DESIGN.md (ADR-0038): each project is a wide row separated by hairline
 // rules, never by shadow: the title at display scale on the left, the story
 // and GitHub facts on the right, which spans five of twelve columns so the
 // margin notes fit beside it. ADR-0039: the section sits on the surface
 // band, a row shows its screenshot when the owner provides one (keyed by
-// repository), and the title shifts slightly on hover.
+// repository), and the title shifts slightly on hover. ADR-0041: the title
+// opens the project's detail page.
 interface Props {
   locale: Locale;
   projects: Project[];
@@ -19,12 +21,6 @@ interface Props {
 }
 
 const { locale, projects, images = {} } = Astro.props;
-
-const formatUpdated = (iso: string) =>
-  new Intl.DateTimeFormat(locale, {
-    dateStyle: "long",
-    timeZone: "UTC",
-  }).format(new Date(iso));
 ---
 
 {
@@ -50,7 +46,12 @@ const formatUpdated = (iso: string) =>
           >
             <div class="lg:col-span-4">
               <h3 class="text-3xl font-black tracking-tight motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:translate-x-2 sm:text-4xl">
-                {project.title}
+                <a
+                  href={`/${locale}/projects/${project.slug}/`}
+                  class="text-heading"
+                >
+                  {project.title}
+                </a>
               </h3>
               <p class="mt-3 text-lg text-heading">{project.summary}</p>
             </div>
@@ -68,52 +69,7 @@ const formatUpdated = (iso: string) =>
                 {t(locale, "projectStoryHeading")}
               </h4>
               <p class="mt-1">{project.story}</p>
-              <dl class="mt-6 flex flex-wrap gap-x-6 gap-y-1 text-sm">
-                {project.github.language !== null && (
-                  <div class="flex gap-1.5">
-                    <dt class="font-semibold text-heading">
-                      {t(locale, "projectLanguage")}
-                    </dt>
-                    <dd>{project.github.language}</dd>
-                  </div>
-                )}
-                {project.github.stars > 0 && (
-                  <div class="flex gap-1.5">
-                    <dt class="font-semibold text-heading">
-                      {t(locale, "projectStars")}
-                    </dt>
-                    <dd>{project.github.stars}</dd>
-                  </div>
-                )}
-                <div class="flex gap-1.5">
-                  <dt class="font-semibold text-heading">
-                    {t(locale, "projectUpdated")}
-                  </dt>
-                  <dd>
-                    <time datetime={project.github.updatedAt}>
-                      {formatUpdated(project.github.updatedAt)}
-                    </time>
-                  </dd>
-                </div>
-              </dl>
-              <p class="mt-3 flex flex-wrap gap-x-6">
-                <a
-                  href={project.github.url}
-                  class="inline-flex min-h-11 items-center font-semibold"
-                >
-                  <span class="sr-only">{project.title}: </span>
-                  {t(locale, "projectRepositoryLink")}
-                </a>
-                {project.github.homepage && (
-                  <a
-                    href={project.github.homepage}
-                    class="inline-flex min-h-11 items-center font-semibold"
-                  >
-                    <span class="sr-only">{project.title}: </span>
-                    {t(locale, "projectHomepageLink")}
-                  </a>
-                )}
-              </p>
+              <ProjectFacts locale={locale} project={project} />
               <MarginNotes notes={project.notes} />
             </div>
           </li>

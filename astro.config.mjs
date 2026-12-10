@@ -30,6 +30,9 @@ export default defineConfig({
           imageService: "passthrough",
         }),
   session: false,
+  // ADR-0041: the syntax highlighter writes inline styles, which the CSP
+  // (`style-src 'self'`) blocks, so Markdown code blocks are plain.
+  markdown: { syntaxHighlight: false },
   i18n: {
     locales: ["es", "en"],
     defaultLocale: "es",

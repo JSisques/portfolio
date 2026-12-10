@@ -19,8 +19,10 @@ const experience = defineCollection({
   schema: experienceSchema,
 });
 
+// ADR-0041: Markdown, so the body holds the detail page text
+// (docs/project-page-template.md).
 const projects = defineCollection({
-  loader: glob({ pattern: "**/*.yaml", base: "./src/content/projects" }),
+  loader: glob({ pattern: "**/*.md", base: "./src/content/projects" }),
   schema: projectSchema,
 });
 

@@ -207,3 +207,51 @@
     outline-color: var(--on-accent);
   }
 }
+
+/* ADR-0041: the Markdown body of a project detail page. Links inside running
+   text are underlined, so they do not rely on color alone. */
+@layer components {
+  .project-body {
+    @apply text-lg;
+  }
+
+  .project-body > * + * {
+    @apply mt-5;
+  }
+
+  .project-body h2 {
+    @apply mt-14 text-3xl font-black tracking-tight sm:text-4xl;
+  }
+
+  .project-body h2 + * {
+    @apply mt-4;
+  }
+
+  .project-body > :first-child {
+    @apply mt-0;
+  }
+
+  .project-body ul {
+    @apply list-disc pl-6;
+  }
+
+  .project-body ol {
+    @apply list-decimal pl-6;
+  }
+
+  .project-body li + li {
+    @apply mt-2;
+  }
+
+  .project-body strong {
+    @apply font-semibold text-heading;
+  }
+
+  .project-body a {
+    @apply underline underline-offset-2;
+  }
+
+  .project-body code {
+    @apply rounded-sm bg-surface px-1 text-base;
+  }
+}

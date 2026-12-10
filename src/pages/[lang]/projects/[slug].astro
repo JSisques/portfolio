@@ -1,0 +1,52 @@
+---
+import { getCollection, render } from "astro:content";
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import ProjectDetail from "../../../components/ProjectDetail.astro";
+import { locales } from "../../../i18n/locales.js";
+import { siteEntries } from "../../../content/schemas.js";
+import { featuredRepositories } from "../../../projects/featured.js";
+import { loadRepositoryData } from "../../../projects/load.js";
+import { buildProjects } from "../../../projects/build.js";
+import { projectEntry } from "../../../projects/detail.js";
+import { projectImages } from "../../../projects/images.js";
+
+// ADR-0041: one page per featured project and locale, at
+// `/<locale>/projects/<slug>/`. ADR-0005, ADR-0036: GitHub data is read at
+// build time; a missing narrative, body, or GitHub data fails the build.
+export async function getStaticPaths() {
+  const github = await loadRepositoryData(featuredRepositories);
+  const entries = await getCollection("projects");
+  const images = projectImages(featuredRepositories);
+  return locales.flatMap((locale) => {
+    const localized = siteEntries(entries, locale);
+    const projects = buildProjects(
+      featuredRepositories,
+      localized.map((entry) => entry.data),
+      github,
+      locale,
+    );
+    return projects.map((project) => ({
+      params: { lang: locale, slug: project.slug },
+      props: {
+        locale,
+        project,
+        entry: projectEntry(localized, project.repository, locale),
+        image: images[project.repository],
+      },
+    }));
+  });
+}
+
+const { locale, project, entry, image } = Astro.props;
+const { Content } = await render(entry);
+---
+
+<BaseLayout
+  title={`${project.title} · Javier Plaza Sisqués`}
+  description={project.summary}
+  locale={locale}
+>
+  <ProjectDetail locale={locale} project={project} image={image}>
+    <Content />
+  </ProjectDetail>
+</BaseLayout>
