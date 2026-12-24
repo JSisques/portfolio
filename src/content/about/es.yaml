@@ -1,11 +1,6 @@
 # Source: the owner's LinkedIn profile (2026-11-29).
 locale: es
-visibility: both
 headline: "Convierto ideas en software bien diseñado, más rápido con IA."
-# Home page (ADR-0029): the fields below it are what the CV prints.
 siteText:
   - "Defino el problema, decido la arquitectura y reviso lo que escriben los agentes antes de darlo por bueno. Así avanzo más rápido sin perder el control del diseño. Los proyectos que ves aquí debajo están hechos de esta forma."
   - "Diseño sistemas preparados para crecer: módulos bien separados, DDD, CQRS y eventos cuando el problema lo pide, y automatizo todo lo que puedo. Trabajo sobre todo con TypeScript, NestJS, PostgreSQL y AWS, y con React en el frontend."
-summary: "Desarrollo sistemas para una plataforma de operaciones que usan varios aeropuertos españoles, en producción en algunos de los más grandes del país."
-stack: "Trabajo con TypeScript, Node.js, NestJS, MikroORM, PostgreSQL, BullMQ y AWS, y con React cuando toca frontend. Aplico DDD, CQRS y eventos cuando el dominio lo pide."
-workingStyle: "Me importa menos que algo funcione hoy y más que siga funcionando bien dentro de dos años, así que cuido el diseño y automatizo todo lo que puedo. Fuera del trabajo construyo las herramientas que me faltan y las publico como open source."

@@ -35,7 +35,7 @@ pnpm dev
 | `pnpm test:e2e`        | Run Playwright end-to-end tests against the built site.            |
 | `pnpm test:lighthouse` | Run Lighthouse CI audits on the built site.                        |
 
-`pnpm exec playwright install chromium` installs the Chromium browser binary once (required before running `pnpm build` and `pnpm test:e2e`). The build prints the CV PDFs with it (ADR-0029).
+`pnpm exec playwright install chromium` installs the Chromium browser binary once (required before running `pnpm test:e2e`).
 
 `pnpm install` also installs the Git hooks (Husky): staged files are formatted and linted on commit, commit messages must follow [Conventional Commits](https://www.conventionalcommits.org/), and `pnpm test:changed` runs before each push.
 
@@ -110,4 +110,4 @@ Releases are automated with [release-please](https://github.com/googleapis/relea
 
 ## License
 
-Code is licensed under the MIT License. Personal content (biography, experience, project narratives, CV, and photos) is not licensed for reuse: all rights reserved. See [LICENSE](LICENSE) for the exact paths (ADR-0027).
+Code is licensed under the MIT License. Personal content (biography, experience, project narratives, and photos) is not licensed for reuse: all rights reserved. See [LICENSE](LICENSE) for the exact paths (ADR-0027).

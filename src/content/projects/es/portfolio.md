@@ -1,29 +1,25 @@
 ---
 # Source: the repository description and its ADRs (2026-12-10).
 locale: es
-visibility: both
 repository: "JSisques/portfolio"
 title: "jsisques.net"
-summary: "Esta web: portfolio en español e inglés, con el CV en PDF generado a partir del mismo contenido."
+summary: "Esta web: mi portfolio en español e inglés, con los datos de cada proyecto leídos de GitHub."
 story: "Esta web. La escriben agentes de IA con mis reglas, y cada decisión queda explicada en el repositorio."
 notes:
   - label: "Por qué elegí Astro"
     href: "https://github.com/JSisques/portfolio/blob/main/docs/adr/0004-astro-as-web-framework.md"
-  - label: "Por qué el CV sale del contenido"
-    href: "https://github.com/JSisques/portfolio/blob/main/docs/adr/0029-cv-generated-from-site-content.md"
   - label: "Cómo trabajan los agentes"
     href: "https://github.com/JSisques/portfolio/blob/main/docs/adr/0030-agent-instructions-and-workflow-docs.md"
 ---
 
 ## El problema
 
-Quería una web personal que no se quedara en decir cómo trabajo, sino que lo enseñara. Un portfolio suele ser un escaparate cerrado: no se ve cómo se ha hecho ni por qué es así. Además, mantener a mano la web y el CV por separado acaba en dos versiones de mi trayectoria que no coinciden.
+Quería una web personal que no se quedara en decir cómo trabajo, sino que lo enseñara. Un portfolio suele ser un escaparate cerrado: no se ve cómo se ha hecho ni por qué es así.
 
 ## Qué hace
 
 - Presenta quién soy, mi experiencia y mis proyectos, en español y en inglés, con la misma URL en los dos idiomas salvo el prefijo.
 - Muestra los proyectos con datos reales de GitHub (lenguaje, estrellas, última actualización) y un texto propio, traducido, para cada uno.
-- Genera el CV en PDF, en los dos idiomas, a partir del mismo contenido que la web.
 - Incluye un formulario de contacto protegido con Cloudflare Turnstile que no guarda nada: el mensaje se envía por correo.
 
 ## Cómo se construyó
@@ -39,7 +35,6 @@ Cada pull request pasa por formato, lint, comprobación de tipos, tests unitario
 Todas las decisiones relevantes están registradas como ADR en [`docs/adr/`](https://github.com/JSisques/portfolio/tree/main/docs/adr). Algunas de las que más forma le dan:
 
 - **Datos de GitHub en la compilación.** Si la API de GitHub falla, la compilación falla y se mantiene el último despliegue bueno; nunca se publica una sección de proyectos rota ([ADR-0036](https://github.com/JSisques/portfolio/blob/main/docs/adr/0036-fail-build-on-github-api-failure.md)).
-- **Una sola fuente para la web y el CV.** Cada entrada indica si se muestra en la web, en el CV o en los dos ([ADR-0029](https://github.com/JSisques/portfolio/blob/main/docs/adr/0029-cv-generated-from-site-content.md)).
 - **Cabeceras de seguridad y CSP estricta definidas en un solo sitio**, con scripts en línea permitidos solo por hash ([ADR-0033](https://github.com/JSisques/portfolio/blob/main/docs/adr/0033-security-headers-csp-codeql.md)).
 - **Versiones automáticas con release-please** a partir de Conventional Commits ([ADR-0011](https://github.com/JSisques/portfolio/blob/main/docs/adr/0011-release-please-versioning.md)).
 

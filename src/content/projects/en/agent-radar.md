@@ -1,7 +1,6 @@
 ---
 # Source: the owner's LinkedIn post, the repository README and its ADRs (2026-12-10).
 locale: en
-visibility: both
 repository: "JSisques/agent-radar"
 title: "opencode-agent-radar"
 summary: "OpenCode TUI plugin that shows what every subagent is doing: current tool, elapsed time, context, tokens and cost."

@@ -1,29 +1,25 @@
 ---
 # Source: the repository description and its ADRs (2026-12-10).
 locale: en
-visibility: both
 repository: "JSisques/portfolio"
 title: "jsisques.net"
-summary: "This website: a portfolio in Spanish and English, with the CV PDF generated from the same content."
+summary: "This website: my portfolio in Spanish and English, with the data of each project read from GitHub."
 story: "This website. AI agents write it under my rules, and every decision is explained in the repository."
 notes:
   - label: "Why I chose Astro"
     href: "https://github.com/JSisques/portfolio/blob/main/docs/adr/0004-astro-as-web-framework.md"
-  - label: "Why the CV comes from the content"
-    href: "https://github.com/JSisques/portfolio/blob/main/docs/adr/0029-cv-generated-from-site-content.md"
   - label: "How the agents work"
     href: "https://github.com/JSisques/portfolio/blob/main/docs/adr/0030-agent-instructions-and-workflow-docs.md"
 ---
 
 ## The problem
 
-I wanted a personal website that shows how I work instead of only claiming it. A portfolio is usually a closed shop window: you cannot see how it was made or why it is the way it is. On top of that, keeping the website and the CV by hand ends in two versions of my career that do not match.
+I wanted a personal website that shows how I work instead of only claiming it. A portfolio is usually a closed shop window: you cannot see how it was made or why it is the way it is.
 
 ## What it does
 
 - Presents who I am, my experience and my projects, in Spanish and English, with the same URL in both languages except for the prefix.
 - Shows the projects with real GitHub data (language, stars, last update) and a translated text of my own for each one.
-- Generates the CV as a PDF, in both languages, from the same content as the website.
 - Includes a contact form protected by Cloudflare Turnstile that stores nothing: the message is sent by email.
 
 ## How it was built
@@ -39,7 +35,6 @@ Every pull request goes through formatting, linting, type checking, unit and int
 Every relevant decision is recorded as an ADR in [`docs/adr/`](https://github.com/JSisques/portfolio/tree/main/docs/adr). Some of the ones that shape it most:
 
 - **GitHub data at build time.** If the GitHub API fails, the build fails and the last good deployment stays; a broken projects section is never published ([ADR-0036](https://github.com/JSisques/portfolio/blob/main/docs/adr/0036-fail-build-on-github-api-failure.md)).
-- **One source for the website and the CV.** Each entry declares whether it is shown on the website, on the CV, or on both ([ADR-0029](https://github.com/JSisques/portfolio/blob/main/docs/adr/0029-cv-generated-from-site-content.md)).
 - **Security headers and a strict CSP defined in one place**, with inline scripts allowed only by hash ([ADR-0033](https://github.com/JSisques/portfolio/blob/main/docs/adr/0033-security-headers-csp-codeql.md)).
 - **Automated versions with release-please** from Conventional Commits ([ADR-0011](https://github.com/JSisques/portfolio/blob/main/docs/adr/0011-release-please-versioning.md)).
 

@@ -47,7 +47,6 @@ function narrativeFor(
 ): ProjectNarrative {
   return {
     locale,
-    visibility: "both",
     repository,
     title: "title",
     summary: "summary",
@@ -180,7 +179,6 @@ describe("buildProjects with a grouped project", () => {
   });
   const narrative: ProjectNarrative = {
     locale: "es",
-    visibility: "both",
     group: group.slug,
     descriptions: { [names[0]]: "Base.", [names[1]]: "React." },
     title: "Kits",
@@ -314,15 +312,6 @@ describe("project narratives", () => {
           }
         }
       }
-    }
-  });
-
-  // ADR-0029, ADR-0044: the grouped project is on the site and the CV.
-  it("shows the grouped project on the CV", () => {
-    for (const locale of locales) {
-      expect(read(locale, "typescript-kits").lines).toContain(
-        "visibility: both",
-      );
     }
   });
 

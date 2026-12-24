@@ -5,7 +5,7 @@ import {
 } from "astro/container";
 
 // DESIGN.md: the experience section is plain rows — years, company, role and
-// one short text. The CV keeps the months, responsibilities and impact.
+// one short text.
 
 import ExperienceSection from "../../src/components/ExperienceSection.astro";
 import type { Experience } from "../../src/content/schemas.js";
@@ -24,14 +24,11 @@ async function render(props: Record<string, unknown>) {
 function entry(overrides: Partial<Experience> = {}): Experience {
   return {
     locale: "es",
-    visibility: "site",
     notes: [],
     order: 1,
     role: "Senior software engineer",
     company: "Example Corp",
     period: "2022 – 2024",
-    responsibilities: ["Led the platform team"],
-    impact: ["Shipped the design system"],
     siteText: "I ran the platform team.",
     ...overrides,
   };
@@ -62,13 +59,7 @@ describe("experience section", () => {
     expect(html).toMatch(/<h3\b[^>]*>Northwind<\/h3>/);
     expect(html).toContain(fields.role);
     expect(html).toContain(fields.siteText);
-    for (const text of [
-      fields.period,
-      ...fields.responsibilities,
-      ...fields.impact,
-    ]) {
-      expect(html).not.toContain(text);
-    }
+    expect(html).not.toContain(fields.period);
   });
 
   it.each([

@@ -1,14 +1,13 @@
 ---
 import { Picture } from "astro:assets";
 import portrait from "../assets/personal/portrait.jpg";
-import { pdfPath } from "../cv/paths.js";
 import type { Locale } from "../i18n/locales.js";
 import { t } from "../i18n/ui.js";
 import ActionLink from "./ActionLink.astro";
 
 // DESIGN.md (ADR-0042): the stacked name at poster scale on the navy field,
 // with the owner's portrait on the right from the `wide` breakpoint and below
-// the actions before it. Both actions share one row at every width.
+// the action before it.
 interface Props {
   locale: Locale;
   headline?: string | undefined;
@@ -31,11 +30,8 @@ const { locale, headline } = Astro.props;
       </p>
     )
   }
-  <div class="relative z-1 mt-7.5 flex gap-2.5 wide:gap-3">
+  <div class="relative z-1 mt-7.5">
     <ActionLink href="#contact">{t(locale, "heroContact")}</ActionLink>
-    <ActionLink href={pdfPath(locale)} outline class="flex-1 wide:flex-none">
-      {t(locale, "heroCv")}
-    </ActionLink>
   </div>
   <Picture
     src={portrait}

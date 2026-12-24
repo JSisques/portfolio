@@ -5,7 +5,7 @@ import { homeSections } from "../../../layouts/home-sections.js";
 import { hasActivity } from "../../../activity/load.js";
 import ProjectDetail from "../../../components/ProjectDetail.astro";
 import { locales } from "../../../i18n/locales.js";
-import { siteEntries } from "../../../content/schemas.js";
+import { localeEntries } from "../../../content/schemas.js";
 import {
   featuredProjects,
   featuredRepositories,
@@ -23,7 +23,7 @@ export async function getStaticPaths() {
   const entries = await getCollection("projects");
   const images = projectImages(featuredRepositories);
   return locales.flatMap((locale) => {
-    const localized = siteEntries(entries, locale);
+    const localized = localeEntries(entries, locale);
     const projects = buildProjects(
       featuredProjects,
       localized.map((entry) => entry.data),

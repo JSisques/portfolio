@@ -1,7 +1,6 @@
 import { type Page } from "@playwright/test";
 import { test, expect } from "./test-base.js";
 import AxeBuilder from "@axe-core/playwright";
-import { t } from "../../src/i18n/ui.js";
 
 // ADR-0016, ADR-0023: e2e tests - run against the built site and
 // check accessibility with axe-core WCAG tags.
@@ -64,7 +63,7 @@ test.describe("home page", () => {
   });
 
   // The hero fits the first screen on desktop: the name, the headline, and
-  // both actions are in view without scrolling, centered next to the photo.
+  // the action are in view without scrolling, centered next to the photo.
   for (const viewport of [
     { width: 1440, height: 900 },
     { width: 1855, height: 900 },
@@ -74,13 +73,11 @@ test.describe("home page", () => {
     }) => {
       await page.setViewportSize(viewport);
       await page.goto("/es/");
-      for (const name of ["Escríbeme", "Descargar CV (PDF)"]) {
-        const box = await page
-          .getByRole("link", { name, exact: true })
-          .boundingBox();
-        expect(box, `${name} is not rendered`).not.toBeNull();
-        expect(box!.y + box!.height).toBeLessThanOrEqual(viewport.height);
-      }
+      const box = await page
+        .getByRole("link", { name: "Escríbeme", exact: true })
+        .boundingBox();
+      expect(box).not.toBeNull();
+      expect(box!.y + box!.height).toBeLessThanOrEqual(viewport.height);
       const photo = await page
         .locator("[data-photo-placeholder], main picture img")
         .first()
@@ -101,26 +98,13 @@ test.describe("home page", () => {
     });
   }
 
-  // S5: both hero buttons share one row at every width.
-  for (const locale of ["es", "en"] as const) {
-    for (const width of [320, 390, 768, 1440]) {
-      test(`${locale} hero buttons share one row at ${width}px`, async ({
-        page,
-      }) => {
-        await page.setViewportSize({ width, height: 900 });
-        await page.goto(`/${locale}/`);
-        const boxes = [];
-        for (const name of [t(locale, "heroContact"), t(locale, "heroCv")]) {
-          const link = page.getByRole("link", { name, exact: true });
-          boxes.push((await link.boundingBox())!);
-        }
-        const [first, second] = boxes as [(typeof boxes)[0], (typeof boxes)[0]];
-        expect(second.y).toBe(first.y);
-        expect(second.x).toBeGreaterThan(first.x + first.width);
-        expect(second.x + second.width).toBeLessThanOrEqual(width);
-      });
+  // ADR-0047: the site publishes no CV.
+  test("no CV is published", async ({ request }) => {
+    for (const locale of ["es", "en"]) {
+      const response = await request.get(`/personal/cv-${locale}.pdf`);
+      expect(response.status()).toBe(404);
     }
-  }
+  });
 
   // The header links follow the order of the sections.
   test("lists the sections in page order", async ({ page }) => {

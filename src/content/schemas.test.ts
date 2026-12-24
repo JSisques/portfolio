@@ -1,55 +1,26 @@
 import { describe, it, expect } from "vitest";
 import {
   aboutSchema,
-  cvEntries,
-  educationSchema,
   experienceSchema,
-  isVisibleOnSite,
+  localeEntries,
   marginNoteSchema,
   projectSchema,
-  siteEntries,
 } from "./schemas.js";
-
-// ADR-0029: entries are written once for the site and the CV and declare
-// where they are shown.
 
 const about = {
   locale: "es",
-  visibility: "both",
   headline: "[REAL DATA]",
-  summary: "[REAL DATA]",
-  stack: "[REAL DATA]",
-  workingStyle: "[REAL DATA]",
   siteText: ["[REAL DATA]", "[REAL DATA]"],
 };
 
 const experience = {
   locale: "en",
-  visibility: "site",
   order: 1,
   role: "[REAL DATA]",
   company: "[REAL DATA]",
   period: "[REAL DATA]",
-  responsibilities: ["[REAL DATA]"],
-  impact: ["[REAL DATA]"],
   siteText: "[REAL DATA]",
 };
-
-describe("visibility", () => {
-  it.each([
-    ["site", true],
-    ["both", true],
-    ["cv", false],
-  ] as const)("shows %s entries on the site: %s", (visibility, expected) => {
-    expect(isVisibleOnSite(visibility)).toBe(expected);
-  });
-
-  it("rejects an unknown visibility", () => {
-    expect(aboutSchema.safeParse({ ...about, visibility: "web" }).success).toBe(
-      false,
-    );
-  });
-});
 
 describe("about", () => {
   it("accepts an entry with a headline", () => {
@@ -63,8 +34,7 @@ describe("about", () => {
   });
 });
 
-// ADR-0029, ADR-0042: the home page has its own short copy; the CV keeps the
-// long fields.
+// ADR-0042: the home page has short copy.
 describe("site copy", () => {
   it("requires two site paragraphs in about", () => {
     for (const siteText of [undefined, ["one"], ["a", "b", "c"]]) {
@@ -113,21 +83,9 @@ describe("margin notes", () => {
   });
 });
 
-describe("experience", () => {
-  it.each(["responsibilities", "impact"] as const)(
-    "requires at least one %s item",
-    (field) => {
-      expect(
-        experienceSchema.safeParse({ ...experience, [field]: [] }).success,
-      ).toBe(false);
-    },
-  );
-});
-
 describe("project", () => {
   const project = {
     locale: "es",
-    visibility: "both",
     repository: "JSisques/portfolio",
     title: "[REAL DATA]",
     summary: "[REAL DATA]",
@@ -159,68 +117,15 @@ describe("project", () => {
   );
 });
 
-describe("siteEntries", () => {
-  const entry = (id: string, locale: string, visibility: string) => ({
-    id,
-    data: { locale, visibility } as {
-      locale: "es" | "en";
-      visibility: "site" | "cv" | "both";
-    },
-  });
-
-  it("keeps the site-visible entries of one locale", () => {
+describe("localeEntries", () => {
+  it("keeps the entries of one locale", () => {
     const entries = [
-      entry("a", "es", "site"),
-      entry("b", "es", "cv"),
-      entry("c", "es", "both"),
-      entry("d", "en", "site"),
+      { id: "a", data: { locale: "es" as const } },
+      { id: "b", data: { locale: "en" as const } },
+      { id: "c", data: { locale: "es" as const } },
     ];
-    expect(siteEntries(entries, "es").map((e) => e.id)).toEqual(["a", "c"]);
+    expect(localeEntries(entries, "es").map((e) => e.id)).toEqual(["a", "c"]);
   });
-});
-
-describe("cvEntries", () => {
-  const entry = (id: string, locale: string, visibility: string) => ({
-    id,
-    data: { locale, visibility } as {
-      locale: "es" | "en";
-      visibility: "site" | "cv" | "both";
-    },
-  });
-
-  it("keeps the CV-visible entries of one locale", () => {
-    const entries = [
-      entry("a", "es", "site"),
-      entry("b", "es", "cv"),
-      entry("c", "es", "both"),
-      entry("d", "en", "cv"),
-    ];
-    expect(cvEntries(entries, "es").map((e) => e.id)).toEqual(["b", "c"]);
-  });
-});
-
-describe("education", () => {
-  const education = {
-    locale: "es",
-    visibility: "cv",
-    order: 1,
-    degree: "[REAL DATA]",
-    institution: "[REAL DATA]",
-    period: "[REAL DATA]",
-  };
-
-  it("accepts a CV-only entry", () => {
-    expect(educationSchema.safeParse(education).success).toBe(true);
-  });
-
-  it.each(["degree", "institution", "period"])(
-    "rejects an empty %s",
-    (field) => {
-      expect(
-        educationSchema.safeParse({ ...education, [field]: "" }).success,
-      ).toBe(false);
-    },
-  );
 });
 
 // ADR-0044: a grouped project is named by its group and has one line per
@@ -228,7 +133,6 @@ describe("education", () => {
 describe("grouped project narrative", () => {
   const group = {
     locale: "es",
-    visibility: "both",
     group: "typescript-kits",
     descriptions: { "JSisques/ddd-kit": "Base." },
     title: "Kits",

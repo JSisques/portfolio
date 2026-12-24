@@ -5,10 +5,9 @@ import {
 } from "astro/container";
 
 // DESIGN.md: the hero is the single focal point of the home page. It names
-// the owner, shows the headline from the about entry, and offers two real
-// actions: the contact section and the CV PDF of the current locale.
+// the owner, shows the headline from the about entry, and offers one
+// action, the contact section.
 import Hero from "../../src/components/Hero.astro";
-import { pdfPath } from "../../src/cv/paths.js";
 import { locales, type Locale } from "../../src/i18n/locales.js";
 import { t } from "../../src/i18n/ui.js";
 
@@ -49,11 +48,11 @@ describe("hero", () => {
     },
   );
 
-  it.each(locales)("links to the CV PDF of the %s locale", async (locale) => {
+  // ADR-0047: writing to the owner is the only action; no CV is offered.
+  it.each(locales)("offers only the contact section (%s)", async (locale) => {
     const html = await render({ locale, headline: "Headline" });
-    const cv = links(html).find((a) => a.includes(`href="${pdfPath(locale)}"`));
-    expect(cv).toBeDefined();
-    expect(cv).toContain(t(locale, "heroCv"));
+    expect(links(html)).toHaveLength(1);
+    expect(html).not.toMatch(/\bCV\b/);
   });
 
   // DESIGN.md: the owner's real portrait, described by his name.

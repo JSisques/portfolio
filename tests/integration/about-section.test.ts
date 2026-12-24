@@ -23,11 +23,7 @@ async function render(locale: Locale, about: About) {
 function fixture(locale: Locale): About {
   return {
     locale,
-    visibility: "site",
     headline: "Headline text.",
-    summary: "Summary text.",
-    stack: "Stack text.",
-    workingStyle: "Working style text.",
     siteText: ["First site paragraph.", "Second site paragraph."],
     notes: [],
   };
@@ -46,14 +42,11 @@ describe("about section", () => {
       );
     });
 
-    it(`renders the two site paragraphs, not the CV text (${locale})`, async () => {
+    it(`renders the two site paragraphs (${locale})`, async () => {
       const about = fixture(locale);
       const html = await render(locale, about);
       for (const text of about.siteText) {
         expect(html).toMatch(new RegExp(`<p\\b[^>]*>${text}</p>`));
-      }
-      for (const text of [about.summary, about.stack, about.workingStyle]) {
-        expect(html).not.toContain(text);
       }
     });
   }

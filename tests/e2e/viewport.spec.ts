@@ -90,7 +90,7 @@ for (const viewport of [
       await page.goto(`/${locale}/`);
       const hero = await box(page, HERO);
       expect(Math.abs(hero.y + hero.height - viewport.height)).toBeLessThan(1);
-      for (const part of ["h1", "p", "a >> nth=0", "a >> nth=1", "img"]) {
+      for (const part of ["h1", "p", "a", "img"]) {
         const { y, height } = await box(page, `${HERO} ${part}`);
         expect(y, part).toBeGreaterThanOrEqual(hero.y);
         expect(y + height, part).toBeLessThan(viewport.height);

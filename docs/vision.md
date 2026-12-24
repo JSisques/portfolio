@@ -45,14 +45,14 @@ The full visual direction (dials, palette, typography, identity motif) lives in 
 Sections:
 
 - **About me:** who I am and what I do, with at most a one-line stack summary.
-- **Experience:** roles, responsibilities, and impact, without confidential details.
+- **Experience:** roles and what I did in each, without confidential details.
 - **Projects:** featured GitHub repositories (ADR-0002).
 - **Contact:** direct links (`hello@jsisques.net`, LinkedIn, GitHub; ADR-0008) plus a contact form delivered by email (ADR-0007). The form requires spam protection and a minimal privacy notice (GDPR), because it collects personal data.
-- **Downloadable CV:** PDF in Spanish and English, generated from the site content plus CV-only data. No CV page is published (ADR-0029).
 
 Out of scope for 0.1.0:
 
 - **Blog:** only valuable with consistent writing. Revisit when content exists.
+- **Downloadable CV:** the site represents the owner and is not a job application. LinkedIn and email are the ways in (ADR-0047).
 - **Standalone skills section:** the stack is shown in context, inside projects and experience.
 
 ## Open questions
