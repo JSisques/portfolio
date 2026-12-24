@@ -77,6 +77,14 @@
   --calendar-2: #5580ad;
   --calendar-3: #9cc3ec;
   --calendar-4: #e8f3ff;
+  /* The height of the sticky header: its 44px row plus its padding. */
+  --header: 4rem;
+}
+
+@media (width >= 62.5625rem) {
+  :root {
+    --header: 4.25rem;
+  }
 }
 
 /* Dark is the fallback theme (ADR-0028). */
@@ -150,6 +158,15 @@
   padding-inline: var(--spacing-gutter);
 }
 
+/* A home section: at least the visible area below the header, with short
+   content centered in it. A section link stops with the section exactly below
+   the header, which cancels the larger scroll padding kept for focus. */
+@utility fill-screen {
+  min-height: var(--spacing-visible);
+  align-content: center;
+  scroll-margin-top: calc(var(--header) - --spacing(20));
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-ink: var(--ink);
@@ -176,8 +193,11 @@
   /* Home layout of the approved design (ADR-0042). */
   --spacing-column: 4vw;
   --spacing-split: 7vw;
+  /* What the sticky header leaves visible. `svh`, so that the browser bar of
+     a phone does not move the page. */
+  --spacing-visible: calc(100svh - var(--header));
   /* The portrait file is 460 px wide; it is never shown larger. */
-  --spacing-portrait: min(28.75rem, 42vw);
+  --spacing-portrait: min(28.75rem, 42vw, max(12rem, 62svh));
   --spacing-gutter: clamp(1.125rem, 4vw, 4rem);
 }
 
@@ -191,7 +211,7 @@
   --text-wordmark: 1.375rem;
   --text-menu: 1.75rem;
   --text-menu--letter-spacing: -0.03em;
-  --text-display: clamp(4rem, 11.8vw, 11.875rem);
+  --text-display: clamp(4rem, min(11.8vw, 18svh), 16rem);
   --text-display--line-height: 0.86;
   --text-display--letter-spacing: -0.05em;
   --text-display-stack: 19vw;
@@ -205,6 +225,12 @@
   --text-section: clamp(2.5rem, 5vw, 4.625rem);
   --text-section--line-height: 1.05;
   --text-section--letter-spacing: -0.045em;
+  /* The about section grows with the screen, so that it never looks empty. */
+  --text-statement: clamp(2.5rem, min(7.4vw, 15svh), 12rem);
+  --text-statement--line-height: 1;
+  --text-statement--letter-spacing: -0.045em;
+  --text-statement-copy: clamp(1.3125rem, min(1.7vw, 3svh), 2.75rem);
+  --text-statement-copy--line-height: 1.45;
   --text-lead: 1.5rem;
   --text-lead--line-height: 1.35;
   --text-about: 1.3125rem;
