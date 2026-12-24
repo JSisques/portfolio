@@ -12,6 +12,7 @@ import {
 // production deploy provides.
 
 vi.mock("../../src/projects/featured.js", () => ({
+  featuredProjects: [],
   featuredRepositories: [],
 }));
 

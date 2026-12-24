@@ -9,7 +9,7 @@ import {
 // notes motif next to each entry.
 
 import ProjectsSection from "../../src/components/ProjectsSection.astro";
-import type { Project } from "../../src/projects/types.js";
+import type { Project, RepositoryData } from "../../src/projects/types.js";
 import { locales } from "../../src/i18n/locales.js";
 import { t } from "../../src/i18n/ui.js";
 import type { MarginNote } from "../../src/content/schemas.js";
@@ -26,7 +26,7 @@ async function render(props: Record<string, unknown>) {
   return renderToString(ProjectsSection, { props });
 }
 
-function github(overrides: Partial<Project["github"]> = {}): Project["github"] {
+function github(overrides: Partial<RepositoryData> = {}): RepositoryData {
   return {
     fullName: "JSisques/portfolio",
     language: "TypeScript",
@@ -228,6 +228,63 @@ describe("projects section", () => {
   it("shows no image when no project has a screenshot", async () => {
     const html = await render({ locale: "es", projects: [project()] });
     expect(html).not.toMatch(/<img\b/);
+  });
+
+  // ADR-0044: a project backed by several repositories is the lead item.
+  describe("grouped project", () => {
+    const names = ["ddd-kit", "nestjs-kit", "react-kit"];
+    const group: Project = {
+      slug: "typescript-kits",
+      title: "Kits",
+      summary: "summary",
+      story: "Three libraries.",
+      notes: [{ label: "What goes in a kit", href: ADR }],
+      github: { language: "TypeScript", updatedAt: "2026-12-24T12:00:00Z" },
+      repositories: names.map((name) => ({
+        description: `About ${name}.`,
+        github: github({
+          fullName: `JSisques/${name}`,
+          url: `https://github.com/JSisques/${name}`,
+        }),
+      })),
+    };
+
+    it.each(locales)(
+      "leads the %s section with the detail link, facts and repositories",
+      async (locale) => {
+        const html = await render({
+          locale,
+          projects: [group, project()],
+        });
+        const lead = html.match(/<article\b[\s\S]*?<\/article>/)?.[0] ?? "";
+        expect(lead).toMatch(
+          new RegExp(
+            `<h3\\b[^>]*>\\s*<a\\b[^>]*href="/${locale}/projects/typescript-kits/"[^>]*>Kits</a>\\s*</h3>`,
+          ),
+        );
+        for (const text of [
+          group.story,
+          "TypeScript",
+          '<time datetime="2026-12-24T12:00:00Z">',
+          `href="${ADR}"`,
+        ]) {
+          expect(lead).toContain(text);
+        }
+        for (const name of names) {
+          expect(lead).toMatch(
+            new RegExp(
+              `<a\\b[^>]*href="https://github.com/JSisques/${name}"[^>]*>\\s*${name}\\s*</a>[\\s\\S]*?About ${name}\\.`,
+            ),
+          );
+        }
+        // Title, decision link and one link per repository.
+        expect(links(lead)).toHaveLength(5);
+        expect(html.indexOf(">Kits</a>")).toBeLessThan(
+          html.indexOf(">Portfolio</a>"),
+        );
+        expect(html.match(/<li data-reveal/g)).toHaveLength(1);
+      },
+    );
   });
 
   it("renders nothing without projects", async () => {

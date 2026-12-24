@@ -5,8 +5,11 @@ import type { Locale } from "../i18n/locales.js";
 import { t } from "../i18n/ui.js";
 import type { Project } from "../projects/types.js";
 import ProjectFacts from "./ProjectFacts.astro";
+import { repositoryName } from "../projects/names.js";
 
-// DESIGN.md (ADR-0042): three columns with a color rule on top, each with the
+// DESIGN.md (ADR-0042): a project backed by several repositories leads at full
+// width, with a link to each (ADR-0044). The rest are three columns with a
+// color rule on top, each with the
 // home story, one line of GitHub facts and one decision link (the first note)
 // at the bottom. A column shows its screenshot when the owner provides one
 // (keyed by repository). ADR-0041: the title opens the project's detail page,
@@ -18,6 +21,7 @@ interface Props {
 }
 
 const { locale, projects, images = {} } = Astro.props;
+const columns = projects.filter((project) => !project.repositories);
 ---
 
 {
@@ -33,15 +37,62 @@ const { locale, projects, images = {} } = Astro.props;
       <p data-reveal class="mt-4 text-lead">
         {t(locale, "projectsLead")}
       </p>
-      <ul class="mt-13 grid gap-7.5 wide:grid-cols-3 wide:gap-column">
-        {projects.map((project) => (
+      {projects.map(
+        (project) =>
+          project.repositories && (
+            <article
+              data-reveal
+              class="mt-13 grid gap-4.5 border-t-6 border-accent pt-6.5 wide:grid-cols-2 wide:gap-column"
+            >
+              <div class="min-w-0">
+                <h3 class="mb-4.5 text-lead-title wrap-anywhere">
+                  <a href={`/${locale}/projects/${project.slug}/`}>
+                    {project.title}
+                  </a>
+                </h3>
+                <p class="max-w-2xl text-about">{project.story}</p>
+                <ProjectFacts
+                  locale={locale}
+                  name={project.title}
+                  github={project.github}
+                  brief
+                />
+                {project.notes[0] && (
+                  <p data-decision-link class="pt-2">
+                    <a
+                      href={project.notes[0].href}
+                      class="inline-flex min-h-11 items-center text-accent"
+                    >
+                      {project.notes[0].label}
+                    </a>
+                  </p>
+                )}
+              </div>
+              <ul class="self-start">
+                {project.repositories.map(({ description, github }) => (
+                  <li class="grid gap-x-5 border-b border-line py-3.5 wide:grid-cols-[minmax(7.5rem,1fr)_2.4fr] wide:py-5 wide:first:pt-2">
+                    <a
+                      href={github.url}
+                      class="inline-flex min-h-11 items-center self-start font-display text-about font-bold wide:min-h-0"
+                    >
+                      {repositoryName(github.fullName)}
+                    </a>
+                    <span>{description}</span>
+                  </li>
+                ))}
+              </ul>
+            </article>
+          ),
+      )}
+      <ul class="mt-11 grid gap-7.5 wide:mt-18 wide:grid-cols-3 wide:gap-column">
+        {columns.map((project) => (
           <li
             data-reveal
             class="group flex min-w-0 flex-col items-start border-t-6 border-accent pt-5.5"
           >
-            {images[project.repository] && (
+            {images[project.repository as string] && (
               <Image
-                src={images[project.repository] as ImageMetadata}
+                src={images[project.repository as string] as ImageMetadata}
                 alt={project.title}
                 widths={[640, 960, 1280]}
                 sizes="(min-width: 900px) 33vw, 100vw"
@@ -54,7 +105,12 @@ const { locale, projects, images = {} } = Astro.props;
               </a>
             </h3>
             <p>{project.story}</p>
-            <ProjectFacts locale={locale} project={project} brief />
+            <ProjectFacts
+              locale={locale}
+              name={project.title}
+              github={project.github}
+              brief
+            />
             {project.notes[0] && (
               <p data-decision-link class="mt-auto pt-2">
                 <a

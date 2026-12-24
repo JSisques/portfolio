@@ -21,6 +21,17 @@ interface Props {
 
 const { locale, about, experience, projects, education } = Astro.props;
 const roles = [...experience].sort((a, b) => a.order - b.order);
+// ADR-0044: grouped projects lead, as on the home page; the rest keep their
+// order (the sort is stable).
+const listed = [...projects]
+  .sort((a, b) => Number("repository" in a) - Number("repository" in b))
+  .map((project) => ({
+    ...project,
+    repositories:
+      "repository" in project
+        ? [project.repository]
+        : Object.keys(project.descriptions),
+  }));
 const studies = [...education].sort((a, b) => a.order - b.order);
 ---
 
@@ -94,16 +105,21 @@ const studies = [...education].sort((a, b) => a.order - b.order);
             <h2 class="font-display text-xl font-semibold">
               {t(locale, "projectsHeading")}
             </h2>
-            {projects.map((project) => (
+            {listed.map((project) => (
               <article class="mt-4 break-inside-avoid">
                 <h3 class="font-semibold">{project.title}</h3>
                 <p>{project.summary}</p>
-                <a
-                  href={`https://github.com/${project.repository}`}
-                  class="text-accent no-underline"
-                >
-                  github.com/{project.repository}
-                </a>
+                {project.repositories.map((repository, index) => (
+                  <>
+                    {index > 0 && " · "}
+                    <a
+                      href={`https://github.com/${repository}`}
+                      class="text-accent no-underline"
+                    >
+                      github.com/{repository}
+                    </a>
+                  </>
+                ))}
               </article>
             ))}
           </section>

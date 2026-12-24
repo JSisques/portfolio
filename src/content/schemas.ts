@@ -55,14 +55,34 @@ export const experienceSchema = z.object({
 });
 export type Experience = z.infer<typeof experienceSchema>;
 
-export const projectSchema = z.object({
+const projectText = {
   ...entryBase,
-  repository: z.string().regex(/^[\w.-]+\/[\w.-]+$/),
   title: z.string().min(1),
   summary: z.string().min(1),
   story: z.string().min(1),
-});
+};
+
+// One repository, or a group of several with a translated line for each
+// (ADR-0044). Not `slug`: the content loader takes that key as the entry id.
+export const projectSchema = z.union([
+  z.object({
+    ...projectText,
+    repository: z.string().regex(/^[\w.-]+\/[\w.-]+$/),
+  }),
+  z.object({
+    ...projectText,
+    group: z.string().regex(/^[a-z0-9-]+$/),
+    descriptions: z.record(z.string(), z.string().min(1)),
+  }),
+]);
 export type ProjectNarrative = z.infer<typeof projectSchema>;
+
+/** What identifies a narrative: its repository, or its group. */
+export function projectKey(
+  narrative: { repository: string } | { group: string },
+): string {
+  return "repository" in narrative ? narrative.repository : narrative.group;
+}
 
 // CV-only data (ADR-0029): the site has no education section.
 export const educationSchema = z.object({

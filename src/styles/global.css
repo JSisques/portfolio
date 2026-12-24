@@ -208,6 +208,9 @@
   --text-lead: 1.5rem;
   --text-lead--line-height: 1.35;
   --text-about: 1.3125rem;
+  --text-lead-title: clamp(2rem, 3.6vw, 3.375rem);
+  --text-lead-title--line-height: 1.05;
+  --text-lead-title--letter-spacing: -0.04em;
   --text-project: clamp(1.5625rem, 2.3vw, 2.125rem);
   --text-project--line-height: 1.05;
   --text-project--letter-spacing: -0.03em;

@@ -21,14 +21,26 @@ export interface RepositoryData {
 
 /** A featured project as rendered: local narrative plus GitHub facts. */
 export interface Project {
-  /** `owner/name` of the featured repository. */
-  repository: string;
-  /** Detail page slug: the repository name (ADR-0041). */
+  /** `owner/name`; absent when several repositories back it (ADR-0044). */
+  repository?: string | undefined;
+  /** Detail page slug: the repository name (ADR-0041) or the group's. */
   slug: string;
   title: string;
   summary: string;
   /** How the project was built. */
   story: string;
   notes: MarginNote[];
+  /** A group states only what holds for all its repositories (ADR-0044). */
+  github: ProjectFacts;
+  /** The repositories of a group, in order. */
+  repositories?: ProjectRepository[];
+}
+
+export type ProjectFacts = Pick<RepositoryData, "language" | "updatedAt"> &
+  Partial<RepositoryData>;
+
+export interface ProjectRepository {
+  /** One translated line. */
+  description: string;
   github: RepositoryData;
 }

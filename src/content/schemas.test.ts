@@ -137,7 +137,7 @@ describe("project", () => {
   it("accepts a valid entry and defaults notes to []", () => {
     const parsed = projectSchema.parse(project);
     expect(parsed.notes).toEqual([]);
-    expect(parsed.repository).toBe("JSisques/portfolio");
+    expect(parsed).toMatchObject({ repository: "JSisques/portfolio" });
   });
 
   it.each(["no-slash", "owner/", "/name", "owner/name/extra", "owner/na me"])(
@@ -221,4 +221,25 @@ describe("education", () => {
       ).toBe(false);
     },
   );
+});
+
+// ADR-0044: a grouped project is named by its group and has one line per
+// repository. `slug` is not used: the content loader takes it as the entry id.
+describe("grouped project narrative", () => {
+  const group = {
+    locale: "es",
+    visibility: "both",
+    group: "typescript-kits",
+    descriptions: { "JSisques/ddd-kit": "Base." },
+    title: "Kits",
+    summary: "summary",
+    story: "story",
+  };
+
+  it("is accepted with its group and descriptions", () => {
+    expect(projectSchema.parse(group)).toMatchObject({
+      group: "typescript-kits",
+      descriptions: group.descriptions,
+    });
+  });
 });

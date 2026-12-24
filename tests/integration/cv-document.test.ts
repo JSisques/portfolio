@@ -109,6 +109,56 @@ describe("CV document", () => {
     expect(html).not.toContain(about.headline);
   });
 
+  // ADR-0044: a grouped project links all its repositories and leads the list.
+  const group: ProjectNarrative = {
+    locale: "es",
+    visibility: "both",
+    notes: [],
+    group: "typescript-kits",
+    descriptions: {
+      "JSisques/ddd-kit": "a",
+      "JSisques/nestjs-kit": "b",
+      "JSisques/react-kit": "c",
+    },
+    title: "Grouped project",
+    summary: "Grouped project summary",
+    story: "Grouped project story",
+  };
+  const repositoryLinks = (article: string) =>
+    [...article.matchAll(/href="https:\/\/github\.com\/([^"]+)"/g)].map(
+      (match) => match[1],
+    );
+  const articles = async (locale: string) =>
+    (
+      await render({
+        locale,
+        about,
+        experience: [],
+        projects: [project, group],
+        education: [],
+      })
+    ).match(/<article\b[\s\S]*?<\/article>/g) ?? [];
+
+  it.each(locales)(
+    "lists a grouped project first with its three repositories in %s",
+    async (locale) => {
+      const [first = ""] = await articles(locale);
+      expect(first).toContain(group.title);
+      expect(first).toContain(group.summary);
+      expect(repositoryLinks(first)).toEqual([
+        "JSisques/ddd-kit",
+        "JSisques/nestjs-kit",
+        "JSisques/react-kit",
+      ]);
+    },
+  );
+
+  it("links exactly one repository for a single-repository project", async () => {
+    const list = await articles("es");
+    const single = list.find((article) => article.includes(project.title));
+    expect(repositoryLinks(single ?? "")).toEqual(["JSisques/portfolio"]);
+  });
+
   it("renders the CV-only entries", async () => {
     const html = await render({
       locale: "es",

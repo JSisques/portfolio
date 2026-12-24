@@ -2,7 +2,9 @@ import { describe, it, expect } from "vitest";
 import { projectEntry } from "./detail.js";
 
 interface Entry {
-  data: { repository: string; locale: "es" | "en" };
+  data:
+    | { repository: string; locale: "es" | "en" }
+    | { group: string; locale: "es" | "en" };
   body?: string;
 }
 
@@ -10,6 +12,7 @@ const entries: Entry[] = [
   { data: { repository: "JSisques/homelab", locale: "es" }, body: "## Hi\n" },
   { data: { repository: "JSisques/homelab", locale: "en" }, body: "  \n" },
   { data: { repository: "JSisques/portfolio", locale: "en" } },
+  { data: { group: "typescript-kits", locale: "es" }, body: "## Hi\n" },
 ];
 
 function errorMessage(fn: () => void): string {
@@ -26,6 +29,10 @@ function errorMessage(fn: () => void): string {
 describe("projectEntry", () => {
   it("returns the entry of the repository in the locale", () => {
     expect(projectEntry(entries, "JSisques/homelab", "es")).toBe(entries[0]);
+  });
+
+  it("returns the entry of a grouped project by its slug", () => {
+    expect(projectEntry(entries, "typescript-kits", "es")).toBe(entries[3]);
   });
 
   it("throws naming the repository and locale when the entry is missing", () => {

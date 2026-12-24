@@ -13,6 +13,7 @@ import {
 // GitHub API, and does not depend on content collections (empty under Vitest).
 // The projects section is covered by its integration test and by e2e.
 vi.mock("../../src/projects/featured.js", () => ({
+  featuredProjects: [],
   featuredRepositories: [],
 }));
 
