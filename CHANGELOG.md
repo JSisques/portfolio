@@ -12,11 +12,9 @@
 * add projects with GitHub data ([#30](https://github.com/JSisques/portfolio/issues/30)) ([9644264](https://github.com/JSisques/portfolio/commit/96442640801a5e448af3a16f2c9a5b9f21ec9887))
 * add security headers and content security policy ([#25](https://github.com/JSisques/portfolio/issues/25)) ([2a69ca2](https://github.com/JSisques/portfolio/commit/2a69ca2f9da78efff278a6661b2fa495e789d2c4))
 * **contact:** add contact form with mail adapters ([#31](https://github.com/JSisques/portfolio/issues/31)) ([d867631](https://github.com/JSisques/portfolio/commit/d867631207a8e6c638d0bb42c3384617fa3e8ac3))
-* generate CV PDFs from site content ([#32](https://github.com/JSisques/portfolio/issues/32)) ([3f0fefc](https://github.com/JSisques/portfolio/commit/3f0fefc7d0de272688c93531bb0852753b7021e0)), closes [#12](https://github.com/JSisques/portfolio/issues/12)
 * redesign the home page composition ([#35](https://github.com/JSisques/portfolio/issues/35)) ([b1d77ab](https://github.com/JSisques/portfolio/commit/b1d77ab1999dd45fadde9e7cbcab76a45420c86c))
 * redesign the project pages in bands ([#45](https://github.com/JSisques/portfolio/issues/45)) ([d16594c](https://github.com/JSisques/portfolio/commit/d16594c7c06d117310b204a64d2db8f84dd2961c))
 * redesign the site and add a build calendar ([#39](https://github.com/JSisques/portfolio/issues/39)) ([db4ef40](https://github.com/JSisques/portfolio/commit/db4ef402c1dda93f5d2902499166e4f000a4f79b))
-* remove the CV ([#46](https://github.com/JSisques/portfolio/issues/46)) ([e14abf5](https://github.com/JSisques/portfolio/commit/e14abf5c20f1a9f9a03a979684444ba73401743f))
 
 
 ### Bug Fixes
