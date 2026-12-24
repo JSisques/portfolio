@@ -1,3 +1,11 @@
+---
+title: "5. GitHub data fetched at build time"
+owner: Javier Plaza Sisqués
+sources: []
+verified: e14abf5
+status: current
+---
+
 # 5. GitHub data fetched at build time
 
 - Status: Accepted

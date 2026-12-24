@@ -1,3 +1,11 @@
+---
+title: "32. Renovate with pinned dependencies and automerge"
+owner: Javier Plaza Sisqués
+sources: []
+verified: e14abf5
+status: current
+---
+
 # 32. Renovate with pinned dependencies and automerge
 
 - Status: Accepted

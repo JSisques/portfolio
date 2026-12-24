@@ -1,3 +1,11 @@
+---
+title: '42. "Marino" visual direction'
+owner: Javier Plaza Sisqués
+sources: []
+verified: e14abf5
+status: current
+---
+
 # 42. "Marino" visual direction
 
 - Status: Accepted

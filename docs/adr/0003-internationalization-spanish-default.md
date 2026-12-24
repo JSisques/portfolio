@@ -1,3 +1,11 @@
+---
+title: "3. Internationalization: Spanish default, English secondary"
+owner: Javier Plaza Sisqués
+sources: []
+verified: e14abf5
+status: current
+---
+
 # 3. Internationalization: Spanish default, English secondary
 
 - Status: Accepted

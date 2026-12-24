@@ -1,3 +1,11 @@
+---
+title: "2. Hybrid project data source"
+owner: Javier Plaza Sisqués
+sources: []
+verified: e14abf5
+status: current
+---
+
 # 2. Hybrid project data source
 
 - Status: Accepted

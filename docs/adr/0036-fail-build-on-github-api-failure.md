@@ -1,3 +1,11 @@
+---
+title: "36. Fail the build when GitHub data cannot be fetched"
+owner: Javier Plaza Sisqués
+sources: []
+verified: e14abf5
+status: current
+---
+
 # 36. Fail the build when GitHub data cannot be fetched
 
 - Status: Accepted

@@ -1,3 +1,11 @@
+---
+title: "28. Light and dark themes with system default and manual toggle"
+owner: Javier Plaza Sisqués
+sources: []
+verified: e14abf5
+status: current
+---
+
 # 28. Light and dark themes with system default and manual toggle
 
 - Status: Accepted

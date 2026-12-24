@@ -1,3 +1,11 @@
+---
+title: "33. Security headers, Content Security Policy, and CodeQL"
+owner: Javier Plaza Sisqués
+sources: []
+verified: e14abf5
+status: current
+---
+
 # 33. Security headers, Content Security Policy, and CodeQL
 
 - Status: Accepted

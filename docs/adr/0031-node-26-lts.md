@@ -1,3 +1,11 @@
+---
+title: "31. Node.js 26 LTS"
+owner: Javier Plaza Sisqués
+sources: []
+verified: e14abf5
+status: current
+---
+
 # 31. Node.js 26 LTS
 
 - Status: Accepted

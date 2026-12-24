@@ -1,3 +1,11 @@
+---
+title: "9. pnpm as package manager"
+owner: Javier Plaza Sisqués
+sources: []
+verified: e14abf5
+status: current
+---
+
 # 9. pnpm as package manager
 
 - Status: Accepted

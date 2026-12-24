@@ -1,3 +1,11 @@
+---
+title: "20. Pull requests to main with squash merge"
+owner: Javier Plaza Sisqués
+sources: []
+verified: e14abf5
+status: current
+---
+
 # 20. Pull requests to main with squash merge
 
 - Status: Accepted

@@ -1,3 +1,14 @@
+---
+title: "How this project is built"
+owner: Javier Plaza Sisqués
+sources:
+  - .github/workflows/**
+  - .husky/**
+  - release-please-config.json
+verified: e14abf5
+status: current
+---
+
 # How this project is built
 
 This site is built by directing AI agents, not by typing every line by hand. The value I bring is defining the problem, making the decisions, and verifying the output. This document explains that workflow for anyone inspecting the repository.

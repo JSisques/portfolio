@@ -1,3 +1,11 @@
+---
+title: "38. Bolder visual direction"
+owner: Javier Plaza Sisqués
+sources: []
+verified: e14abf5
+status: superseded
+---
+
 # 38. Bolder visual direction
 
 - Status: Superseded by ADR-0042

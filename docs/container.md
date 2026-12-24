@@ -1,3 +1,17 @@
+---
+title: "Container image"
+owner: Javier Plaza Sisqués
+sources:
+  - Dockerfile
+  - src/server/**
+  - src/contact/adapters/smtp.ts
+  - src/contact/select.ts
+  - tests/container/**
+  - .github/workflows/container.yml
+verified: e14abf5
+status: current
+---
+
 # Container image
 
 A portable image of the complete site, contact form included, for running it outside Cloudflare (ADR-0013). Production stays on Cloudflare; the image is the alternative deployment path. Decisions: ADR-0013, ADR-0014, ADR-0033, ADR-0037.

@@ -1,3 +1,11 @@
+---
+title: "1. Record architecture decisions"
+owner: Javier Plaza Sisqués
+sources: []
+verified: e14abf5
+status: current
+---
+
 # 1. Record architecture decisions
 
 - Status: Accepted

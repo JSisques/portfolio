@@ -1,3 +1,11 @@
+---
+title: "26. URL structure with locale prefixes and English slugs"
+owner: Javier Plaza Sisqués
+sources: []
+verified: e14abf5
+status: current
+---
+
 # 26. URL structure with locale prefixes and English slugs
 
 - Status: Accepted

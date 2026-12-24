@@ -1,3 +1,11 @@
+---
+title: "15. Test-driven development with Vitest"
+owner: Javier Plaza Sisqués
+sources: []
+verified: e14abf5
+status: current
+---
+
 # 15. Test-driven development with Vitest
 
 - Status: Accepted

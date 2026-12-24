@@ -1,3 +1,11 @@
+---
+title: "39. Color bands, subtle motion, full width, and contact icons"
+owner: Javier Plaza Sisqués
+sources: []
+verified: e14abf5
+status: superseded
+---
+
 # 39. Color bands, subtle motion, full width, and contact icons
 
 - Status: Superseded by ADR-0042

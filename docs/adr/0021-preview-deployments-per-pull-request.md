@@ -1,3 +1,11 @@
+---
+title: "21. Preview deployments per pull request"
+owner: Javier Plaza Sisqués
+sources: []
+verified: e14abf5
+status: current
+---
+
 # 21. Preview deployments per pull request
 
 - Status: Accepted

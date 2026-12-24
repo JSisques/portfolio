@@ -1,3 +1,11 @@
+---
+title: "29. CV generated from site content"
+owner: Javier Plaza Sisqués
+sources: []
+verified: e14abf5
+status: superseded
+---
+
 # 29. CV generated from site content
 
 - Status: Superseded by ADR-0047

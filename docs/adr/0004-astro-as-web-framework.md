@@ -1,3 +1,11 @@
+---
+title: "4. Astro as web framework"
+owner: Javier Plaza Sisqués
+sources: []
+verified: e14abf5
+status: current
+---
+
 # 4. Astro as web framework
 
 - Status: Accepted

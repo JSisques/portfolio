@@ -1,3 +1,11 @@
+---
+title: "43. Build calendar data"
+owner: Javier Plaza Sisqués
+sources: []
+verified: e14abf5
+status: current
+---
+
 # 43. Build calendar data
 
 - Status: Accepted
