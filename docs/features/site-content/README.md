@@ -16,6 +16,7 @@ sources:
   - src/components/ThemeScript.astro
   - src/components/ThemeToggle.astro
   - src/security/headers.ts
+  - src/styles/global.css
 verified: e14abf5
 status: current
 ---

@@ -42,14 +42,14 @@ Owner setup steps are in [contact form](../contact-form.md). Container runtime v
 
 ## Build time
 
-| Name                            | Default      | Effect                                                 | Required in           | Secret | Read by                                        |
-| ------------------------------- | ------------ | ------------------------------------------------------ | --------------------- | ------ | ---------------------------------------------- |
-| `BUILD_TARGET`                  | `cloudflare` | `cloudflare` or `node`; other values fail              | `node` for the image  | no     | `astro.config.mjs`, `src/build/target.ts`      |
-| `GITHUB_TOKEN`                  | none         | Authenticates REST; without it the calendar is omitted | calendar builds       | yes    | `src/projects/load.ts`, `src/activity/load.ts` |
-| `GITHUB_DATA_FIXTURE`           | none         | Reads GitHub data from a file; test seam               | tests, CI container   | no     | same files; `Dockerfile` build argument        |
-| `PUBLIC_TURNSTILE_SITE_KEY`     | test key     | Site key compiled into pages                           | production            | no     | `src/components/ContactSection.astro`          |
-| `PUBLIC_CF_WEB_ANALYTICS_TOKEN` | none         | Adds the analytics beacon                              | production (optional) | no     | `src/layouts/BaseLayout.astro`                 |
-| `HUSKY`                         | unset        | `0` skips Git hooks in the image build                 | image                 | no     | `Dockerfile`                                   |
+| Name                            | Default      | Effect                                                                                              | Required in           | Secret | Read by                                        |
+| ------------------------------- | ------------ | --------------------------------------------------------------------------------------------------- | --------------------- | ------ | ---------------------------------------------- |
+| `BUILD_TARGET`                  | `cloudflare` | `cloudflare` or `node`; other values fail                                                           | `node` for the image  | no     | `astro.config.mjs`, `src/build/target.ts`      |
+| `GITHUB_TOKEN`                  | none         | Authenticates REST and GraphQL. REST works without it; the calendar needs GraphQL, so it is omitted | calendar builds       | yes    | `src/projects/load.ts`, `src/activity/load.ts` |
+| `GITHUB_DATA_FIXTURE`           | none         | Reads GitHub data from a file; test seam                                                            | tests, CI container   | no     | same files; `Dockerfile` build argument        |
+| `PUBLIC_TURNSTILE_SITE_KEY`     | test key     | Site key compiled into pages                                                                        | production            | no     | `src/components/ContactSection.astro`          |
+| `PUBLIC_CF_WEB_ANALYTICS_TOKEN` | none         | Adds the analytics beacon                                                                           | production (optional) | no     | `src/layouts/BaseLayout.astro`                 |
+| `HUSKY`                         | unset        | `0` skips Git hooks in the image build                                                              | image                 | no     | `Dockerfile`                                   |
 
 ## GitHub Actions
 

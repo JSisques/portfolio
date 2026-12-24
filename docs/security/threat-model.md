@@ -31,7 +31,7 @@ flowchart LR
     build["Build"] -->|"C"| gh["GitHub API"]
     repo["Repository and CI"] -->|"D"| prod["Cloudflare and GHCR"]
     repo --> build
-    endpoint -.->|"F: pages"| browser
+    pages["Static pages"] -->|"F"| browser
 ```
 
 ## A. Visitor to contact endpoint
