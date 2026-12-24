@@ -79,6 +79,8 @@ Rules:
 
 - Full width: pages span the viewport with side margins, no centered maximum width. Long text keeps a readable measure.
 - Projects: a project backed by several repositories leads the section at full width, with its text beside the list of repositories (`design/home-redesign/10-kits.html`, ADR-0044). The other projects are three columns. Below `wide` everything stacks.
+- Height (ADR-0045): the hero fills exactly the visible area below the sticky header, and every home section is at least that tall, at every width. Short content is centered in it; longer content grows and scrolls. The name and the photo scale with the height as well as the width.
+- The about section fills its screen with type: its heading and paragraphs grow with the screen.
 
 ## Mobile
 

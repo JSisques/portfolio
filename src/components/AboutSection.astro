@@ -6,7 +6,7 @@ import { t } from "../i18n/ui.js";
 // Presentational (L3 in the task doc): the page reads the collection and
 // hands the visible entry in as a prop; no collection access here.
 // DESIGN.md (ADR-0042): a tinted band with a short heading and the two site
-// paragraphs side by side.
+// paragraphs side by side, sized with the screen they fill (ADR-0045).
 interface Props {
   locale: Locale;
   about: About;
@@ -18,14 +18,14 @@ const { locale, about } = Astro.props;
 <section
   id="about"
   aria-labelledby="about-heading"
-  class="bg-band page-gutter py-19 wide:py-27.5"
+  class="fill-screen bg-band page-gutter py-19 wide:py-24"
 >
-  <h2 data-reveal id="about-heading" class="text-section">
+  <h2 data-reveal id="about-heading" class="text-statement">
     {t(locale, "aboutTitle")}
   </h2>
   <div
     data-reveal
-    class="mt-9 grid max-w-310 gap-7.5 text-about wide:grid-cols-2 wide:gap-column"
+    class="mt-9 grid gap-7.5 text-statement-copy wide:mt-12 wide:grid-cols-2 wide:gap-column"
   >
     {about.siteText.map((paragraph) => <p>{paragraph}</p>)}
   </div>

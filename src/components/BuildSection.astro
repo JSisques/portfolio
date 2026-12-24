@@ -55,7 +55,7 @@ calendar.days.forEach((day, index) => {
   data-start={calendar.days[0]!.date}
   data-empty={t(locale, "buildEmptyDay")}
   data-activity={JSON.stringify({ repositories: links, days })}
-  class="bg-chrome page-gutter py-19 text-calendar-ink wide:py-28"
+  class="fill-screen bg-chrome page-gutter py-19 text-calendar-ink wide:py-28"
 >
   <div class="flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
     <h2 data-reveal id="build-heading" class="text-section">
