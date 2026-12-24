@@ -1,3 +1,11 @@
+---
+title: "22. Continuous integration checks"
+owner: Javier Plaza Sisqués
+sources: []
+verified: e14abf5
+status: current
+---
+
 # 22. Continuous integration checks
 
 - Status: Accepted

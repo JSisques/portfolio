@@ -1,3 +1,11 @@
+---
+title: "10. Conventional Commits"
+owner: Javier Plaza Sisqués
+sources: []
+verified: e14abf5
+status: current
+---
+
 # 10. Conventional Commits
 
 - Status: Accepted

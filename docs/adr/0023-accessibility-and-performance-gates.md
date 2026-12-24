@@ -1,3 +1,11 @@
+---
+title: "23. Accessibility and performance as CI gates"
+owner: Javier Plaza Sisqués
+sources: []
+verified: e14abf5
+status: current
+---
+
 # 23. Accessibility and performance as CI gates
 
 - Status: Accepted

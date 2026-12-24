@@ -1,3 +1,11 @@
+---
+title: "14. Mail delivery behind a port with platform adapters"
+owner: Javier Plaza Sisqués
+sources: []
+verified: e14abf5
+status: current
+---
+
 # 14. Mail delivery behind a port with platform adapters
 
 - Status: Accepted

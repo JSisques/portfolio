@@ -1,3 +1,11 @@
+---
+title: "19. Git hooks with Husky"
+owner: Javier Plaza Sisqués
+sources: []
+verified: e14abf5
+status: current
+---
+
 # 19. Git hooks with Husky
 
 - Status: Accepted

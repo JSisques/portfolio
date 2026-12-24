@@ -1,3 +1,11 @@
+---
+title: "7. Contact form delivery through Cloudflare Email Service"
+owner: Javier Plaza Sisqués
+sources: []
+verified: e14abf5
+status: current
+---
+
 # 7. Contact form delivery through Cloudflare Email Service
 
 - Status: Accepted

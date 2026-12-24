@@ -1,3 +1,11 @@
+---
+title: "12. Production deploys on release"
+owner: Javier Plaza Sisqués
+sources: []
+verified: e14abf5
+status: current
+---
+
 # 12. Production deploys on release
 
 - Status: Accepted

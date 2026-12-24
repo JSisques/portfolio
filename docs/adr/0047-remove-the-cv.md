@@ -1,3 +1,11 @@
+---
+title: "47. Remove the CV"
+owner: Javier Plaza Sisqués
+sources: []
+verified: e14abf5
+status: current
+---
+
 # 47. Remove the CV
 
 - Status: Accepted

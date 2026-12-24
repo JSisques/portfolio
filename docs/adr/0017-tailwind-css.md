@@ -1,3 +1,11 @@
+---
+title: "17. Tailwind CSS for styling"
+owner: Javier Plaza Sisqués
+sources: []
+verified: e14abf5
+status: current
+---
+
 # 17. Tailwind CSS for styling
 
 - Status: Accepted

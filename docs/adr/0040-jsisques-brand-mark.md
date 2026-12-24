@@ -1,3 +1,11 @@
+---
+title: "40. JSisques brand mark"
+owner: Javier Plaza Sisqués
+sources: []
+verified: e14abf5
+status: current
+---
+
 # 40. JSisques brand mark
 
 - Status: Accepted (color superseded by ADR-0042)

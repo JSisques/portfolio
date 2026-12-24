@@ -1,3 +1,11 @@
+---
+title: "11. Releases and versioning with release-please"
+owner: Javier Plaza Sisqués
+sources: []
+verified: e14abf5
+status: current
+---
+
 # 11. Releases and versioning with release-please
 
 - Status: Accepted

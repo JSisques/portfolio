@@ -1,3 +1,11 @@
+---
+title: "Vision"
+owner: Javier Plaza Sisqués
+sources: []
+verified: e14abf5
+status: current
+---
+
 # Vision
 
 Personal website and portfolio of Javier Plaza Sisqués.

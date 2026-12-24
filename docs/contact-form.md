@@ -1,3 +1,14 @@
+---
+title: "Contact form: setup and delivery test"
+owner: Javier Plaza Sisqués
+sources:
+  - src/contact/**
+  - wrangler.jsonc
+  - .github/workflows/deploy.yml
+verified: e14abf5
+status: current
+---
+
 # Contact form: setup and delivery test
 
 How the contact form delivers email, the one-time production setup, and how to test real delivery before a release. Decisions: ADR-0007, ADR-0008, ADR-0014, ADR-0021, ADR-0035.

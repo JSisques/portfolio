@@ -1,3 +1,11 @@
+---
+title: "16. Playwright for end-to-end tests"
+owner: Javier Plaza Sisqués
+sources: []
+verified: e14abf5
+status: current
+---
+
 # 16. Playwright for end-to-end tests
 
 - Status: Accepted

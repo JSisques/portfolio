@@ -100,6 +100,7 @@ Releases are automated with [release-please](https://github.com/googleapis/relea
 
 ## Documentation
 
+- [Documentation map](docs/README.md): architecture, features, operations, and security.
 - [Vision](docs/vision.md): purpose, audience, and scope.
 - [Architecture decisions](docs/adr/): one ADR per decision.
 - [Design direction](DESIGN.md): visual identity.

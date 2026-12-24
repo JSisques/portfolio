@@ -1,3 +1,11 @@
+---
+title: "24. English for technical artifacts"
+owner: Javier Plaza Sisqués
+sources: []
+verified: e14abf5
+status: current
+---
+
 # 24. English for technical artifacts
 
 - Status: Accepted

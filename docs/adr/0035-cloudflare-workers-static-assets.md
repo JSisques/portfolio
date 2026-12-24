@@ -1,3 +1,11 @@
+---
+title: "35. Cloudflare Workers with static assets"
+owner: Javier Plaza Sisqués
+sources: []
+verified: e14abf5
+status: current
+---
+
 # 35. Cloudflare Workers with static assets
 
 - Status: Accepted

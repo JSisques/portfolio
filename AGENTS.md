@@ -15,6 +15,12 @@ Single source of project rules for every AI agent working in this repository (AD
 - Do not make a new architectural, product, or tooling decision silently. Propose it, get the owner's approval, and record it as an ADR.
 - When a decision changes the rules agents follow, update this file in the same change.
 
+## Documentation
+
+- `docs/README.md` maps the architecture documentation (ADR-0048). When a change touches code listed in the `sources` of a document, update that document in the same pull request.
+- Ground every statement in code, configuration, or the owner's words. Write unknown values as `TBD` under **Open questions**.
+- `verified` in the front matter is a commit on `main`, never a branch commit: squash merging drops those.
+
 ## Language
 
 - Technical artifacts are written in English: code, identifiers, comments, documentation, ADRs, commit messages, and pull request titles and descriptions (ADR-0024).

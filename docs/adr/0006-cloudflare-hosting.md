@@ -1,3 +1,11 @@
+---
+title: "6. Cloudflare for hosting"
+owner: Javier Plaza Sisqués
+sources: []
+verified: e14abf5
+status: current
+---
+
 # 6. Cloudflare for hosting
 
 - Status: Accepted

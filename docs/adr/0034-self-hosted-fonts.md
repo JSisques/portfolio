@@ -1,3 +1,11 @@
+---
+title: "34. Self-hosted fonts"
+owner: Javier Plaza Sisqués
+sources: []
+verified: e14abf5
+status: current
+---
+
 # 34. Self-hosted fonts
 
 - Status: Accepted

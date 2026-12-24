@@ -1,3 +1,11 @@
+---
+title: "27. Dual licensing: MIT code, reserved personal content"
+owner: Javier Plaza Sisqués
+sources: []
+verified: e14abf5
+status: current
+---
+
 # 27. Dual licensing: MIT code, reserved personal content
 
 - Status: Accepted

@@ -1,3 +1,11 @@
+---
+title: "25. Cloudflare Web Analytics"
+owner: Javier Plaza Sisqués
+sources: []
+verified: e14abf5
+status: current
+---
+
 # 25. Cloudflare Web Analytics
 
 - Status: Accepted

@@ -1,3 +1,11 @@
+---
+title: "8. Public contact address through Email Routing"
+owner: Javier Plaza Sisqués
+sources: []
+verified: e14abf5
+status: current
+---
+
 # 8. Public contact address through Email Routing
 
 - Status: Accepted

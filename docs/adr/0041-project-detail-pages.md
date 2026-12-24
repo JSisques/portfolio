@@ -1,3 +1,11 @@
+---
+title: "41. Project detail pages"
+owner: Javier Plaza Sisqués
+sources: []
+verified: e14abf5
+status: current
+---
+
 # 41. Project detail pages
 
 - Status: Accepted (slug rule amended by ADR-0044, layout by ADR-0046)

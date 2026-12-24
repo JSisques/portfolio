@@ -1,3 +1,14 @@
+---
+title: "Project page template"
+owner: Javier Plaza Sisqués
+sources:
+  - src/content/schemas.ts
+  - src/projects/sections.ts
+  - src/projects/detail.ts
+verified: e14abf5
+status: current
+---
+
 # Project page template
 
 Every featured project has a detail page (ADR-0041). Its text lives in `src/content/projects/<locale>/<slug>.md`, one file per locale, where `<slug>` is the repository name, or the slug of a project with several repositories (ADR-0044).

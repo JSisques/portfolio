@@ -1,3 +1,11 @@
+---
+title: "45. Home sections fill the viewport"
+owner: Javier Plaza Sisqués
+sources: []
+verified: e14abf5
+status: current
+---
+
 # 45. Home sections fill the viewport
 
 - Status: Accepted

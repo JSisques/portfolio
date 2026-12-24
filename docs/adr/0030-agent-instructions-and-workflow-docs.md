@@ -1,3 +1,11 @@
+---
+title: "30. Agent instructions and workflow documentation"
+owner: Javier Plaza Sisqués
+sources: []
+verified: e14abf5
+status: current
+---
+
 # 30. Agent instructions and workflow documentation
 
 - Status: Accepted

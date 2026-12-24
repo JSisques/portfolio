@@ -1,3 +1,11 @@
+---
+title: "46. Project pages in bands"
+owner: Javier Plaza Sisqués
+sources: []
+verified: e14abf5
+status: current
+---
+
 # 46. Project pages in bands
 
 - Status: Accepted
