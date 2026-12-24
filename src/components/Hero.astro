@@ -1,39 +1,34 @@
 ---
-import type { ImageMetadata } from "astro";
 import { Picture } from "astro:assets";
+import portrait from "../assets/personal/portrait.jpg";
 import { pdfPath } from "../cv/paths.js";
 import type { Locale } from "../i18n/locales.js";
 import { t } from "../i18n/ui.js";
 
 // DESIGN.md (ADR-0042): the stacked name at poster scale on the navy field,
-// with the owner's cut-out portrait on the right from the `wide` breakpoint
-// and below the actions before it. Without a portrait a silhouette slot is
-// labeled as a placeholder, never filled with a generated image. Both actions
-// share one row at every width.
+// with the owner's portrait on the right from the `wide` breakpoint and below
+// the actions before it. Both actions share one row at every width.
 interface Props {
   locale: Locale;
   headline?: string | undefined;
-  photo?: ImageMetadata | undefined;
 }
 
-const { locale, headline, photo } = Astro.props;
+const { locale, headline } = Astro.props;
 
-const portraitClass =
-  "mt-auto h-92.5 max-w-full self-center object-contain object-bottom wide:absolute wide:right-portrait wide:bottom-0 wide:h-187.5";
 const action =
   "inline-flex min-h-14 items-center justify-center rounded-sm px-2.5 font-display text-action font-bold whitespace-nowrap no-underline sm:px-4 wide:px-6.5 wide:text-lg";
 ---
 
 <div
   data-on-dark
-  class="relative flex min-h-212.5 flex-col overflow-hidden bg-hero page-gutter text-on-hero wide:min-h-207"
+  class="relative flex flex-col overflow-hidden bg-hero page-gutter pb-10 text-on-hero wide:min-h-207 wide:pb-0"
 >
   <h1 class="relative z-1 pt-7 text-display-stack wide:pt-14 wide:text-display">
     Javier<br />Plaza<br />Sisqués
   </h1>
   {
     headline && (
-      <p class="relative z-1 mt-5 max-w-125 text-say-stack wide:mt-11 wide:text-say">
+      <p class="relative z-1 mt-5 max-w-125 text-say-stack wide:mt-11 wide:w-5/12 wide:text-say">
         {headline}
       </p>
     )
@@ -52,38 +47,12 @@ const action =
       {t(locale, "heroCv")}
     </a>
   </div>
-  {
-    photo ? (
-      <Picture
-        src={photo}
-        alt="Javier Plaza Sisqués"
-        formats={["avif", "webp"]}
-        widths={[480, 800, 1200]}
-        sizes="(min-width: 900px) 40vw, 20rem"
-        loading="eager"
-        fetchpriority="high"
-        class={portraitClass}
-      />
-    ) : (
-      <svg
-        data-photo-placeholder
-        viewBox="0 0 600 720"
-        role="img"
-        aria-label="[FOTO]"
-        class:list={[portraitClass, "fill-bust"]}
-      >
-        <path d="M300 40c-82 0-126 60-122 146 3 66 26 116 60 145v54c-8 32-52 46-104 66C58 480 22 540 8 720h584c-14-180-50-240-126-269-52-20-96-34-104-66v-54c34-29 57-79 60-145 4-86-40-146-122-146z" />
-        <text
-          x="300"
-          y="215"
-          text-anchor="middle"
-          font-size="26"
-          font-weight="700"
-          class="fill-on-hero font-display"
-        >
-          [FOTO]
-        </text>
-      </svg>
-    )
-  }
+  <Picture
+    src={portrait}
+    alt="Javier Plaza Sisqués"
+    formats={["avif", "webp"]}
+    loading="eager"
+    fetchpriority="high"
+    class="mt-10 aspect-square w-full max-w-115 rounded-md object-cover wide:absolute wide:top-1/2 wide:right-gutter wide:mt-0 wide:w-portrait wide:-translate-y-1/2"
+  />
 </div>

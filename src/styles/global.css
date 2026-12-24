@@ -66,7 +66,6 @@
   /* The same in both themes: the navy fields and what sits on them. */
   --hero: #17385f;
   --on-hero: #ffffff;
-  --bust: #40648f;
   --mark: #9cc3ec;
   --chrome-mute: #c3c8ce;
   /* The build calendar, on the dark band of both themes. */
@@ -148,7 +147,7 @@
 
 /* ADR-0039 full width: side margins instead of a centered maximum width. */
 @utility page-gutter {
-  padding-inline: clamp(1.125rem, 4vw, 4rem);
+  padding-inline: var(--spacing-gutter);
 }
 
 @theme inline {
@@ -161,7 +160,6 @@
   --color-accent: var(--accent);
   --color-hero: var(--hero);
   --color-on-hero: var(--on-hero);
-  --color-bust: var(--bust);
   --color-mark: var(--mark);
   --color-band: var(--band);
   --color-calendar-ink: var(--calendar-ink);
@@ -178,7 +176,9 @@
   /* Home layout of the approved design (ADR-0042). */
   --spacing-column: 4vw;
   --spacing-split: 7vw;
-  --spacing-portrait: 5vw;
+  /* The portrait file is 460 px wide; it is never shown larger. */
+  --spacing-portrait: min(28.75rem, 42vw);
+  --spacing-gutter: clamp(1.125rem, 4vw, 4rem);
 }
 
 @theme {
@@ -223,6 +223,13 @@
     line-height: 1.5;
     /* The sticky header must not cover anchor targets or focus. */
     scroll-padding-top: --spacing(20);
+  }
+
+  /* Section links scroll to their section. */
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
   }
 
   body {

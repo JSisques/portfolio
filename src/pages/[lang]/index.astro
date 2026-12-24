@@ -1,5 +1,4 @@
 ---
-import type { ImageMetadata } from "astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import {
   defaultLocale,
@@ -62,14 +61,6 @@ const projects = buildProjects(
   locale,
 );
 
-// ADR-0038: the hero portrait is personal content (ADR-0027). The first
-// matching file is used; without one the hero shows a labeled slot.
-const portraits = import.meta.glob<{ default: ImageMetadata }>(
-  "../../assets/personal/portrait.{jpg,jpeg,png,webp,avif}",
-  { eager: true },
-);
-const portrait = Object.values(portraits)[0]?.default;
-
 const images = projectImages(featuredRepositories);
 
 // The same conditions decide whether each section renders below, so the
@@ -99,7 +90,7 @@ const sections = [
   locale={locale}
   sections={sections}
 >
-  <Hero locale={locale} headline={about?.headline} photo={portrait} />
+  <Hero locale={locale} headline={about?.headline} />
   {about && <AboutSection locale={locale} about={about} />}
   <ProjectsSection locale={locale} projects={projects} images={images} />
   {activity && <BuildSection locale={locale} activity={activity} />}

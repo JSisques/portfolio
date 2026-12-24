@@ -56,14 +56,12 @@ describe("hero", () => {
     expect(cv).toContain(t(locale, "heroCv"));
   });
 
-  // DESIGN.md (ADR-0038): until the owner provides a portrait, the hero
-  // shows an explicitly labeled slot, never a generated image.
-  it("shows a labeled photo slot and no image without a portrait", async () => {
+  // DESIGN.md: the owner's real portrait, described by his name.
+  it("shows the portrait and no placeholder", async () => {
     const html = await render({ locale: "es", headline: "Headline" });
-    expect(html).toMatch(
-      /<svg\b[^>]*data-photo-placeholder[^>]*>[\s\S]*\[FOTO\]<\/text>/,
-    );
-    expect(html).not.toMatch(/<img\b/);
+    expect(html.match(/<img\b/g)).toHaveLength(1);
+    expect(html).toMatch(/<img\b[^>]*alt="Javier Plaza Sisqués"/);
+    expect(html).not.toContain("[FOTO]");
   });
 
   it("renders without a headline", async () => {

@@ -8,11 +8,11 @@ Visual direction for jsisques.net. Defined by the site owner through a Socratic 
 >
 > Dial: ENERGY 3 / RHYTHM 3 / MOTION 2
 
-| Dial   | Value     | Reason                                                                                                                                         |
-| ------ | --------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| ENERGY | 3, bold   | A poster-scale name on a solid navy field leads; calm areas set off a few very large elements.                                                 |
-| RHYTHM | 3, varied | Each section takes the shape its content needs: a hero field, two paragraphs, three columns, rows, a contact field.                            |
-| MOTION | 2, subtle | Sections fade and rise once as they enter the viewport. Nothing in view on load is hidden, and `prefers-reduced-motion` turns transitions off. |
+| Dial   | Value     | Reason                                                                                                                                                                                                              |
+| ------ | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| ENERGY | 3, bold   | A poster-scale name on a solid navy field leads; calm areas set off a few very large elements.                                                                                                                      |
+| RHYTHM | 3, varied | Each section takes the shape its content needs: a hero field, two paragraphs, three columns, rows, a contact field.                                                                                                 |
+| MOTION | 2, subtle | Sections fade and rise once as they enter the viewport. Section links scroll smoothly to their section. Nothing in view on load is hidden, and `prefers-reduced-motion` turns transitions and smooth scrolling off. |
 
 ## Personality
 
@@ -36,7 +36,6 @@ The first three are the foundation. "Approachable" is the differentiator that ke
 | `focus`      | `#17385f` | `#9cc3ec` | Focus ring; white on the dark areas              |
 | `hero`       | `#17385f` | same      | Hero and contact fields                          |
 | `on-hero`    | `#ffffff` | same      | Text on the navy fields and the dark bars        |
-| `bust`       | `#40648f` | same      | Portrait slot                                    |
 | `mark`       | `#9cc3ec` | same      | Current language and theme button hover, on dark |
 
 The build calendar sits on the `chrome` band in both themes, with its own tokens: `calendar-ink` `#eef0f2`, `calendar-mute` `#b9bfc6`, `calendar-rule` `#3a4148`, and five levels from `calendar-0` to `calendar-4` (`#1f2d3c`, `#2f4f74`, `#5580ad`, `#9cc3ec`, `#e8f3ff`) for 0, 1-9, 10-29, 30-69, and 70 or more commits.
@@ -96,6 +95,6 @@ Mobile is designed from the start, not adapted at the end:
 
 ## Imagery
 
-- A real cut-out portrait of the owner sits on the right of the hero. Until it exists, a silhouette slot labeled `[FOTO]` shows where it goes. No generated avatars or placeholders presented as final.
+- The hero shows the owner's real portrait, his GitHub profile photo (`src/assets/personal/portrait.jpg`), framed as it is. GitHub serves it at 460 px at most, so it is never shown larger. No generated avatars.
 - Projects may show a large screenshot provided by the owner; without one, the project is text only.
 - No generic illustrations, stock images, or decorative icons. Functional brand icons that identify a destination (GitHub, LinkedIn) are allowed.

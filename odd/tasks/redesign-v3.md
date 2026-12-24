@@ -21,6 +21,7 @@ Branch: `feat/redesign-v3`. Design reference: `design/home-redesign/09-marino.ht
 - S14. Articles are postponed: "O bueno no mejor descartamos lo de los articulos de momento". No articles section, link, or page. Issue #38 stays open.
 - S15. No horizontal overflow at 320 px; axe passes in both themes; reduced motion is respected; the CSP is unchanged or updated through `src/security/headers.ts`.
 - S16. Projects: "mete todos los kits que tenemos de ddd-kit react-kit y nestjs-kit como un solo proyecto". One featured project, "Kits de TypeScript" ("TypeScript kits"), covers `JSisques/ddd-kit`, `JSisques/nestjs-kit` and `JSisques/react-kit`. On the home it is the lead item, full width, above the three existing columns, laid out and worded as in `design/home-redesign/10-kits.html`. It has its own detail page at `/<locale>/projects/typescript-kits/`. The other featured projects stay: jsisques.net, opencode-agent-radar, homelab. The kits also appear in the CV ("Si, metelos en el cv"), first in its project list and with the three repository links; nothing else in the CV changes.
+- S17. Hero photo and scroll: "cuando se clicke en el navbar una sección se deberá hacer un scroll suave hacia la sección y añade o obten mejor mi foto de github para poner en el hero así lo simplificamos". The GitHub profile photo replaces the `[FOTO]` slot; section links scroll smoothly unless the visitor prefers reduced motion.
 
 ## Tasks
 
@@ -28,6 +29,7 @@ Branch: `feat/redesign-v3`. Design reference: `design/home-redesign/09-marino.ht
 - T2 (S5-S9, S11, S14, S15): home sections, contents in both languages. Route: worker. Commit: a9ac055.
 - T3 (S13, S15): ADR-0043, GitHub activity data and calendar section. Route: worker, after T2. Commit: be8ba00.
 - T4 (S16, S15): projects backed by several repositories, kits content in both languages, lead layout, ADR-0044. Route: worker. Commit: fbc1730.
+- T5 (S17): portrait and smooth scroll. Route: inline. Commit: this one.
 
 ## Log
 
@@ -47,3 +49,4 @@ Branch: `feat/redesign-v3`. Design reference: `design/home-redesign/09-marino.ht
 - L14 (2026-12-24, user, form 7): other projects "opencode-agent-radar, homelab, jsisques.net (esta web)"; name "Kits de TypeScript"; "Sí, impleméntalo con lo que he elegido aquí" for `10-kits.html`.
 - L15 (2026-12-24, user): "Si, metelos en el cv". Sent to the T4 worker while it was running.
 - L16 (2026-12-24): T4 checked by the parent against `10-kits.html`. Unit 328, e2e 134, check, lint, format, builds and Lighthouse pass. CV: 2 pages, only the kits entry is new.
+- L17 (2026-12-24, user): "Mmm vale crea otra issue para rediseñar las páginas de los proyectos, no me gusta como están, además cuando se clicke en el navbar una sección se deberá hacer un scroll suave hacia la sección y añade o obten mejor mi foto de github para poner en el hero así lo simplificamos". Issue #42 created; #40 and #41 cover the CV. PR #39 CI passed on `f5784a4`, so the Actions token can read the contributions (L12 resolved).
