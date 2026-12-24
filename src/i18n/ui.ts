@@ -29,6 +29,15 @@ interface UiStrings {
   projectHomepageLink: string;
   projectBackLink: string;
   navContact: string;
+  navBuild: string;
+  buildHeading: string;
+  /** `{commits}` and `{repositories}` are replaced with the totals. */
+  buildIntro: string;
+  buildIntroOne: string;
+  buildGridLabel: string;
+  buildEmptyDay: string;
+  buildLess: string;
+  buildMore: string;
   contactHeading: string;
   contactName: string;
   contactEmail: string;
@@ -74,6 +83,16 @@ const es: UiStrings = {
   projectHomepageLink: "Sitio web",
   projectBackLink: "Todos los proyectos",
   navContact: "Contacto",
+  navBuild: "Qué construyo",
+  buildHeading: "Qué construyo cada día",
+  buildIntro:
+    "Mis commits públicos del último año: {commits} en {repositories} repositorios. Pulsa un día para ver en qué trabajé.",
+  buildIntroOne:
+    "Mis commits públicos del último año: {commits} en {repositories} repositorio. Pulsa un día para ver en qué trabajé.",
+  buildGridLabel: "Días del último año",
+  buildEmptyDay: "Sin commits públicos",
+  buildLess: "Menos",
+  buildMore: "Más",
   contactHeading: "Escríbeme",
   contactName: "Nombre",
   contactEmail: "Correo electrónico",
@@ -122,6 +141,16 @@ const en: UiStrings = {
   projectHomepageLink: "Website",
   projectBackLink: "All projects",
   navContact: "Contact",
+  navBuild: "What I build",
+  buildHeading: "What I build each day",
+  buildIntro:
+    "My public commits of the last year: {commits} in {repositories} repositories. Pick a day to see what I worked on.",
+  buildIntroOne:
+    "My public commits of the last year: {commits} in {repositories} repository. Pick a day to see what I worked on.",
+  buildGridLabel: "Days of the last year",
+  buildEmptyDay: "No public commits",
+  buildLess: "Less",
+  buildMore: "More",
   contactHeading: "Write to me",
   contactName: "Name",
   contactEmail: "Email address",

@@ -22,5 +22,91 @@
     "updatedAt": "2026-03-10T10:00:00Z",
     "url": "https://github.com/JSisques/homelab",
     "homepage": null
+  },
+  "activity": {
+    "end": "2026-03-31",
+    "collections": [
+      {
+        "commitContributionsByRepository": [
+          {
+            "repository": {
+              "nameWithOwner": "JSisques/portfolio",
+              "name": "portfolio",
+              "url": "https://github.com/JSisques/portfolio",
+              "isPrivate": false
+            },
+            "contributions": {
+              "pageInfo": {
+                "hasNextPage": false
+              },
+              "nodes": [
+                {
+                  "occurredAt": "2025-06-10T08:00:00Z",
+                  "commitCount": 45
+                },
+                {
+                  "occurredAt": "2026-03-13T08:00:00Z",
+                  "commitCount": 2
+                },
+                {
+                  "occurredAt": "2026-03-20T08:00:00Z",
+                  "commitCount": 12
+                },
+                {
+                  "occurredAt": "2026-03-27T08:00:00Z",
+                  "commitCount": 75
+                }
+              ]
+            }
+          },
+          {
+            "repository": {
+              "nameWithOwner": "JSisques/homelab",
+              "name": "homelab",
+              "url": "https://github.com/JSisques/homelab",
+              "isPrivate": false
+            },
+            "contributions": {
+              "pageInfo": {
+                "hasNextPage": false
+              },
+              "nodes": [
+                {
+                  "occurredAt": "2026-03-20T08:00:00Z",
+                  "commitCount": 4
+                },
+                {
+                  "occurredAt": "2026-03-21T08:00:00Z",
+                  "commitCount": 1
+                }
+              ]
+            }
+          },
+          {
+            "repository": {
+              "nameWithOwner": "JSisques/private-fixture-repo",
+              "name": "private-fixture-repo",
+              "url": "https://github.com/JSisques/private-fixture-repo",
+              "isPrivate": true
+            },
+            "contributions": {
+              "pageInfo": {
+                "hasNextPage": false
+              },
+              "nodes": [
+                {
+                  "occurredAt": "2026-03-20T08:00:00Z",
+                  "commitCount": 999
+                },
+                {
+                  "occurredAt": "2026-03-30T08:00:00Z",
+                  "commitCount": 999
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
   }
 }

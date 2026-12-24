@@ -1,0 +1,138 @@
+---
+import { buildCalendar, level } from "../activity/calendar.js";
+import {
+  commitLabel,
+  dayName,
+  formatDay,
+  formatNumber,
+  longDate,
+} from "../activity/format.js";
+import type { Activity } from "../activity/types.js";
+import type { Locale } from "../i18n/locales.js";
+import { t } from "../i18n/ui.js";
+
+// ADR-0043: the build calendar on the dark band (design/home-redesign). The
+// grid and the initial detail are complete without JavaScript; the CSP blocks
+// style attributes, so placement is done with cells and classes.
+interface Props {
+  locale: Locale;
+  activity: Activity;
+}
+
+const { locale, activity } = Astro.props;
+const calendar = buildCalendar(activity);
+const selected = calendar.days[calendar.selected]!;
+
+const intro = t(
+  locale,
+  calendar.repositories === 1 ? "buildIntroOne" : "buildIntro",
+)
+  .replace("{commits}", formatNumber(locale, calendar.commits))
+  .replace("{repositories}", formatNumber(locale, calendar.repositories));
+
+// What the browser script needs to draw the detail of any day.
+const repositories = new Map<string, number>();
+const links: [string, string][] = [];
+const days: Record<number, [number, number][]> = {};
+calendar.days.forEach((day, index) => {
+  if (day.commits === 0) return;
+  days[index] = day.repositories.map((entry) => {
+    let id = repositories.get(entry.repository);
+    if (id === undefined) {
+      id = links.push([entry.name, entry.url]) - 1;
+      repositories.set(entry.repository, id);
+    }
+    return [id, entry.commits];
+  });
+});
+---
+
+<section
+  id="build"
+  aria-labelledby="build-heading"
+  data-on-dark
+  data-build
+  data-start={calendar.days[0]!.date}
+  data-empty={t(locale, "buildEmptyDay")}
+  data-activity={JSON.stringify({ repositories: links, days })}
+  class="bg-chrome page-gutter py-19 text-calendar-ink wide:py-28"
+>
+  <div class="flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
+    <h2 data-reveal id="build-heading" class="text-section">
+      {t(locale, "buildHeading")}
+    </h2>
+    <p data-reveal class="max-w-md text-calendar-mute">{intro}</p>
+  </div>
+  <div data-build-scroll class="calendar-scroll mt-13">
+    <div class="calendar">
+      <div class="calendar-months" aria-hidden="true">
+        {
+          calendar.months.map((date) => (
+            <span>{date && formatDay(locale, date, { month: "short" })}</span>
+          ))
+        }
+      </div>
+      <div
+        data-build-grid
+        class="calendar-grid"
+        role="group"
+        aria-label={t(locale, "buildGridLabel")}
+      >
+        {
+          Array.from({ length: calendar.leading }, () => (
+            <span aria-hidden="true" />
+          ))
+        }
+        {
+          calendar.days.map((day, index) => {
+            const name = dayName(locale, day.date, day.commits);
+            return (
+              <button
+                type="button"
+                class={`level-${level(day.commits)}`}
+                title={name}
+                aria-label={name}
+                aria-pressed={index === calendar.selected ? "true" : "false"}
+                tabindex={index === calendar.selected ? 0 : -1}
+              />
+            );
+          })
+        }
+      </div>
+    </div>
+  </div>
+  <p class="calendar-key">
+    {t(locale, "buildLess")}
+    {[0, 1, 2, 3, 4].map((n) => <i class={`level-${n}`} aria-hidden="true" />)}
+    {t(locale, "buildMore")}
+  </p>
+  <div data-build-detail class="calendar-detail" aria-live="polite">
+    <div>
+      <h3>{longDate(locale, selected.date)}</h3>
+      <p>
+        {
+          selected.commits > 0
+            ? commitLabel(locale, selected.commits)
+            : t(locale, "buildEmptyDay")
+        }
+      </p>
+    </div>
+    <ul>
+      {
+        selected.repositories.map((entry) => (
+          <li>
+            <a href={entry.url}>{entry.name}</a>
+            <span>{commitLabel(locale, entry.commits)}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<script>
+  import { initCalendar } from "../activity/client.js";
+
+  const section = document.querySelector<HTMLElement>("[data-build]");
+  if (section) initCalendar(section);
+</script>

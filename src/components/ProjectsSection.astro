@@ -4,13 +4,13 @@ import { Image } from "astro:assets";
 import type { Locale } from "../i18n/locales.js";
 import { t } from "../i18n/ui.js";
 import type { Project } from "../projects/types.js";
-import MarginNotes from "./MarginNotes.astro";
 import ProjectFacts from "./ProjectFacts.astro";
 
 // DESIGN.md (ADR-0042): three columns with a color rule on top, each with the
-// home story, the GitHub facts and the decision links at the bottom. A column
-// shows its screenshot when the owner provides one (keyed by repository).
-// ADR-0041: the title opens the project's detail page.
+// home story, one line of GitHub facts and one decision link (the first note)
+// at the bottom. A column shows its screenshot when the owner provides one
+// (keyed by repository). ADR-0041: the title opens the project's detail page,
+// which keeps every fact and link.
 interface Props {
   locale: Locale;
   projects: Project[];
@@ -54,8 +54,17 @@ const { locale, projects, images = {} } = Astro.props;
               </a>
             </h3>
             <p>{project.story}</p>
-            <ProjectFacts locale={locale} project={project} />
-            <MarginNotes notes={project.notes} inline />
+            <ProjectFacts locale={locale} project={project} brief />
+            {project.notes[0] && (
+              <p data-decision-link class="mt-auto pt-2">
+                <a
+                  href={project.notes[0].href}
+                  class="inline-flex min-h-11 items-center text-accent"
+                >
+                  {project.notes[0].label}
+                </a>
+              </p>
+            )}
           </li>
         ))}
       </ul>

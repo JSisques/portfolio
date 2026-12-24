@@ -34,7 +34,7 @@ for (const locale of LOCALES) {
       page,
     }) => {
       await page.goto(`/${locale}/`);
-      const links = page.locator("[data-margin-notes] a");
+      const links = page.locator("[data-decision-link] a");
       const hrefs = await links.evaluateAll((elements) =>
         elements.map((link) => link.getAttribute("href") ?? ""),
       );

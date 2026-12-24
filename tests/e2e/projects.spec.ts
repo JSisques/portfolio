@@ -7,6 +7,18 @@ import { featuredRepositories as FEATURED } from "../../src/projects/featured.js
 // (ADR-0036), so no test calls the real GitHub API.
 
 const LOCALES = ["es", "en"] as const;
+const DECISION = {
+  es: [
+    "Por qué elegí Astro",
+    "Por qué cada lanzamiento tiene su fila",
+    "Por qué se despliega desde dentro de casa",
+  ],
+  en: [
+    "Why I chose Astro",
+    "Why each launch gets its own row",
+    "Why it deploys from inside my home",
+  ],
+};
 
 for (const locale of LOCALES) {
   test.describe(`${locale} projects`, () => {
@@ -25,25 +37,19 @@ for (const locale of LOCALES) {
         const data = fixture[repository];
         const item = items.nth(index);
         await expect(item.getByRole("heading", { level: 3 })).toBeVisible();
-        await expect(item.locator(`a[href="${data.url}"]`)).toBeVisible();
         await expect(
           item.locator(`time[datetime="${data.updatedAt}"]`),
         ).toBeVisible();
-        // Stars are shown only when there are some.
-        if (data.stars > 0)
-          await expect(item).toContainText(String(data.stars));
         if (data.language) await expect(item).toContainText(data.language);
-        if (data.homepage) {
-          await expect(
-            item.locator(`a[href="${data.homepage}"]`),
-          ).toBeVisible();
-        } else {
-          // Without a homepage, every external link is a GitHub link (the
-          // repository and the margin notes).
-          await expect(
-            item.locator('a[href^="http"]:not([href^="https://github.com/"])'),
-          ).toHaveCount(0);
-        }
+        await expect(item).not.toContainText(/estrellas|stars/);
+        // S7: the title and one decision link, nothing else.
+        const hrefs = item.locator("a");
+        await expect(hrefs).toHaveCount(2);
+        await expect(hrefs.nth(1)).toHaveText(DECISION[locale][index]!);
+        await expect(hrefs.nth(1)).toHaveAttribute(
+          "href",
+          /\/(adr|decisions)\//,
+        );
       }
     });
   });

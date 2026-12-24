@@ -39,6 +39,8 @@ The first three are the foundation. "Approachable" is the differentiator that ke
 | `bust`       | `#40648f` | same      | Portrait slot                                    |
 | `mark`       | `#9cc3ec` | same      | Current language and theme button hover, on dark |
 
+The build calendar sits on the `chrome` band in both themes, with its own tokens: `calendar-ink` `#eef0f2`, `calendar-mute` `#b9bfc6`, `calendar-rule` `#3a4148`, and five levels from `calendar-0` to `calendar-4` (`#1f2d3c`, `#2f4f74`, `#5580ad`, `#9cc3ec`, `#e8f3ff`) for 0, 1-9, 10-29, 30-69, and 70 or more commits.
+
 Rules:
 
 - Every pairing meets WCAG AA in both themes.
@@ -83,7 +85,7 @@ Rules:
 Mobile is designed from the start, not adapted at the end:
 
 - No horizontal overflow at any breakpoint, down to 320 px.
-- Tap targets of at least 44 px.
+- Tap targets of at least 44 px. The days of the build calendar are the exception: a year in one grid makes them small. The grid scrolls inside its own container rather than shrinking below 72rem, and arrow keys move between days. They pass the axe target-size check; 24 px spacing (WCAG 2.5.8) holds only where the grid is about 1270 px or wider.
 - The two hero buttons stay on one row.
 
 ## Shape and elevation

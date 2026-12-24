@@ -125,7 +125,13 @@ test.describe("home page", () => {
     const ids = await page
       .locator("main section")
       .evaluateAll((sections) => sections.map((section) => `#${section.id}`));
-    expect(ids).toEqual(["#about", "#projects", "#experience", "#contact"]);
+    expect(ids).toEqual([
+      "#about",
+      "#projects",
+      "#build",
+      "#experience",
+      "#contact",
+    ]);
     const hrefs = await page
       .locator("header nav a")
       .evaluateAll((links) => links.map((a) => a.getAttribute("href")));

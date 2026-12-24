@@ -24,8 +24,14 @@ const ROLES = {
   mark: "mark",
   band: "band",
   focus: "focus",
+  "calendar-0": "l0",
+  "calendar-1": "l1",
+  "calendar-2": "l2",
+  "calendar-3": "l3",
+  "calendar-4": "l4",
 } as const;
-type Role = keyof typeof ROLES;
+// Text colors the reference writes in the calendar rules, not as tokens.
+type Role = keyof typeof ROLES | "calendar-ink" | "calendar-mute";
 type Theme = "light" | "dark";
 
 function referenceTokens(selector: RegExp): Record<string, string> {
@@ -58,6 +64,8 @@ const PAIRS: ReadonlyArray<readonly [Role, Role]> = [
   ["on-hero", "bust"],
   ["on-hero", "chrome"],
   ["mark", "chrome"],
+  ["calendar-ink", "chrome"],
+  ["calendar-mute", "chrome"],
 ];
 
 describe.each(["light", "dark"] as const)(

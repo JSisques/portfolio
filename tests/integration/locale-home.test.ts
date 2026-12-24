@@ -79,7 +79,7 @@ describe("localized home page", () => {
     const html = await renderHome("es");
     expect(html).toMatch(/<section\b[^>]*id="contact"/);
     expect(html).toMatch(/<a\b[^>]*href="#contact"/);
-    for (const id of ["about", "experience", "projects"]) {
+    for (const id of ["about", "experience", "projects", "build"]) {
       expect(html).not.toMatch(new RegExp(`<section\\b[^>]*id="${id}"`));
       expect(html).not.toContain(`href="#${id}"`);
     }

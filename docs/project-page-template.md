@@ -13,7 +13,7 @@ repository: "JSisques/<slug>"
 title: "Display name"
 summary: "One sentence: what it is. Shown on the detail page and the CV."
 story: "One or two short sentences for the home column."
-notes: # optional decision links, absolute https links only
+notes: # optional decision links, absolute https links only; the home column shows the first
   - label: "Why I chose X" # a sentence, without ADR numbers (ADR-0042)
     href: "https://github.com/JSisques/<slug>/blob/main/docs/adr/0001-x.md"
 ```

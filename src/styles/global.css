@@ -69,6 +69,15 @@
   --bust: #40648f;
   --mark: #9cc3ec;
   --chrome-mute: #c3c8ce;
+  /* The build calendar, on the dark band of both themes. */
+  --calendar-ink: #eef0f2;
+  --calendar-mute: #b9bfc6;
+  --calendar-rule: #3a4148;
+  --calendar-0: #1f2d3c;
+  --calendar-1: #2f4f74;
+  --calendar-2: #5580ad;
+  --calendar-3: #9cc3ec;
+  --calendar-4: #e8f3ff;
 }
 
 /* Dark is the fallback theme (ADR-0028). */
@@ -155,6 +164,8 @@
   --color-bust: var(--bust);
   --color-mark: var(--mark);
   --color-band: var(--band);
+  --color-calendar-ink: var(--calendar-ink);
+  --color-calendar-mute: var(--calendar-mute);
   --font-display: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
   --font-serif: "Source Serif 4 Variable", ui-serif, Georgia, serif;
   --font-cv: "Source Sans 3 Variable", ui-sans-serif, system-ui, sans-serif;
@@ -291,5 +302,114 @@
 
   .project-body code {
     @apply rounded-sm bg-band px-1 text-base;
+  }
+}
+
+/* ADR-0043: the build calendar, 365 cells and a detail the browser script
+   redraws, styled by class to keep the markup small. */
+@layer components {
+  /* Right to left so that a narrow screen starts at the latest days, with or
+     without JavaScript. The padding keeps the outlines from being cut. */
+  .calendar-scroll {
+    direction: rtl;
+    overflow-x: auto;
+    padding: 5px;
+  }
+
+  /* Wide enough to keep each day far enough from its neighbors to tap. */
+  .calendar {
+    direction: ltr;
+    min-width: 72rem;
+  }
+
+  .calendar-months,
+  .calendar-grid {
+    display: grid;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    gap: 4px;
+  }
+
+  .calendar-months {
+    @apply mb-1 text-meta text-calendar-mute;
+    white-space: nowrap;
+  }
+
+  /* A month starting in the last weeks grows to the left, not off the grid. */
+  .calendar-months span:nth-last-child(-n + 2) {
+    justify-self: end;
+  }
+
+  .calendar-grid {
+    grid-template-rows: repeat(7, auto);
+  }
+
+  .calendar-grid button {
+    aspect-ratio: 1;
+    border-radius: 3px;
+    cursor: pointer;
+  }
+
+  .calendar-grid button[aria-pressed="true"]:not(:focus-visible) {
+    outline: 2.5px solid var(--on-hero);
+    outline-offset: 2px;
+  }
+
+  .level-0 {
+    background: var(--calendar-0);
+  }
+
+  .level-1 {
+    background: var(--calendar-1);
+  }
+
+  .level-2 {
+    background: var(--calendar-2);
+  }
+
+  .level-3 {
+    background: var(--calendar-3);
+  }
+
+  .level-4 {
+    background: var(--calendar-4);
+  }
+
+  .calendar-key {
+    @apply mt-3 flex items-center justify-end gap-1.5 text-meta text-calendar-mute;
+  }
+
+  .calendar-key i {
+    @apply size-4 rounded-xs;
+  }
+
+  .calendar-detail {
+    @apply mt-9 grid min-h-58 content-start gap-7.5 wide:grid-cols-[1fr_2fr] wide:gap-split;
+  }
+
+  .calendar-detail h3 {
+    @apply text-3xl;
+  }
+
+  .calendar-detail p,
+  .calendar-detail span {
+    @apply text-calendar-mute;
+  }
+
+  .calendar-detail li {
+    @apply flex items-center justify-between gap-5 border-b py-1;
+    border-color: var(--calendar-rule);
+  }
+
+  .calendar-detail li:first-child {
+    @apply text-2xl wide:text-menu;
+  }
+
+  .calendar-detail li a {
+    @apply inline-flex min-h-11 min-w-0 items-center wrap-anywhere;
+  }
+
+  .calendar-detail li span {
+    @apply shrink-0;
   }
 }

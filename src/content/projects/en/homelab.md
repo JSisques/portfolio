@@ -7,10 +7,10 @@ title: "homelab"
 summary: "Infrastructure as code for my homelab: one Proxmox server, rebuilt entirely from a single repository."
 story: "My home server, defined in code. I can rebuild all of it from the repository and one secrets file."
 notes:
-  - label: "Why there is only one way to deploy"
-    href: "https://github.com/JSisques/homelab/blob/main/docs/decisions/0001-single-deployment-path.md"
   - label: "Why it deploys from inside my home"
     href: "https://github.com/JSisques/homelab/blob/main/docs/decisions/0004-pull-based-deployment.md"
+  - label: "Why there is only one way to deploy"
+    href: "https://github.com/JSisques/homelab/blob/main/docs/decisions/0001-single-deployment-path.md"
   - label: "How I manage secrets"
     href: "https://github.com/JSisques/homelab/blob/main/docs/decisions/0006-secrets-management.md"
 ---

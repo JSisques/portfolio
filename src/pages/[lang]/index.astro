@@ -10,6 +10,9 @@ import {
 import { t } from "../../i18n/ui.js";
 import { getCollection } from "astro:content";
 import { siteEntries } from "../../content/schemas.js";
+import { loadActivity } from "../../activity/load.js";
+import type { Activity } from "../../activity/types.js";
+import BuildSection from "../../components/BuildSection.astro";
 import AboutSection from "../../components/AboutSection.astro";
 import ExperienceSection from "../../components/ExperienceSection.astro";
 import ProjectsSection from "../../components/ProjectsSection.astro";
@@ -20,11 +23,21 @@ import { loadRepositoryData } from "../../projects/load.js";
 import { buildProjects } from "../../projects/build.js";
 import { projectImages } from "../../projects/images.js";
 
-export function getStaticPaths() {
+// ADR-0043: the activity is read once for both languages.
+export async function getStaticPaths() {
+  const activity = await loadActivity();
   return locales.map((locale) => ({
     params: { lang: locale },
+    props: { activity },
   }));
 }
+
+// `null` (no token) omits the build section and its link.
+interface Props {
+  activity?: Activity | null;
+}
+
+const { activity } = Astro.props;
 
 // The locale comes from the route param, validated; the fallback covers
 // contexts (e.g. the Astro container) where the param is not set.
@@ -65,6 +78,7 @@ const sections = [
     label: t(locale, "projectsHeading"),
     shown: projects.length > 0,
   },
+  { id: "build", label: t(locale, "navBuild"), shown: Boolean(activity) },
   {
     id: "experience",
     label: t(locale, "experienceHeading"),
@@ -85,6 +99,7 @@ const sections = [
   <Hero locale={locale} headline={about?.headline} photo={portrait} />
   {about && <AboutSection locale={locale} about={about} />}
   <ProjectsSection locale={locale} projects={projects} images={images} />
+  {activity && <BuildSection locale={locale} activity={activity} />}
   <ExperienceSection locale={locale} entries={experience} />
   <ContactSection locale={locale} />
 </BaseLayout>

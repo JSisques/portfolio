@@ -7,10 +7,10 @@ title: "homelab"
 summary: "Infraestructura como código para mi homelab: un servidor Proxmox que se reconstruye entero desde un único repositorio."
 story: "Mi servidor de casa, definido en código. Puedo reconstruirlo entero con el repositorio y un archivo de secretos."
 notes:
-  - label: "Por qué hay un solo camino de despliegue"
-    href: "https://github.com/JSisques/homelab/blob/main/docs/decisions/0001-single-deployment-path.md"
   - label: "Por qué se despliega desde dentro de casa"
     href: "https://github.com/JSisques/homelab/blob/main/docs/decisions/0004-pull-based-deployment.md"
+  - label: "Por qué hay un solo camino de despliegue"
+    href: "https://github.com/JSisques/homelab/blob/main/docs/decisions/0001-single-deployment-path.md"
   - label: "Cómo gestiono los secretos"
     href: "https://github.com/JSisques/homelab/blob/main/docs/decisions/0006-secrets-management.md"
 ---

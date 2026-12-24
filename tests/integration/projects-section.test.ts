@@ -68,10 +68,7 @@ describe("projects section", () => {
         ),
       );
       expect(html).toContain(t(locale, "projectsLead"));
-      expect(html).toContain(t(locale, "projectStars"));
       expect(html).toContain(t(locale, "projectUpdated"));
-      expect(html).toContain(t(locale, "projectRepositoryLink"));
-      expect(html).toContain(t(locale, "projectHomepageLink"));
     },
   );
 
@@ -98,12 +95,9 @@ describe("projects section", () => {
       project.story,
       project.github.language,
       `<time datetime="${project.github.updatedAt}">`,
-      `href="${project.github.url}"`,
-      `href="${project.github.homepage}"`,
     ]) {
       expect(html).toContain(text);
     }
-    expect(html).toContain(`estrellas: ${project.github.stars}`);
     // S7: the home shows the story; the summary is for the CV and the page.
     expect(html).not.toContain(project.summary);
   });
@@ -138,42 +132,15 @@ describe("projects section", () => {
   });
 
   it.each(locales)(
-    "omits the stars when the repository has none in %s",
+    "shows no stars, repository or website link in %s",
     async (locale) => {
-      const html = await render({
-        locale,
-        projects: [project({ github: github({ stars: 0 }) })],
-      });
+      const p = project();
+      const html = await render({ locale, projects: [p] });
       expect(html).not.toContain(t(locale, "projectStars"));
+      expect(html).not.toContain(`href="${p.github.url}"`);
+      expect(html).not.toContain(`href="${p.github.homepage}"`);
     },
   );
-
-  it("links the repository always and the homepage only when GitHub has one", async () => {
-    const withHomepage = project();
-    const htmlWith = await render({ locale: "es", projects: [withHomepage] });
-    const homeLink = links(htmlWith).find((anchor) =>
-      anchor.includes(`href="${withHomepage.github.homepage}"`),
-    );
-    expect(homeLink).toBeDefined();
-    expect(homeLink).toContain(t("es", "projectHomepageLink"));
-
-    const withoutHomepage = project({ github: github({ homepage: null }) });
-    const htmlWithout = await render({
-      locale: "es",
-      projects: [withoutHomepage],
-    });
-    expect(
-      links(htmlWithout).some((anchor) =>
-        anchor.includes(`href="${withoutHomepage.github.url}"`),
-      ),
-    ).toBe(true);
-    expect(
-      links(htmlWithout).some((anchor) =>
-        anchor.includes(`href="${withoutHomepage.github.homepage}"`),
-      ),
-    ).toBe(false);
-    expect(htmlWithout).not.toContain(t("es", "projectHomepageLink"));
-  });
 
   it("renders projects in the given order without mutating them", async () => {
     const first = project({ title: "First project" });
@@ -198,27 +165,6 @@ describe("projects section", () => {
     ]);
   });
 
-  it("gives each link an accessible name that includes the project title", async () => {
-    const a = project();
-    const b = project({
-      title: "Agent Radar",
-      github: github({
-        fullName: "JSisques/agent-radar",
-        url: "https://github.com/JSisques/agent-radar",
-        homepage: null,
-      }),
-    });
-    const html = await render({ locale: "es", projects: [a, b] });
-    for (const p of [a, b]) {
-      const link = links(html).find((anchor) =>
-        anchor.includes(`href="${p.github.url}"`),
-      );
-      expect(link).toBeDefined();
-      expect(link).toContain("sr-only");
-      expect(link).toContain(p.title);
-    }
-  });
-
   // ADR-0041: the title of each row opens the project's detail page.
   it.each(locales)(
     "links each project title to its detail page in %s",
@@ -236,29 +182,22 @@ describe("projects section", () => {
     },
   );
 
-  it("links each note to its target", async () => {
+  it("shows only the first note as the decision link", async () => {
     const notes: MarginNote[] = [
-      { label: "Why Astro: ADR-0004", href: ADR },
-      {
-        label: "Why pnpm: ADR-0009",
-        href: "https://github.com/JSisques/portfolio",
-      },
+      { label: "Why I chose Astro", href: ADR },
+      { label: "Why pnpm", href: "https://github.com/JSisques/portfolio/x" },
     ];
     const html = await render({ locale: "es", projects: [project({ notes })] });
-    expect(html).toMatch(/data-margin-notes/);
-    for (const note of notes) {
-      expect(html).toMatch(
-        new RegExp(`<a\\b[^>]*href="${note.href}"[^>]*>${note.label}</a>`),
-      );
-    }
+    expect(links(html)).toHaveLength(2);
+    expect(html).toMatch(
+      new RegExp(`<a\\b[^>]*href="${ADR}"[^>]*>\\s*Why I chose Astro\\s*</a>`),
+    );
+    expect(html).not.toContain("Why pnpm");
   });
 
-  it("renders no margin notes block for a project without notes", async () => {
-    const html = await render({
-      locale: "es",
-      projects: [project({ notes: [] })],
-    });
-    expect(html).not.toMatch(/data-margin-notes/);
+  it("renders no decision link for a project without notes", async () => {
+    const html = await render({ locale: "es", projects: [project()] });
+    expect(links(html)).toHaveLength(1);
   });
 
   // ADR-0039: a screenshot is shown when the owner provides one, with the
