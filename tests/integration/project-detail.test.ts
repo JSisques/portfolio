@@ -158,11 +158,10 @@ describe("project detail", () => {
       locale: "en",
       project: project({ github: { ...p.github, homepage: npm } }),
     });
-    expect(html).toMatch(
-      new RegExp(
-        `href="${npm}"[^>]*>\\s*${t("en", "projectOpenPackage")}\\s*<`,
-      ),
-    );
+    const link = html
+      .match(/<a\b[^>]*>[^<]*<\/a>/g)
+      ?.find((a) => a.includes(t("en", "projectOpenPackage")));
+    expect(link).toContain(`href="${npm}"`);
   });
 
   it("links each margin note", async () => {
