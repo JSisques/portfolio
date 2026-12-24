@@ -29,7 +29,7 @@ descriptions:
 
 ## Body
 
-Use these second-level headings, in this order. Spanish files use the Spanish headings.
+Use these second-level headings, in this order. Spanish files use the Spanish headings. Each one has its own layout (ADR-0046), so a body without exactly five fails the build.
 
 | English               | Spanish                | Content                                                               |
 | --------------------- | ---------------------- | --------------------------------------------------------------------- |
@@ -38,6 +38,12 @@ Use these second-level headings, in this order. Spanish files use the Spanish he
 | `## How it was built` | `## Cómo se construyó` | Stack, architecture, workflow, agents and harnesses, tests, delivery. |
 | `## Decisions`        | `## Decisiones`        | The decisions that shaped it, each with a link to its ADR or PR.      |
 | `## Status`           | `## Estado`            | Where it is today and what comes next.                                |
+
+In the lists of "What it does" and "Decisions", the bold start of an item becomes its heading. A link in parentheses at the end of a decision becomes "Read the decision":
+
+```markdown
+- **Pull, never push.** Nothing enters from the internet ([ADR-0004](https://github.com/...)).
+```
 
 Rules:
 

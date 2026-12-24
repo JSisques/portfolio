@@ -1,0 +1,19 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+// DESIGN.md: the actions on the navy field, solid white or outlined.
+interface Props extends HTMLAttributes<"a"> {
+  outline?: boolean;
+}
+
+const { outline = false, class: className, ...attributes } = Astro.props;
+---
+
+<a
+  {...attributes}
+  class:list={[
+    "inline-flex min-h-14 items-center justify-center rounded-sm px-2.5 font-display text-action font-bold whitespace-nowrap no-underline sm:px-4 wide:px-6.5 wide:text-lg",
+    outline ? "inset-ring-2 inset-ring-on-hero" : "bg-on-hero text-hero",
+    className,
+  ]}><slot /></a
+>

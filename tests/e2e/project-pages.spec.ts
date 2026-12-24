@@ -42,9 +42,7 @@ for (const locale of LOCALES) {
           ).toBeVisible();
         }
         // docs/project-page-template.md: five body sections.
-        await expect(
-          page.locator(".project-body").getByRole("heading", { level: 2 }),
-        ).toHaveCount(5);
+        await expect(page.locator("[data-section] > h2")).toHaveCount(5);
       });
 
       test(`switches ${slug} to the other language`, async ({ page }) => {
@@ -53,6 +51,24 @@ for (const locale of LOCALES) {
         await page.locator(`header a[hreflang="${other}"]`).click();
         await expect(page).toHaveURL(`/${other}/projects/${slug}/`);
         await expect(page.locator("html")).toHaveAttribute("lang", other);
+      });
+
+      test(`fits ${slug} at 320px, with every decision titled`, async ({
+        page,
+      }) => {
+        await page.setViewportSize({ width: 320, height: 640 });
+        await page.goto(path);
+        const scrollWidth = await page.evaluate(
+          () => document.documentElement.scrollWidth,
+        );
+        expect(scrollWidth).toBeLessThanOrEqual(320);
+        const decisions = page.locator('[data-section="decisions"] li');
+        expect(await decisions.count()).toBeGreaterThan(0);
+        for (const decision of await decisions.all()) {
+          await expect(
+            decision.getByRole("heading", { level: 3 }),
+          ).toBeVisible();
+        }
       });
 
       test(`links ${slug} back to the projects section`, async ({ page }) => {
@@ -64,3 +80,28 @@ for (const locale of LOCALES) {
     }
   });
 }
+
+test("the header of a project page opens the sections of the home", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/es/projects/homelab/");
+  const links = page.locator("header nav a");
+  await expect(links).toHaveCount(5);
+  await links.filter({ hasText: "Experiencia" }).click();
+  await expect(page).toHaveURL("/es/#experience");
+  await expect(page.locator("#experience-heading")).toBeInViewport();
+});
+
+// The next project of each page visits every project and comes back.
+test("the next links go through every project", async ({ page }) => {
+  await page.goto("/en/projects/homelab/");
+  const visited = new Set<string>();
+  for (let i = 0; i < featuredProjects.length; i++) {
+    await page.locator("article > a").click();
+    await page.waitForURL((url) => !visited.has(url.pathname));
+    visited.add(new URL(page.url()).pathname);
+  }
+  expect(visited.size).toBe(featuredProjects.length);
+  await expect(page).toHaveURL("/en/projects/homelab/");
+});

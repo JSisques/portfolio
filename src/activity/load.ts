@@ -18,6 +18,10 @@ const fixtureSchema = z.object({
   }),
 });
 
+/** Whether this build shows the calendar: it needs a token or the fixture. */
+export const hasActivity = (env: LoadEnv = process.env): boolean =>
+  Boolean(env.GITHUB_DATA_FIXTURE || env.GITHUB_TOKEN);
+
 /**
  * ADR-0043: the activity of the year ending on the build date, or `null` when
  * there is no token to query it with.

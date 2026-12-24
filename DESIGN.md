@@ -72,13 +72,14 @@ Rules:
 **Decision links.** Short sentences next to projects that link to the real decisions behind them (for example, "Why I chose Astro"), without ADR numbers.
 
 - **Reason:** it shows the AI-driven, decision-documented way of working instead of claiming it (`docs/vision.md`).
-- On the home page they close each project column and the text of the lead project. On detail pages they sit in the margin on wide screens and inline on small ones.
+- On the home page they close each project column and the text of the lead project. On detail pages they sit under the heading of how the project was built, and below the text on small screens.
 - Links always point to something real (an ADR, a pull request, a repository). No decorative notes.
 
 ## Layout
 
 - Full width: pages span the viewport with side margins, no centered maximum width. Long text keeps a readable measure.
 - Projects: a project backed by several repositories leads the section at full width, with its text beside the list of repositories (`design/home-redesign/10-kits.html`, ADR-0044). The other projects are three columns. Below `wide` everything stacks.
+- Project pages (ADR-0046, `design/project-pages/01-bandas.html`): the navy field with the title, then one band per section, each with its own shape, and a link to the next project.
 - Height (ADR-0045): the hero fills exactly the visible area below the sticky header, and every home section is at least that tall, at every width. Short content is centered in it; longer content grows and scrolls. The name and the photo scale with the height as well as the width.
 - The about section fills its screen with type: its heading and paragraphs grow with the screen.
 

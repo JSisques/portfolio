@@ -4,75 +4,150 @@ import { Image } from "astro:assets";
 import type { Locale } from "../i18n/locales.js";
 import { t } from "../i18n/ui.js";
 import { repositoryName } from "../projects/names.js";
+import { projectSections } from "../projects/sections.js";
 import type { Project } from "../projects/types.js";
+import ActionLink from "./ActionLink.astro";
 import MarginNotes from "./MarginNotes.astro";
 import ProjectFacts from "./ProjectFacts.astro";
 
-// ADR-0041: the template every project detail page shares. The title at
-// display scale with the summary and the GitHub facts, the screenshot when
-// the owner provides one (ADR-0039), then the Markdown body (passed as the
-// default slot) in a readable column, with the margin notes beside it.
+// ADR-0046 (design/project-pages/01-bandas.html): the template every project
+// detail page shares. The title on the navy field, the screenshot over its
+// lower edge when the owner provides one, then one band per section of the
+// body, each with the shape its content needs, and the next project.
 interface Props {
   locale: Locale;
   project: Project;
+  /** The HTML rendered from the Markdown body. */
+  body: string;
+  next: Pick<Project, "slug" | "title">;
   image?: ImageMetadata | undefined;
 }
 
-const { locale, project, image } = Astro.props;
+const { locale, project, body, next, image } = Astro.props;
+const { url, homepage } = project.github;
+const { problem, does, built, decisions, status } = projectSections(
+  body,
+  project.slug,
+  t(locale, "projectDecisionLink"),
+);
 ---
 
-<article class="page-gutter pt-6 pb-24 lg:pb-36">
-  <a
-    href={`/${locale}/#projects`}
-    class="inline-flex min-h-11 items-center font-display font-bold"
-  >
-    <span aria-hidden="true">←&nbsp;</span>{t(locale, "projectBackLink")}
-  </a>
-  <header class="mt-8 max-w-4xl lg:mt-12">
-    <h1 class="text-section">
+<article>
+  <header data-on-dark class="bg-hero page-gutter pt-5 pb-18 text-on-hero">
+    <a
+      href={`/${locale}/#projects`}
+      class="inline-flex min-h-11 items-center font-display text-meta font-bold"
+    >
+      <span aria-hidden="true">←&nbsp;</span>{t(locale, "projectBackLink")}
+    </a>
+    <h1 class="mt-8 text-project-display wrap-anywhere wide:mt-11">
       {project.title}
     </h1>
-    <p class="mt-6 text-lead">{project.summary}</p>
+    <p class="mt-7 max-w-3xl text-say-stack wide:text-say">{project.summary}</p>
     <ProjectFacts
       locale={locale}
       name={project.title}
       github={project.github}
     />
     {
+      url && (
+        <p class="mt-7.5 flex flex-wrap gap-2.5 wide:gap-3">
+          <ActionLink href={url}>
+            {t(locale, "projectOpenRepository")}
+          </ActionLink>
+          {homepage && (
+            <ActionLink href={homepage} outline>
+              {t(
+                locale,
+                homepage.startsWith("https://www.npmjs.com/")
+                  ? "projectOpenPackage"
+                  : "projectOpenSite",
+              )}
+            </ActionLink>
+          )}
+        </p>
+      )
+    }
+    {
       project.repositories && (
-        <ul class="mt-8 border-b border-line">
+        <ul class="mt-14 grid gap-7.5 wide:grid-cols-3 wide:gap-column">
           {project.repositories.map(({ description, github }) => (
-            <li class="border-t border-line py-5">
-              <p class="font-display text-about font-bold">
+            <li class="border-t-6 border-mark pt-5">
+              <h2 class="mb-2.5 text-project">
                 {repositoryName(github.fullName)}
-              </p>
-              <p class="mt-1">{description}</p>
+              </h2>
+              <p>{description}</p>
               <ProjectFacts
                 locale={locale}
                 name={repositoryName(github.fullName)}
                 github={github}
+                links
               />
             </li>
           ))}
         </ul>
       )
     }
+    {/* The field behind the upper part of the screenshot. */}
+    {image && <div class="h-peek" />}
   </header>
-  {
-    image && (
-      <Image
-        src={image}
-        alt={project.title}
-        widths={[640, 960, 1280, 1920]}
-        sizes="100vw"
-        class="mt-12 aspect-video w-full rounded-md object-cover object-top lg:mt-16"
-      />
-    )
-  }
-  <div class="relative mt-12 max-w-3xl lg:mt-16">
-    <div class="project-body">
-      <slot />
-    </div>
+  <section
+    data-section="problem"
+    class:list={[
+      "bg-band page-gutter pb-19 wide:pb-27.5",
+      !image && "pt-19 wide:pt-27.5",
+    ]}
+  >
+    {
+      image && (
+        <Image
+          src={image}
+          alt={project.title}
+          loading="eager"
+          class="relative -top-peek -mb-peek aspect-video w-full rounded-md object-cover object-top"
+        />
+      )
+    }
+    <h2 class:list={["text-section", image && "pt-14 wide:pt-18"]}>
+      {problem.title}
+    </h2>
+    <div class="project-body project-lead mt-9" set:html={problem.html} />
+  </section>
+  <section data-section="does" class="page-gutter py-19 wide:py-27.5">
+    <h2 class="text-section">{does.title}</h2>
+    <div class="project-body project-columns mt-9" set:html={does.html} />
+  </section>
+  <section
+    data-section="built"
+    class="project-split border-t border-line page-gutter py-19 wide:py-27.5"
+  >
+    <h2 class="text-section">{built.title}</h2>
+    <div class="project-body" set:html={built.html} />
     <MarginNotes notes={project.notes} />
-  </div>
+  </section>
+  <section
+    data-section="decisions"
+    data-on-dark
+    class="bg-chrome page-gutter py-19 text-on-hero wide:py-27.5"
+  >
+    <h2 class="text-section">{decisions.title}</h2>
+    <div class="project-body project-rows mt-9" set:html={decisions.html} />
+  </section>
+  <section
+    data-section="status"
+    class="project-split page-gutter py-19 wide:py-25"
+  >
+    <h2 class="text-section">{status.title}</h2>
+    <div class="project-body" set:html={status.html} />
+  </section>
+  <a
+    data-on-dark
+    href={`/${locale}/projects/${next.slug}/`}
+    class="group flex flex-wrap items-baseline justify-between gap-x-10 gap-y-1.5 bg-hero page-gutter py-14 font-display text-on-hero no-underline -outline-offset-8"
+  >
+    <span>{t(locale, "projectNext")}</span>
+    <strong class="text-section wrap-anywhere group-hover:underline">
+      {next.title}
+    </strong>
+  </a>
 </article>

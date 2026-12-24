@@ -57,25 +57,26 @@ for (const locale of LOCALES) {
       await page.setViewportSize(MOBILE_VIEWPORT);
       await page.goto(`/${locale}/projects/homelab/`);
       const noteBox = await box(page.locator("[data-margin-notes]"));
-      const textBox = await box(page.locator(".project-body"));
+      const textBox = await box(
+        page.locator('[data-section="built"] .project-body'),
+      );
       expect(noteBox.y).toBeGreaterThanOrEqual(textBox.y + textBox.height);
       expect(noteBox.x + noteBox.width).toBeLessThanOrEqual(
         MOBILE_VIEWPORT.width,
       );
     });
 
-    test("project page notes sit in the margin on desktop", async ({
+    test("project page notes sit beside the text on desktop", async ({
       page,
     }) => {
       await page.setViewportSize(DESKTOP_VIEWPORT);
       await page.goto(`/${locale}/projects/homelab/`);
       const noteBox = await box(page.locator("[data-margin-notes]"));
-      const textBox = await box(page.locator(".project-body"));
-      expect(noteBox.x).toBeGreaterThanOrEqual(textBox.x + textBox.width);
-      expect(noteBox.y).toBeLessThan(textBox.y + textBox.height);
-      expect(noteBox.x + noteBox.width).toBeLessThanOrEqual(
-        DESKTOP_VIEWPORT.width,
+      const textBox = await box(
+        page.locator('[data-section="built"] .project-body'),
       );
+      expect(noteBox.x + noteBox.width).toBeLessThanOrEqual(textBox.x);
+      expect(noteBox.y).toBeLessThan(textBox.y + textBox.height);
     });
   });
 }

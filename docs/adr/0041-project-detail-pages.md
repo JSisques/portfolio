@@ -1,6 +1,6 @@
 # 41. Project detail pages
 
-- Status: Accepted (slug rule amended by ADR-0044)
+- Status: Accepted (slug rule amended by ADR-0044, layout by ADR-0046)
 - Date: 2026-12-10
 
 ## Context

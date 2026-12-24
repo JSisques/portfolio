@@ -8,7 +8,10 @@ import {
 // navigation item never points at a missing section.
 import BaseLayout from "../../src/layouts/BaseLayout.astro";
 
-async function render(sections: { id: string; label: string }[]) {
+async function render(
+  sections: { id: string; label: string }[],
+  sectionsPage?: string,
+) {
   const container = await AstroContainer.create();
   const renderToString = container.renderToString.bind(container) as (
     component: unknown,
@@ -20,6 +23,7 @@ async function render(sections: { id: string; label: string }[]) {
       description: "Description",
       locale: "es",
       sections,
+      ...(sectionsPage && { sectionsPage }),
     },
     request: new Request("https://jsisques.net/es/"),
   });
@@ -121,5 +125,12 @@ describe("base layout header controls", () => {
     expect(button).toContain('aria-expanded="false"');
     expect(button).toContain('aria-controls="menu-panel"');
     expect(html).toContain('id="menu-panel"');
+  });
+
+  it("links to the sections of another page", async () => {
+    const html = header(
+      await render([{ id: "projects", label: "Proyectos" }], "/es/"),
+    );
+    expect(html).toMatch(/<a\b[^>]*href="\/es\/#projects"[^>]*>\s*Proyectos/);
   });
 });
