@@ -1,6 +1,6 @@
 # 38. Bolder visual direction
 
-- Status: Accepted
+- Status: Superseded by ADR-0042
 - Date: 2026-11-29
 
 ## Context

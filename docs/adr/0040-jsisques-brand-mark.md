@@ -1,6 +1,6 @@
 # 40. JSisques brand mark
 
-- Status: Accepted
+- Status: Accepted (color superseded by ADR-0042)
 - Date: 2026-11-29
 
 ## Context

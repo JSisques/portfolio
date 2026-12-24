@@ -23,15 +23,15 @@ const { locale, project, image } = Astro.props;
 <article class="page-gutter pt-6 pb-24 lg:pb-36">
   <a
     href={`/${locale}/#projects`}
-    class="inline-flex min-h-11 items-center font-semibold"
+    class="inline-flex min-h-11 items-center font-display font-bold"
   >
     <span aria-hidden="true">←&nbsp;</span>{t(locale, "projectBackLink")}
   </a>
   <header class="mt-8 max-w-4xl lg:mt-12">
-    <h1 class="text-5xl font-black tracking-tighter sm:text-7xl">
+    <h1 class="text-section">
       {project.title}
     </h1>
-    <p class="mt-6 text-xl text-heading sm:text-2xl">{project.summary}</p>
+    <p class="mt-6 text-lead">{project.summary}</p>
     <ProjectFacts locale={locale} project={project} />
   </header>
   {

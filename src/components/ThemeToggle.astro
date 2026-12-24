@@ -9,53 +9,68 @@ interface Props {
 const { locale } = Astro.props;
 ---
 
+<!--
+  An icon button named after the theme it switches to: the moon in the light
+  theme, the sun in the dark one. It needs JavaScript, so it is hidden without.
+-->
 <button
   type="button"
   data-theme-toggle
-  aria-pressed="false"
-  aria-label={t(locale, "themeToggle")}
-  title={t(locale, "themeToggle")}
-  class="group inline-flex min-h-11 min-w-11 items-center justify-center rounded-sm px-2 hover:bg-surface motion-safe:transition-colors"
+  data-label-light={t(locale, "themeToLight")}
+  data-label-dark={t(locale, "themeToDark")}
+  aria-label={t(locale, "themeToDark")}
+  title={t(locale, "themeToDark")}
+  class="grid size-11 cursor-pointer place-items-center hover:text-mark noscript:hidden"
 >
-  <!--
-    A bare switch: no visible text, the label is the accessible name and a
-    tooltip. The pressed state is visible, not only announced: accent-filled
-    with the knob to the right when the dark theme is on.
-  -->
-  <span
-    data-switch-track
+  <svg
+    data-theme-icon="moon"
     aria-hidden="true"
-    class="relative inline-flex h-5 w-9 shrink-0 rounded-full border-2 border-heading group-aria-pressed:border-accent group-aria-pressed:bg-accent motion-safe:transition-colors"
+    viewBox="0 0 24 24"
+    class="size-6 theme-dark:hidden"
+    fill="currentColor"
   >
-    <span
-      class="absolute top-0.5 left-0.5 size-3 rounded-full bg-heading group-aria-pressed:translate-x-4 group-aria-pressed:bg-on-accent motion-safe:transition-transform"
-    ></span>
-  </span>
+    <path d="M20.5 14.2A8.8 8.8 0 0 1 9.8 3.5a8.8 8.8 0 1 0 10.7 10.7z"></path>
+  </svg>
+  <svg
+    data-theme-icon="sun"
+    aria-hidden="true"
+    viewBox="0 0 24 24"
+    class="hidden size-6 theme-dark:block"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2.4"
+    stroke-linecap="round"
+  >
+    <circle cx="12" cy="12" r="4.4" fill="currentColor" stroke="none"></circle>
+    <path
+      d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M4.9 19.1l1.7-1.7M17.4 6.6l1.7-1.7"
+    ></path>
+  </svg>
 </button>
 
 <script>
-  // ADR-0028: aria-pressed reflects the applied theme; clicking switches it
-  // and stores the choice, so the next visit keeps it.
-  const syncThemeToggles = () => {
-    const pressed = document.documentElement.dataset.theme === "dark";
-    for (const toggle of document.querySelectorAll<HTMLElement>(
-      "[data-theme-toggle]",
-    )) {
-      toggle.setAttribute("aria-pressed", String(pressed));
-    }
-  };
-  syncThemeToggles();
-  for (const toggle of document.querySelectorAll("[data-theme-toggle]")) {
+  // ADR-0028: clicking switches the applied theme and stores the choice, so
+  // the next visit keeps it. The name follows the theme.
+  const isDark = () => document.documentElement.dataset.theme === "dark";
+  for (const toggle of document.querySelectorAll<HTMLElement>(
+    "[data-theme-toggle]",
+  )) {
+    const sync = () => {
+      const { labelLight = "", labelDark = "" } = toggle.dataset;
+      const label = isDark() ? labelLight : labelDark;
+      toggle.setAttribute("aria-label", label);
+      toggle.title = label;
+    };
+    sync();
     toggle.addEventListener("click", () => {
-      const next =
-        document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+      const next = isDark() ? "light" : "dark";
       document.documentElement.dataset.theme = next;
       try {
         localStorage.setItem("theme", next);
       } catch {
         // Storage can throw (private mode); the theme still switches.
       }
-      syncThemeToggles();
+      sync();
     });
   }
 </script>

@@ -30,21 +30,23 @@ const studies = [...education].sort((a, b) => a.order - b.order);
     <meta charset="utf-8" />
     <title>{t(locale, "cvTitle")}</title>
   </head>
-  <body class="text-sm">
+  <body class="font-cv text-sm">
     <main class="mx-auto max-w-3xl space-y-6 px-8 py-8">
       <header>
-        <h1 class="font-display text-3xl font-semibold text-heading">
+        <h1 class="font-display text-3xl font-semibold">
           Javier Plaza Sisqués
         </h1>
         <p class="mt-1">
-          <a href="https://jsisques.net" class="text-accent">jsisques.net</a>
+          <a href="https://jsisques.net" class="text-accent no-underline"
+            >jsisques.net</a
+          >
         </p>
       </header>
 
       {
         about && (
           <section>
-            <h2 class="font-display text-xl font-semibold text-heading">
+            <h2 class="font-display text-xl font-semibold">
               {t(locale, "aboutHeading")}
             </h2>
             <p class="mt-2">{about.summary}</p>
@@ -57,12 +59,12 @@ const studies = [...education].sort((a, b) => a.order - b.order);
       {
         roles.length > 0 && (
           <section>
-            <h2 class="font-display text-xl font-semibold text-heading">
+            <h2 class="font-display text-xl font-semibold">
               {t(locale, "experienceHeading")}
             </h2>
             {roles.map((entry) => (
               <article class="mt-4 break-inside-avoid">
-                <h3 class="font-semibold text-heading">{entry.role}</h3>
+                <h3 class="font-semibold">{entry.role}</h3>
                 <p>
                   {entry.company} · {entry.period}
                 </p>
@@ -89,16 +91,16 @@ const studies = [...education].sort((a, b) => a.order - b.order);
       {
         projects.length > 0 && (
           <section>
-            <h2 class="font-display text-xl font-semibold text-heading">
+            <h2 class="font-display text-xl font-semibold">
               {t(locale, "projectsHeading")}
             </h2>
             {projects.map((project) => (
               <article class="mt-4 break-inside-avoid">
-                <h3 class="font-semibold text-heading">{project.title}</h3>
+                <h3 class="font-semibold">{project.title}</h3>
                 <p>{project.summary}</p>
                 <a
                   href={`https://github.com/${project.repository}`}
-                  class="text-accent"
+                  class="text-accent no-underline"
                 >
                   github.com/{project.repository}
                 </a>
@@ -111,12 +113,12 @@ const studies = [...education].sort((a, b) => a.order - b.order);
       {
         studies.length > 0 && (
           <section>
-            <h2 class="font-display text-xl font-semibold text-heading">
+            <h2 class="font-display text-xl font-semibold">
               {t(locale, "educationHeading")}
             </h2>
             {studies.map((entry) => (
               <article class="mt-4 break-inside-avoid">
-                <h3 class="font-semibold text-heading">{entry.degree}</h3>
+                <h3 class="font-semibold">{entry.degree}</h3>
                 <p>
                   {entry.institution} · {entry.period}
                 </p>

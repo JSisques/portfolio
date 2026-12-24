@@ -4,15 +4,15 @@ Visual direction for jsisques.net. Defined by the site owner through a Socratic 
 
 ## Design read
 
-> A professional showcase portfolio for recruiters and technical profiles, in a bold, warm, portrait-led visual language (ADR-0038).
+> A professional showcase portfolio for recruiters and technical profiles: one navy blue, large grotesque headings, serif text, and plain rows (ADR-0042). The approved design is `design/home-redesign/09-marino.html`.
 >
 > Dial: ENERGY 3 / RHYTHM 3 / MOTION 2
 
-| Dial   | Value     | Reason                                                                                                                                                                        |
-| ------ | --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ENERGY | 3, bold   | The owner's references (ADR-0038) lead with a large portrait and poster-scale type. Calm areas set off a few very large elements.                                             |
-| RHYTHM | 3, varied | Each section takes the shape its content needs: a lead statement, a timeline, large project rows, a full-bleed contact block.                                                 |
-| MOTION | 2, subtle | Sections fade and rise once as they enter the viewport; project rows shift on hover (ADR-0039). Nothing in view on load is hidden, and `prefers-reduced-motion` turns it off. |
+| Dial   | Value     | Reason                                                                                                                                         |
+| ------ | --------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| ENERGY | 3, bold   | A poster-scale name on a solid navy field leads; calm areas set off a few very large elements.                                                 |
+| RHYTHM | 3, varied | Each section takes the shape its content needs: a hero field, two paragraphs, three columns, rows, a contact field.                            |
+| MOTION | 2, subtle | Sections fade and rise once as they enter the viewport. Nothing in view on load is hidden, and `prefers-reduced-motion` turns transitions off. |
 
 ## Personality
 
@@ -22,68 +22,77 @@ The first three are the foundation. "Approachable" is the differentiator that ke
 
 ## Color
 
-Palette: **warm neutrals as the base, petrol blue as the single accent.** Both themes ship (ADR-0028).
+"Marino": **one blue only.** Both themes ship (ADR-0028).
 
-| Role       | Light                    | Dark                      | Reason                                                                                                                                   |
-| ---------- | ------------------------ | ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| Background | `#f7f4ef` warm off-white | `#171513` warm near-black | Warm neutrals keep the petrol accent from feeling corporate.                                                                             |
-| Surface    | `#ece6dc`                | `#24211d`                 | Secondary surfaces (for example, project entries) separate from the background without shadows.                                          |
-| Body text  | `#2b2824`                | `#d9d3c9`                 | Warm, high-contrast text for long reading.                                                                                               |
-| Headings   | `#1f1d1a`                | `#f2ede5`                 | Strongest contrast for the hierarchy.                                                                                                    |
-| Accent     | `#1f5f74` petrol blue    | `#6bb3c8` light petrol    | Chosen by the owner because it feels like his own color. Petrol sits between blue and green: serious without the generic corporate blue. |
-| On accent  | `#ffffff`                | `#0a1519`                 | Text on accent-filled elements.                                                                                                          |
+| Token        | Light     | Dark      | Use                                              |
+| ------------ | --------- | --------- | ------------------------------------------------ |
+| `background` | `#f3f5f7` | `#11181f` | Page                                             |
+| `ink`        | `#111c26` | `#e9eef3` | Text and headings                                |
+| `mute`       | `#4c5a67` | `#a3afba` | Secondary facts                                  |
+| `line`       | `#c0cad3` | `#35414d` | Rules between rows                               |
+| `accent`     | `#17385f` | `#9cc3ec` | Decision links, the rule above each project      |
+| `band`       | `#dce4ec` | `#1b2530` | The about section                                |
+| `chrome`     | `#0b1622` | `#080c11` | Header, menu panel, footer                       |
+| `focus`      | `#17385f` | `#9cc3ec` | Focus ring; white on the dark areas              |
+| `hero`       | `#17385f` | same      | Hero and contact fields                          |
+| `on-hero`    | `#ffffff` | same      | Text on the navy fields and the dark bars        |
+| `bust`       | `#40648f` | same      | Portrait slot                                    |
+| `mark`       | `#9cc3ec` | same      | Current language and theme button hover, on dark |
 
 Rules:
 
-- Values are starting points. Each pairing is tuned to meet WCAG AA contrast in both themes before shipping.
-- **The accent is used at key moments only:** links, the contact action, focus indicators, the identity motif, and one full-bleed color block (the contact section). It is not spread over headings, icons, or other backgrounds.
-- **Color bands (ADR-0039):** sections alternate full-bleed backgrounds so the page has a light and dark rhythm: experience on an ink band, projects on the surface, contact on the accent. A band redefines the color tokens, so contrast holds inside it.
+- Every pairing meets WCAG AA in both themes.
 - No gradients, glows, or background patterns.
 
 ## Typography
 
-| Role        | Typeface          | Reason                                                                                                                                         |
-| ----------- | ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| Headings    | **Archivo**       | A grotesque with weight up to black: carries the name at poster scale, as in the owner's references, and is not an AI-default sans (ADR-0038). |
-| Body and UI | **Source Sans 3** | Maximum readability for long text; a quiet base that lets the display type carry the energy.                                                   |
+| Role                                    | Typeface           | Reason                                                   |
+| --------------------------------------- | ------------------ | -------------------------------------------------------- |
+| Name, headings, header, footer, buttons | **Archivo**        | A heavy grotesque that carries the name at poster scale. |
+| Body                                    | **Source Serif 4** | A readable serif that gives the text its own voice.      |
+| CV PDF body                             | **Source Sans 3**  | The printed CV keeps its layout (ADR-0042).              |
 
 - Fonts are self-hosted (ADR-0034).
-- A type scale with a clear weight hierarchy, defined as tokens (ADR-0017).
+- Sizes are tokens (ADR-0017).
 - No monospace used as decoration. No uppercase labels with wide letter spacing.
+
+## Header and footer
+
+- Dark sticky header: wordmark, section links, ES and EN links with the current one marked, and a sun or moon theme button. No switches.
+- On small screens: wordmark and menu button; the panel holds links, language, and theme.
+- Footer: one dark bar with copyright, source code, and decision records.
 
 ## Brand mark
 
-- Wordmark "JSisques" (the owner's handle) in Archivo Black as the header home link; favicon "JS" in white on a petrol square (ADR-0040).
+- Wordmark "JSisques" (the owner's handle) in Archivo as the header home link; favicon "JS" in white on a navy square (ADR-0040, color from ADR-0042).
 
 ## Identity motif
 
-**Margin notes.** Small editorial annotations next to projects and experience that link to the real decisions behind them (for example, "Why Astro: ADR-0004").
+**Decision links.** Short sentences next to projects that link to the real decisions behind them (for example, "Why I chose Astro"), without ADR numbers.
 
-- **Reason:** it shows the AI-driven, decision-documented way of working instead of claiming it (`docs/vision.md`). It is specific to this owner and would not survive a logo swap.
-- **Desktop:** notes sit in the margin, next to the text they annotate.
-- **Mobile:** there is no margin. Notes are integrated inline in the text flow without breaking reading.
-- Notes always link to something real (an ADR, a pull request, a repository). No decorative notes.
+- **Reason:** it shows the AI-driven, decision-documented way of working instead of claiming it (`docs/vision.md`).
+- On the home page they close each project column. On detail pages they sit in the margin on wide screens and inline on small ones.
+- Links always point to something real (an ADR, a pull request, a repository). No decorative notes.
 
 ## Layout
 
-- Full width: pages span the viewport with side margins, no centered maximum width (ADR-0039). Long text keeps a readable measure inside its grid columns.
+- Full width: pages span the viewport with side margins, no centered maximum width. Long text keeps a readable measure.
 
 ## Mobile
 
 Mobile is designed from the start, not adapted at the end:
 
-- No horizontal overflow at any breakpoint.
+- No horizontal overflow at any breakpoint, down to 320 px.
 - Tap targets of at least 44 px.
-- Comfortable navigation with one hand.
-- The margin notes motif adapts inline (see above).
+- The two hero buttons stay on one row.
 
 ## Shape and elevation
 
-- A small radius scale with a rule for each size. Not every element is rounded the same.
-- Shadows only as elevation markers, never by default. Surfaces separate through color, not shadow.
+- Small radius on buttons and images only.
+- The menu panel is the only element with a shadow. Surfaces separate through color and rules.
 
 ## Imagery
 
-- A real cut-out portrait of the owner is the center of the hero. Until it exists, the hero shows a slot labeled `[FOTO]`. No generated avatars or placeholders presented as final.
+- A real cut-out portrait of the owner sits on the right of the hero. Until it exists, a silhouette slot labeled `[FOTO]` shows where it goes. No generated avatars or placeholders presented as final.
 - Projects may show a large screenshot provided by the owner; without one, the project is text only.
-- No generic illustrations, stock images, or decorative icons. Functional brand icons that identify a destination (the contact links) are allowed (ADR-0039).
+- No generic illustrations, stock images, or decorative icons. Functional brand icons that identify a destination (GitHub, LinkedIn) are allowed.

@@ -3,14 +3,16 @@ import type { Locale } from "./locales.js";
 interface UiStrings {
   siteDescription: string;
   skipLink: string;
-  languageSwitcher: string;
+  languageLabel: string;
+  languageName: string;
   navLabel: string;
-  themeToggle: string;
+  menuOpen: string;
+  menuClose: string;
+  themeToDark: string;
+  themeToLight: string;
   heroContact: string;
   heroCv: string;
   sourceCode: string;
-  footerNavLabel: string;
-  backToTop: string;
   decisionRecords: string;
   contactIntro: string;
   contactEmailLink: string;
@@ -45,14 +47,16 @@ interface UiStrings {
 const es: UiStrings = {
   siteDescription: "Web personal y portfolio de Javier Plaza Sisqués.",
   skipLink: "Saltar al contenido",
-  languageSwitcher: "English",
+  languageLabel: "Idioma",
+  languageName: "Español",
   navLabel: "Principal",
-  themeToggle: "Tema oscuro",
+  menuOpen: "Abrir menú",
+  menuClose: "Cerrar menú",
+  themeToDark: "Cambiar a tema oscuro",
+  themeToLight: "Cambiar a tema claro",
   heroContact: "Escríbeme",
   heroCv: "Descargar CV (PDF)",
   sourceCode: "Código fuente de esta web",
-  footerNavLabel: "Pie de página",
-  backToTop: "Volver arriba",
   decisionRecords: "Decisiones documentadas (ADR)",
   contactIntro: "Escríbeme directamente o usa el formulario.",
   contactEmailLink: "Correo: hello@jsisques.net",
@@ -90,14 +94,16 @@ const es: UiStrings = {
 const en: UiStrings = {
   siteDescription: "Personal website and portfolio of Javier Plaza Sisqués.",
   skipLink: "Skip to content",
-  languageSwitcher: "Español",
+  languageLabel: "Language",
+  languageName: "English",
   navLabel: "Main",
-  themeToggle: "Dark theme",
+  menuOpen: "Open menu",
+  menuClose: "Close menu",
+  themeToDark: "Switch to dark theme",
+  themeToLight: "Switch to light theme",
   heroContact: "Write to me",
   heroCv: "Download CV (PDF)",
   sourceCode: "Source code of this site",
-  footerNavLabel: "Footer",
-  backToTop: "Back to top",
   decisionRecords: "Documented decisions (ADRs)",
   contactIntro: "Write to me directly or use the form.",
   contactEmailLink: "Email: hello@jsisques.net",

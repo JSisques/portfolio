@@ -36,7 +36,7 @@ A visitor understands within seconds what I do and what level I work at, and lea
 Target impression: **professional, serious, trustworthy, and approachable**.
 
 - **Professional, serious, trustworthy** are the foundation: restrained layout, strong typography, generous whitespace, and clear hierarchy.
-- **Approachable** is the differentiator, so the site does not read as a generic corporate page: warm neutrals, a real photo, first-person copy, and a direct tone.
+- **Approachable** is the differentiator, so the site does not read as a generic corporate page: a real photo, first-person copy, and a direct tone.
 
 The full visual direction (dials, palette, typography, identity motif) lives in `DESIGN.md`.
 
