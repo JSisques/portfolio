@@ -52,7 +52,7 @@ Single source of project rules for every AI agent working in this repository (AD
 | `pnpm test:lighthouse` | Run Lighthouse CI audits on the built site.                            |
 | `pnpm test:container`  | Run the container tests against a running image (`docs/container.md`). |
 
-`pnpm exec playwright install chromium` installs the Chromium browser binary once (required before running `pnpm build` and `pnpm test:e2e`). The build prints the CV PDFs with it (ADR-0029).
+`pnpm exec playwright install chromium` installs the Chromium browser binary once (required before running `pnpm test:e2e`).
 
 Test commands are added with their tooling. Add them to this table when they exist.
 

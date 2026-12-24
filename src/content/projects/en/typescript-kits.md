@@ -2,7 +2,6 @@
 # Source: the READMEs, roadmaps, ADRs, odd/tasks and workflows of the three
 # repositories, and the npm registry (2026-12-24).
 locale: en
-visibility: both
 group: "typescript-kits"
 descriptions:
   "JSisques/ddd-kit": "The base pieces of DDD, without depending on any framework."

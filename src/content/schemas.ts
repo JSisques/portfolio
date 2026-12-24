@@ -1,19 +1,6 @@
 import { z } from "astro/zod";
 import { locales, type Locale } from "../i18n/locales.js";
 
-// ADR-0029: one source for the site and the CV; each entry declares where it
-// is shown.
-export const visibilitySchema = z.enum(["site", "cv", "both"]);
-export type Visibility = z.infer<typeof visibilitySchema>;
-
-export function isVisibleOnSite(visibility: Visibility): boolean {
-  return visibility !== "cv";
-}
-
-export function isVisibleOnCv(visibility: Visibility): boolean {
-  return visibility !== "site";
-}
-
 // DESIGN.md: margin notes always link to something real (an ADR, a pull
 // request, a repository), so only absolute https URLs are accepted.
 export const marginNoteSchema = z.object({
@@ -24,7 +11,6 @@ export type MarginNote = z.infer<typeof marginNoteSchema>;
 
 const entryBase = {
   locale: z.enum(locales),
-  visibility: visibilitySchema,
   notes: z.array(marginNoteSchema).default([]),
 };
 
@@ -32,12 +18,8 @@ export const aboutSchema = z.object({
   ...entryBase,
   // DESIGN.md: one line under the name in the home hero.
   headline: z.string().min(1),
-  // ADR-0029: the two paragraphs of the home page. The CV prints the fields
-  // below.
+  // The two paragraphs of the home page.
   siteText: z.array(z.string().min(1)).length(2),
-  summary: z.string().min(1),
-  stack: z.string().min(1),
-  workingStyle: z.string().min(1),
 });
 export type About = z.infer<typeof aboutSchema>;
 
@@ -46,12 +28,10 @@ export const experienceSchema = z.object({
   order: z.number().int(),
   role: z.string().min(1),
   company: z.string().min(1),
-  // The CV prints it as written; the home page shows only its years.
+  // The home page shows only its years.
   period: z.string().min(1),
-  // The one short text of the home page (ADR-0029).
+  // The one short text of the home page.
   siteText: z.string().min(1),
-  responsibilities: z.array(z.string().min(1)).min(1),
-  impact: z.array(z.string().min(1)).min(1),
 });
 export type Experience = z.infer<typeof experienceSchema>;
 
@@ -84,34 +64,9 @@ export function projectKey(
   return "repository" in narrative ? narrative.repository : narrative.group;
 }
 
-// CV-only data (ADR-0029): the site has no education section.
-export const educationSchema = z.object({
-  ...entryBase,
-  order: z.number().int(),
-  degree: z.string().min(1),
-  institution: z.string().min(1),
-  period: z.string().min(1),
-});
-export type Education = z.infer<typeof educationSchema>;
-
-interface LocalizedEntry {
-  data: { locale: Locale; visibility: Visibility };
-}
-
-export function siteEntries<T extends LocalizedEntry>(
+export function localeEntries<T extends { data: { locale: Locale } }>(
   entries: T[],
   locale: Locale,
 ): T[] {
-  return entries.filter(
-    (e) => e.data.locale === locale && isVisibleOnSite(e.data.visibility),
-  );
-}
-
-export function cvEntries<T extends LocalizedEntry>(
-  entries: T[],
-  locale: Locale,
-): T[] {
-  return entries.filter(
-    (e) => e.data.locale === locale && isVisibleOnCv(e.data.visibility),
-  );
+  return entries.filter((entry) => entry.data.locale === locale);
 }

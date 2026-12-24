@@ -51,7 +51,6 @@ Rules:
 | --------------------------------------- | ------------------ | -------------------------------------------------------- |
 | Name, headings, header, footer, buttons | **Archivo**        | A heavy grotesque that carries the name at poster scale. |
 | Body                                    | **Source Serif 4** | A readable serif that gives the text its own voice.      |
-| CV PDF body                             | **Source Sans 3**  | The printed CV keeps its layout (ADR-0042).              |
 
 - Fonts are self-hosted (ADR-0034).
 - Sizes are tokens (ADR-0017).
@@ -89,7 +88,6 @@ Mobile is designed from the start, not adapted at the end:
 
 - No horizontal overflow at any breakpoint, down to 320 px.
 - Tap targets of at least 44 px. The days of the build calendar are the exception: a year in one grid makes them small. The grid scrolls inside its own container rather than shrinking below 72rem, and arrow keys move between days. They pass the axe target-size check; 24 px spacing (WCAG 2.5.8) holds only where the grid is about 1270 px or wider.
-- The two hero buttons stay on one row.
 
 ## Shape and elevation
 

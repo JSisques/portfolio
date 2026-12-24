@@ -13,8 +13,6 @@ FROM base AS build
 ENV HUSKY=0
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 RUN pnpm install --frozen-lockfile
-# ADR-0029: the build prints the CV PDFs with Chromium.
-RUN pnpm exec playwright install --with-deps chromium
 COPY . .
 # ADR-0036: GitHub data is fetched at build time and frozen in the image. The
 # token is a build secret, never an image layer. GITHUB_DATA_FIXTURE is the

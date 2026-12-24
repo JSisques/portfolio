@@ -1,6 +1,6 @@
 # 29. CV generated from site content
 
-- Status: Accepted
+- Status: Superseded by ADR-0047
 - Date: 2026-11-26
 
 ## Context

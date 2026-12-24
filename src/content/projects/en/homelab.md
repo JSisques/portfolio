@@ -1,7 +1,6 @@
 ---
 # Source: the repository README, its ADRs and releases (2026-12-10).
 locale: en
-visibility: both
 repository: "JSisques/homelab"
 title: "homelab"
 summary: "Infrastructure as code for my homelab: one Proxmox server, rebuilt entirely from a single repository."

@@ -34,10 +34,10 @@ for (const path of ["/es/", "/en/"]) {
 }
 
 test("static assets carry the security headers", async ({ request }) => {
-  const response = await request.get("/personal/cv-es.pdf");
+  const response = await request.get("/personal/favicon.svg");
 
   expect(response.status()).toBe(200);
-  expect(response.headers()["content-type"]).toBe("application/pdf");
+  expect(response.headers()["content-type"]).toBe("image/svg+xml");
   expectSecurityHeaders(response);
 });
 

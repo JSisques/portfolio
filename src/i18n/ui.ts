@@ -11,7 +11,6 @@ interface UiStrings {
   themeToDark: string;
   themeToLight: string;
   heroContact: string;
-  heroCv: string;
   sourceCode: string;
   decisionRecords: string;
   contactIntro: string;
@@ -19,8 +18,6 @@ interface UiStrings {
   aboutTitle: string;
   experienceHeading: string;
   experiencePresent: string;
-  responsibilitiesHeading: string;
-  impactHeading: string;
   projectsHeading: string;
   projectsLead: string;
   projectStars: string;
@@ -55,8 +52,6 @@ interface UiStrings {
   contactError: string;
   contactPrivacy: string;
   analyticsPrivacy: string;
-  cvTitle: string;
-  educationHeading: string;
 }
 
 const es: UiStrings = {
@@ -70,7 +65,6 @@ const es: UiStrings = {
   themeToDark: "Cambiar a tema oscuro",
   themeToLight: "Cambiar a tema claro",
   heroContact: "Escríbeme",
-  heroCv: "Descargar CV (PDF)",
   sourceCode: "Código fuente de esta web",
   decisionRecords: "Decisiones documentadas (ADR)",
   contactIntro: "Por correo, por LinkedIn o con este formulario.",
@@ -78,8 +72,6 @@ const es: UiStrings = {
   aboutTitle: "La IA escribe código, yo diseño el sistema",
   experienceHeading: "Experiencia",
   experiencePresent: "hoy",
-  responsibilitiesHeading: "Responsabilidades",
-  impactHeading: "Impacto",
   projectsHeading: "Proyectos",
   projectsLead: "Lo que construyo fuera del trabajo.",
   projectStars: "estrellas",
@@ -114,8 +106,6 @@ const es: UiStrings = {
   contactInvalid: "Revisa los campos marcados.",
   contactSpam: "No se ha podido comprobar que eres humano. Inténtalo de nuevo.",
   contactError: "No se ha podido enviar el mensaje. Inténtalo de nuevo.",
-  cvTitle: "Javier Plaza Sisqués · CV",
-  educationHeading: "Formación",
   contactPrivacy:
     "Al enviar este formulario compartes tu nombre, tu correo electrónico y tu mensaje. Solo se usan para responder a tu consulta: se envían por correo y no se almacenan en ningún sitio. Cloudflare Turnstile comprueba que el envío no es spam.",
   analyticsPrivacy:
@@ -133,7 +123,6 @@ const en: UiStrings = {
   themeToDark: "Switch to dark theme",
   themeToLight: "Switch to light theme",
   heroContact: "Write to me",
-  heroCv: "Download CV (PDF)",
   sourceCode: "Source code of this site",
   decisionRecords: "Documented decisions (ADRs)",
   contactIntro: "By email, on LinkedIn or with this form.",
@@ -141,8 +130,6 @@ const en: UiStrings = {
   aboutTitle: "AI writes code, I design the system",
   experienceHeading: "Experience",
   experiencePresent: "today",
-  responsibilitiesHeading: "Responsibilities",
-  impactHeading: "Impact",
   projectsHeading: "Projects",
   projectsLead: "What I build outside work.",
   projectStars: "stars",
@@ -177,8 +164,6 @@ const en: UiStrings = {
   contactInvalid: "Please check the highlighted fields.",
   contactSpam: "We could not verify that you are human. Please try again.",
   contactError: "The message could not be sent. Please try again.",
-  cvTitle: "Javier Plaza Sisqués · CV",
-  educationHeading: "Education",
   contactPrivacy:
     "When you submit this form you share your name, your email address and your message. They are only used to reply to your inquiry: they are sent by email and not stored anywhere. Cloudflare Turnstile checks that the submission is not spam.",
   analyticsPrivacy:

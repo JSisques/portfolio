@@ -37,7 +37,7 @@ Copyright (c) 2026 Javier Plaza Sisqués. All rights reserved.
 
 The MIT License above does NOT apply to the personal content of this
 repository. Personal content includes biography, professional experience,
-project narratives, CV data, photos, and other personal assets, and lives in
+project narratives, photos, and other personal assets, and lives in
 these paths:
 
 - src/content/
@@ -45,7 +45,7 @@ these paths:
 - public/personal/
 
 It also covers that content wherever it is reproduced from those paths, such
-as the rendered pages of the built website and the CV PDF files.
+as the rendered pages of the built website.
 
 No permission is granted to copy, modify, publish, or distribute personal
 content, in whole or in part, without prior written permission from the

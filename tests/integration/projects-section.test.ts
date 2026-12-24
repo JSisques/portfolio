@@ -98,7 +98,7 @@ describe("projects section", () => {
     ]) {
       expect(html).toContain(text);
     }
-    // S7: the home shows the story; the summary is for the CV and the page.
+    // S7: the home shows the story; the summary is for the page.
     expect(html).not.toContain(project.summary);
   });
 

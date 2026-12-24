@@ -4,7 +4,6 @@ import node from "@astrojs/node";
 import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "astro/config";
 import { buildTarget, contactRouteIntegration } from "./src/build/target.ts";
-import { cvIntegration } from "./src/cv/integration.ts";
 import { securityHeadersIntegration } from "./src/security/integration.ts";
 
 // ADR-0013: `BUILD_TARGET=node` builds the container image's Node server;
@@ -42,14 +41,12 @@ export default defineConfig({
     },
   },
   // ADR-0033: security headers and the strict CSP on every response.
-  // ADR-0029: the CV PDFs are printed at the end of the build.
   // ADR-0007, ADR-0014: the contact route of the selected target.
   integrations: [
     contactRouteIntegration(target),
     securityHeadersIntegration({
       cloudflareHeadersFile: target === "cloudflare",
     }),
-    cvIntegration(),
   ],
   vite: {
     plugins: [tailwindcss()],
