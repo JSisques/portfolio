@@ -4,6 +4,7 @@ import portrait from "../assets/personal/portrait.jpg";
 import { pdfPath } from "../cv/paths.js";
 import type { Locale } from "../i18n/locales.js";
 import { t } from "../i18n/ui.js";
+import ActionLink from "./ActionLink.astro";
 
 // DESIGN.md (ADR-0042): the stacked name at poster scale on the navy field,
 // with the owner's portrait on the right from the `wide` breakpoint and below
@@ -14,9 +15,6 @@ interface Props {
 }
 
 const { locale, headline } = Astro.props;
-
-const action =
-  "inline-flex min-h-14 items-center justify-center rounded-sm px-2.5 font-display text-action font-bold whitespace-nowrap no-underline sm:px-4 wide:px-6.5 wide:text-lg";
 ---
 
 <div
@@ -34,18 +32,10 @@ const action =
     )
   }
   <div class="relative z-1 mt-7.5 flex gap-2.5 wide:gap-3">
-    <a href="#contact" class:list={[action, "bg-on-hero text-hero"]}>
-      {t(locale, "heroContact")}
-    </a>
-    <a
-      href={pdfPath(locale)}
-      class:list={[
-        action,
-        "flex-1 inset-ring-2 inset-ring-on-hero wide:flex-none",
-      ]}
-    >
+    <ActionLink href="#contact">{t(locale, "heroContact")}</ActionLink>
+    <ActionLink href={pdfPath(locale)} outline class="flex-1 wide:flex-none">
       {t(locale, "heroCv")}
-    </a>
+    </ActionLink>
   </div>
   <Picture
     src={portrait}

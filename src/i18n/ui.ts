@@ -28,6 +28,11 @@ interface UiStrings {
   projectRepositoryLink: string;
   projectHomepageLink: string;
   projectBackLink: string;
+  projectOpenRepository: string;
+  projectOpenSite: string;
+  projectOpenPackage: string;
+  projectDecisionLink: string;
+  projectNext: string;
   navContact: string;
   navBuild: string;
   buildHeading: string;
@@ -82,6 +87,11 @@ const es: UiStrings = {
   projectRepositoryLink: "Repositorio",
   projectHomepageLink: "Sitio web",
   projectBackLink: "Todos los proyectos",
+  projectOpenRepository: "Ver el repositorio",
+  projectOpenSite: "Abrir la web",
+  projectOpenPackage: "Ver en npm",
+  projectDecisionLink: "Leer la decisión",
+  projectNext: "Siguiente proyecto",
   navContact: "Contacto",
   navBuild: "Qué construyo",
   buildHeading: "Qué construyo cada día",
@@ -140,6 +150,11 @@ const en: UiStrings = {
   projectRepositoryLink: "Repository",
   projectHomepageLink: "Website",
   projectBackLink: "All projects",
+  projectOpenRepository: "View the repository",
+  projectOpenSite: "Open the website",
+  projectOpenPackage: "View on npm",
+  projectDecisionLink: "Read the decision",
+  projectNext: "Next project",
   navContact: "Contact",
   navBuild: "What I build",
   buildHeading: "What I build each day",

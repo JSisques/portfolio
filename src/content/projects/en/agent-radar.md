@@ -34,7 +34,7 @@ Every rule is specified before it is implemented and pinned by unit tests in the
 
 It is published to npm automatically: release-please creates the release and the publish workflow uploads it with trusted publishing (OIDC) and provenance, with no stored tokens.
 
-[REAL DATA]: which agents or harnesses you used to build it, and how.
+I built it with AI agents: gentle-shell is the harness and ODD (Organic Driven Development) the way of working.
 
 ## Decisions
 

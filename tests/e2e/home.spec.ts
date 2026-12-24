@@ -40,12 +40,15 @@ test.describe("home page", () => {
           await expectNoAxeViolations(page);
         });
 
-        test(`${locale} project page passes accessibility audit in ${scheme} theme`, async ({
-          page,
-        }) => {
-          await page.goto(`/${locale}/projects/homelab/`);
-          await expectNoAxeViolations(page);
-        });
+        // One repository, several, and one with a screenshot.
+        for (const slug of ["homelab", "typescript-kits", "portfolio"]) {
+          test(`${locale} ${slug} page passes accessibility audit in ${scheme} theme`, async ({
+            page,
+          }) => {
+            await page.goto(`/${locale}/projects/${slug}/`);
+            await expectNoAxeViolations(page);
+          });
+        }
       }
     });
   }

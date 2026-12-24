@@ -39,7 +39,7 @@ A change reaches the server like this: a pull request squash-merged to `main`, r
 
 Every pull request runs gitleaks, actionlint, shellcheck, ansible-lint, `tofu validate` and `tofu test`, validation of the monitoring configuration, end-to-end checks of the network and AI services, and ruff and pytest for the Python code.
 
-[REAL DATA]: which agents or harnesses you used to build it, and how.
+I built it with AI agents: gentle-shell is the harness and ODD (Organic Driven Development) the way of working.
 
 ## Decisions
 

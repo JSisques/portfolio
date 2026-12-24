@@ -15,14 +15,18 @@ import { t } from "../../src/i18n/ui.js";
 
 async function render(
   props: Record<string, unknown>,
-  body = "<h2>The problem</h2><p>Body text.</p>",
+  problem = "<p>Body text.</p>",
 ) {
+  // docs/project-page-template.md: five sections.
+  const body = `<h2>The problem</h2>${problem}<h2>What it does</h2><p>a</p><h2>How it was built</h2><p>b</p><h2>Decisions</h2><p>c</p><h2>Status</h2><p>d</p>`;
   const container = await AstroContainer.create();
   const renderToString = container.renderToString.bind(container) as (
     component: unknown,
     options?: ContainerRenderOptions,
   ) => Promise<string>;
-  return renderToString(ProjectDetail, { props, slots: { default: body } });
+  return renderToString(ProjectDetail, {
+    props: { body, next: { slug: "next", title: "Next one" }, ...props },
+  });
 }
 
 function project(overrides: Partial<Project> = {}): Project {
@@ -124,12 +128,40 @@ describe("project detail", () => {
     },
   );
 
-  it("renders the body passed to it", async () => {
+  it("renders each section of the body under its heading", async () => {
     const html = await render(
       { locale: "es", project: project() },
-      "<h2>El problema</h2><p>Texto del cuerpo.</p>",
+      "<p>Texto del cuerpo.</p>",
     );
-    expect(html).toContain("<h2>El problema</h2><p>Texto del cuerpo.</p>");
+    const section =
+      html.match(
+        /<section\b[^>]*data-section="problem"[\s\S]*?<\/section>/,
+      )?.[0] ?? "";
+    expect(section).toMatch(/<h2\b[^>]*>\s*The problem\s*<\/h2>/);
+    expect(section).toContain("<p>Texto del cuerpo.</p>");
+    expect(html.match(/<h2\b/g)).toHaveLength(5);
+  });
+
+  it.each(locales)("links to the next project in %s", async (locale) => {
+    const html = await render({ locale, project: project() });
+    expect(html).toMatch(
+      new RegExp(
+        `<a\\b[^>]*href="/${locale}/projects/next/"[^>]*>[\\s\\S]*?${t(locale, "projectNext")}[\\s\\S]*?Next one`,
+      ),
+    );
+  });
+
+  it("names npm when the homepage is a package", async () => {
+    const npm = "https://www.npmjs.com/package/x";
+    const p = project();
+    const html = await render({
+      locale: "en",
+      project: project({ github: { ...p.github, homepage: npm } }),
+    });
+    const link = html
+      .match(/<a\b[^>]*>[^<]*<\/a>/g)
+      ?.find((a) => a.includes(t("en", "projectOpenPackage")));
+    expect(link).toContain(`href="${npm}"`);
   });
 
   it("links each margin note", async () => {

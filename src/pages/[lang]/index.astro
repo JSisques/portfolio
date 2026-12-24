@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import { homeSections } from "../../layouts/home-sections.js";
 import {
   defaultLocale,
   isLocale,
@@ -23,7 +24,6 @@ import {
 } from "../../projects/featured.js";
 import { loadRepositoryData } from "../../projects/load.js";
 import { buildProjects } from "../../projects/build.js";
-import { projectImages } from "../../projects/images.js";
 
 // ADR-0043: the activity is read once for both languages.
 export async function getStaticPaths() {
@@ -61,27 +61,15 @@ const projects = buildProjects(
   locale,
 );
 
-const images = projectImages(featuredRepositories);
-
 // The same conditions decide whether each section renders below, so the
 // header links only to sections that exist.
-const sections = [
-  { id: "about", label: t(locale, "aboutHeading"), shown: about !== undefined },
-  {
-    id: "projects",
-    label: t(locale, "projectsHeading"),
-    shown: projects.length > 0,
-  },
-  { id: "build", label: t(locale, "navBuild"), shown: Boolean(activity) },
-  {
-    id: "experience",
-    label: t(locale, "experienceHeading"),
-    shown: experience.length > 0,
-  },
-  { id: "contact", label: t(locale, "navContact"), shown: true },
-]
-  .filter((section) => section.shown)
-  .map(({ id, label }) => ({ id, label }));
+const shown: Record<string, boolean> = {
+  about: about !== undefined,
+  projects: projects.length > 0,
+  build: Boolean(activity),
+  experience: experience.length > 0,
+};
+const sections = homeSections(locale).filter(({ id }) => shown[id] !== false);
 ---
 
 <BaseLayout
@@ -92,7 +80,7 @@ const sections = [
 >
   <Hero locale={locale} headline={about?.headline} />
   {about && <AboutSection locale={locale} about={about} />}
-  <ProjectsSection locale={locale} projects={projects} images={images} />
+  <ProjectsSection locale={locale} projects={projects} />
   {activity && <BuildSection locale={locale} activity={activity} />}
   <ExperienceSection locale={locale} entries={experience} />
   <ContactSection locale={locale} />

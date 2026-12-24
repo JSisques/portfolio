@@ -193,6 +193,8 @@
   /* Home layout of the approved design (ADR-0042). */
   --spacing-column: 4vw;
   --spacing-split: 7vw;
+  /* How far a project screenshot goes over the navy field. */
+  --spacing-peek: 14vw;
   /* What the sticky header leaves visible. `svh`, so that the browser bar of
      a phone does not move the page. */
   --spacing-visible: calc(100svh - var(--header));
@@ -231,6 +233,12 @@
   --text-statement--letter-spacing: -0.045em;
   --text-statement-copy: clamp(1.3125rem, min(1.7vw, 3svh), 2.75rem);
   --text-statement-copy--line-height: 1.45;
+  /* Project detail pages (ADR-0046). */
+  --text-project-display: clamp(2.75rem, 8.2vw, 8.5rem);
+  --text-project-display--line-height: 0.92;
+  --text-project-display--letter-spacing: -0.05em;
+  --text-project-lead: clamp(1.5625rem, 2.7vw, 2.5rem);
+  --text-project-lead--line-height: 1.3;
   --text-lead: 1.5rem;
   --text-lead--line-height: 1.35;
   --text-about: 1.3125rem;
@@ -290,46 +298,31 @@
   /* The header, hero, contact and footer are dark in both themes. */
   [data-on-dark] {
     --focus: var(--on-hero);
+    --mute: var(--chrome-mute);
+    --line: var(--calendar-rule);
+    --band: var(--calendar-0);
+    --accent: var(--on-hero);
   }
 }
 
-/* ADR-0041: the Markdown body of a project detail page. Links inside running
-   text are underlined, so they do not rely on color alone. */
+/* ADR-0046: the Markdown body of a project detail page, one element per
+   section. Links inside running text are underlined, so they do not rely on
+   color alone. */
 @layer components {
-  .project-body {
-    @apply text-copy;
+  .project-body > * {
+    @apply max-w-3xl;
   }
 
   .project-body > * + * {
     @apply mt-5;
   }
 
-  .project-body h2 {
-    @apply mt-14 text-3xl tracking-tight sm:text-4xl;
-  }
-
-  .project-body h2 + * {
-    @apply mt-4;
-  }
-
-  .project-body > :first-child {
-    @apply mt-0;
-  }
-
   .project-body ul {
-    @apply list-disc pl-6;
+    @apply grid list-disc gap-y-2 pl-6;
   }
 
-  .project-body ol {
-    @apply list-decimal pl-6;
-  }
-
-  .project-body li + li {
-    @apply mt-2;
-  }
-
-  .project-body strong {
-    @apply font-semibold;
+  .project-body h3 {
+    @apply text-2xl tracking-tight;
   }
 
   .project-body a {
@@ -337,7 +330,74 @@
   }
 
   .project-body code {
-    @apply rounded-sm bg-band px-1 text-base;
+    @apply rounded-sm bg-band px-1 wrap-anywhere;
+    font-size: 0.9em;
+  }
+
+  /* The problem: its first paragraph leads. */
+  .project-lead > p:first-child {
+    @apply max-w-5xl text-project-lead;
+  }
+
+  /* What it does: two columns under a rule, like the projects of the home. */
+  .project-columns > ul,
+  .project-rows > ul {
+    @apply max-w-none list-none pl-0;
+  }
+
+  .project-columns > ul {
+    @apply grid gap-x-column gap-y-11 wide:grid-cols-2;
+  }
+
+  .project-columns > * + ul,
+  .project-columns > ul + * {
+    @apply mt-9;
+  }
+
+  .project-columns li {
+    @apply border-t-6 border-accent pt-4.5;
+  }
+
+  .project-columns h3 {
+    @apply mb-2;
+  }
+
+  /* How it was built, and the status: the heading beside the text. */
+  .project-split {
+    @apply grid content-start gap-x-column gap-y-7 wide:grid-cols-[4fr_7fr] wide:grid-rows-[auto_1fr];
+  }
+
+  .project-split > .project-body {
+    @apply wide:row-span-2;
+  }
+
+  .project-split > aside {
+    @apply wide:col-start-1 wide:self-start;
+  }
+
+  /* Decisions: rows on the dark band. */
+  .project-rows > p {
+    @apply text-chrome-mute;
+  }
+
+  .project-rows > ul {
+    @apply mt-11 gap-y-0 border-b border-line;
+  }
+
+  .project-rows li {
+    @apply grid gap-x-column gap-y-3 border-t border-line py-7.5 wide:grid-cols-[5fr_6fr];
+  }
+
+  .project-rows h3 {
+    @apply text-project;
+  }
+
+  .project-rows li p {
+    @apply text-chrome-mute;
+  }
+
+  .project-rows li a {
+    @apply inline-flex min-h-11 items-center text-on-hero;
   }
 }
 

@@ -200,36 +200,6 @@ describe("projects section", () => {
     expect(links(html)).toHaveLength(1);
   });
 
-  // ADR-0039: a screenshot is shown when the owner provides one, with the
-  // project title as alt text; otherwise the project is text only.
-  it("shows the screenshot of a project that has one", async () => {
-    const image = {
-      src: "/src/assets/personal/projects/portfolio.png",
-      width: 1600,
-      height: 1000,
-      format: "png",
-    };
-    const withImage = project({ title: "With image" });
-    const withoutImage = project({
-      title: "Without image",
-      repository: "JSisques/agent-radar",
-      github: github({ url: "https://github.com/JSisques/agent-radar" }),
-    });
-    const html = await render({
-      locale: "es",
-      projects: [withImage, withoutImage],
-      images: { "JSisques/portfolio": image },
-    });
-    const images = html.match(/<img\b[^>]*>/g) ?? [];
-    expect(images).toHaveLength(1);
-    expect(images[0]).toContain('alt="With image"');
-  });
-
-  it("shows no image when no project has a screenshot", async () => {
-    const html = await render({ locale: "es", projects: [project()] });
-    expect(html).not.toMatch(/<img\b/);
-  });
-
   // ADR-0044: a project backed by several repositories is the lead item.
   describe("grouped project", () => {
     const names = ["ddd-kit", "nestjs-kit", "react-kit"];

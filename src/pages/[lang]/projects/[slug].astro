@@ -1,6 +1,8 @@
 ---
-import { getCollection, render } from "astro:content";
+import { getCollection } from "astro:content";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
+import { homeSections } from "../../../layouts/home-sections.js";
+import { hasActivity } from "../../../activity/load.js";
 import ProjectDetail from "../../../components/ProjectDetail.astro";
 import { locales } from "../../../i18n/locales.js";
 import { siteEntries } from "../../../content/schemas.js";
@@ -28,11 +30,12 @@ export async function getStaticPaths() {
       github,
       locale,
     );
-    return projects.map((project) => ({
+    return projects.map((project, index) => ({
       params: { lang: locale, slug: project.slug },
       props: {
         locale,
         project,
+        next: projects[(index + 1) % projects.length]!,
         entry: projectEntry(
           localized,
           project.repository ?? project.slug,
@@ -44,16 +47,25 @@ export async function getStaticPaths() {
   });
 }
 
-const { locale, project, entry, image } = Astro.props;
-const { Content } = await render(entry);
+const { locale, project, next, entry, image } = Astro.props;
+// The home omits the build section without activity (ADR-0043).
+const sections = homeSections(locale).filter(
+  ({ id }) => id !== "build" || hasActivity(),
+);
 ---
 
 <BaseLayout
   title={`${project.title} · Javier Plaza Sisqués`}
   description={project.summary}
   locale={locale}
+  sections={sections}
+  sectionsPage={`/${locale}/`}
 >
-  <ProjectDetail locale={locale} project={project} image={image}>
-    <Content />
-  </ProjectDetail>
+  <ProjectDetail
+    locale={locale}
+    project={project}
+    body={entry.rendered?.html ?? ""}
+    next={next}
+    image={image}
+  />
 </BaseLayout>

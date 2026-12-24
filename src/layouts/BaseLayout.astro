@@ -4,26 +4,30 @@ import bodyFontUrl from "@fontsource-variable/source-serif-4/files/source-serif-
 import { locales, type Locale } from "../i18n/locales.js";
 import { alternateLinks, localizePath } from "../i18n/paths.js";
 import { t } from "../i18n/ui.js";
+import type { Section } from "./home-sections.js";
 import ThemeScript from "../components/ThemeScript.astro";
 import ThemeToggle from "../components/ThemeToggle.astro";
 import Reveal from "../components/Reveal.astro";
 import WebAnalytics from "../components/WebAnalytics.astro";
 
 // antislop R-24: the page declares the sections it renders, so the header
-// never links to a missing section.
-interface Section {
-  id: string;
-  label: string;
-}
-
+// never links to a missing section. `sectionsPage` is the page that holds
+// them when it is not the current one.
 interface Props {
   title: string;
   description: string;
   locale: Locale;
   sections?: Section[];
+  sectionsPage?: string;
 }
 
-const { title, description, locale, sections = [] } = Astro.props;
+const {
+  title,
+  description,
+  locale,
+  sections = [],
+  sectionsPage = "",
+} = Astro.props;
 
 // Canonical and hreflang links need a site URL; skip them when there is none.
 const site = Astro.site;
@@ -117,7 +121,7 @@ const alternates = site ? alternateLinks(pathname, site.href) : [];
                 {sections.map((section) => (
                   <li>
                     <a
-                      href={`#${section.id}`}
+                      href={`${sectionsPage}#${section.id}`}
                       class="flex min-h-11 items-center font-medium no-underline hover:underline max-nav:min-h-15 max-nav:border-b max-nav:border-on-hero/20 max-nav:text-menu max-nav:font-bold"
                     >
                       {section.label}

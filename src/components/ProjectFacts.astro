@@ -5,16 +5,18 @@ import type { ProjectFacts } from "../projects/types.js";
 
 // ADR-0002, ADR-0005: the GitHub facts and links of a project, shared by the
 // home and the detail page (ADR-0041). The home is `brief`: language and
-// update date only. Every link names its project or repository for screen
+// update date only. `links` adds the links of a repository in a list; the
+// detail page shows those of its own project as actions. Every link names its project or repository for screen
 // readers. A grouped project has no stars or links of its own (ADR-0044).
 interface Props {
   locale: Locale;
   name: string;
   github: ProjectFacts;
   brief?: boolean;
+  links?: boolean;
 }
 
-const { locale, name, github, brief = false } = Astro.props;
+const { locale, name, github, brief = false, links = false } = Astro.props;
 
 const formatUpdated = (iso: string) =>
   new Intl.DateTimeFormat(locale, {
@@ -34,7 +36,7 @@ const { language, stars = 0, updatedAt, url, homepage } = github;
   }
 </p>
 {
-  !brief && url && (
+  links && url && (
     <p class="flex flex-wrap gap-x-6 text-meta">
       <a href={url} class="inline-flex min-h-11 items-center">
         <span class="sr-only">{name}: </span>
