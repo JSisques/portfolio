@@ -64,6 +64,13 @@
       "tradeoff": "La versión que se implementa: marino, textos más cortos y con un hilo común, y los dos botones de la portada en la misma fila.",
       "width": 1440,
       "height": 900
+    },
+    {
+      "file": "10-kits.html",
+      "title": "Home con los kits como proyecto",
+      "tradeoff": "Los tres kits forman un único proyecto destacado a todo el ancho; los otros tres siguen en columnas. La sección crece.",
+      "width": 1440,
+      "height": 900
     }
   ],
   "feature": "odd/tasks/redesign-v3.md"

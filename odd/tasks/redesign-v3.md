@@ -20,12 +20,14 @@ Branch: `feat/redesign-v3`. Design reference: `design/home-redesign/09-marino.ht
 - S13. Build calendar (issue #37): GitHub-style grid of the last year, months on top, a less/more legend. Choosing a day shows its date, total, and a list of "Repos públicos y número de commits". Data comes from GitHub at build time (ADR-0005), public repositories only, never private names. Arrow keys move between days. Without JavaScript the grid is still readable. Position: after projects, before experience.
 - S14. Articles are postponed: "O bueno no mejor descartamos lo de los articulos de momento". No articles section, link, or page. Issue #38 stays open.
 - S15. No horizontal overflow at 320 px; axe passes in both themes; reduced motion is respected; the CSP is unchanged or updated through `src/security/headers.ts`.
+- S16. Projects: "mete todos los kits que tenemos de ddd-kit react-kit y nestjs-kit como un solo proyecto". One featured project, "Kits de TypeScript" ("TypeScript kits"), covers `JSisques/ddd-kit`, `JSisques/nestjs-kit` and `JSisques/react-kit`. On the home it is the lead item, full width, above the three existing columns, laid out and worded as in `design/home-redesign/10-kits.html`. It has its own detail page at `/<locale>/projects/typescript-kits/`. The other featured projects stay: jsisques.net, opencode-agent-radar, homelab. The CV does not change.
 
 ## Tasks
 
 - T1 (S1-S4, S10, S12): superseding ADR-0042, DESIGN.md, `docs/vision.md` where it contradicts, tokens, fonts, header, footer, brand icon color. Route: worker. Commit: f016293.
 - T2 (S5-S9, S11, S14, S15): home sections, contents in both languages. Route: worker. Commit: a9ac055.
 - T3 (S13, S15): ADR-0043, GitHub activity data and calendar section. Route: worker, after T2. Commit: be8ba00.
+- T4 (S16, S15): projects backed by several repositories, kits content in both languages, lead layout, ADR-0044. Route: worker. Commit: pending.
 
 ## Log
 
@@ -41,3 +43,5 @@ Branch: `feat/redesign-v3`. Design reference: `design/home-redesign/09-marino.ht
 - L10 (2026-12-24): T1 and T2 checked by the parent against the reference at 1440 and 390 px, both themes. Unit 274, e2e 119, check, lint, format, build and Lighthouse pass. Follow-up inside T3: the home columns showed all repository and decision links; the approved design shows one decision link, so S7 is clarified. CV text identical; its accent color becomes the navy.
 - L11 (2026-12-24): slices for review: docs and design, T1, T2, T3, one commit each.
 - L12 (2026-12-24): T3 checked by the parent. Unit 310, e2e 126, check, lint, format, Lighthouse and both build targets pass. Real build: 4,898 commits, 70 repositories; all 70 URLs answer 200 without signing in and none matches a private repository by full name. Unverified until the pull request runs: whether the Actions GITHUB_TOKEN can read a user's contributions (a failure stops the build, ADR-0043).
+- L13 (2026-12-24, user): "Y tambien tenemos que elegir los proyectos, mete todos los kits que tenemos de ddd-kit react-kit y nestjs-kit como un solo proyecto".
+- L14 (2026-12-24, user, form 7): other projects "opencode-agent-radar, homelab, jsisques.net (esta web)"; name "Kits de TypeScript"; "Sí, impleméntalo con lo que he elegido aquí" for `10-kits.html`.
