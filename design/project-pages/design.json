@@ -1,0 +1,28 @@
+{
+  "title": "Páginas de proyecto",
+  "brief": "Rediseño de /<locale>/projects/<slug>/ (issue #42) dentro de la dirección Marino: fácil de recorrer, con uno o varios repositorios, con y sin captura.",
+  "feature": "odd/tasks/project-pages-redesign.md",
+  "artboards": [
+    {
+      "file": "01-bandas.html",
+      "title": "Bandas",
+      "tradeoff": "La más cercana a la home: cada sección tiene su propia forma y el problema abre en grande. No toca los textos. Es la página más larga.",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "02-indice.html",
+      "title": "Índice lateral",
+      "tradeoff": "La más rápida de recorrer: índice fijo a la izquierda y datos y enlaces a la derecha. Parece más una documentación que un portfolio.",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "03-decisiones.html",
+      "title": "Decisiones primero",
+      "tradeoff": "Lo primero que se lee son tus decisiones; el resto queda resumido en tres columnas que se despliegan. La más corta, pero esconde parte del texto.",
+      "width": 1440,
+      "height": 900
+    }
+  ]
+}
