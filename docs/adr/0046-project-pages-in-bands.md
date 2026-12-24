@@ -17,7 +17,7 @@ Amends the layout of ADR-0041. Its URLs, content files, and template stay.
 - The page ends with a link to the next project.
 - The header links to the home sections on every page.
 - The build splits the HTML rendered from the Markdown body into the five sections (`src/projects/sections.ts`). The bold start of a list item becomes its heading, and the link that closes a decision reads "Read the decision" instead of an ADR number (ADR-0042).
-- This website shows a real screenshot of its home page, also in its column of the home. The other projects have none until the owner provides one.
+- Screenshots are on the detail pages only: on the home, one column with a screenshot left a gap in the others. This website has a real screenshot of its home page; the other projects have none until the owner provides one.
 
 ## Consequences
 

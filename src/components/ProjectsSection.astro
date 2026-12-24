@@ -1,6 +1,4 @@
 ---
-import type { ImageMetadata } from "astro";
-import { Image } from "astro:assets";
 import type { Locale } from "../i18n/locales.js";
 import { t } from "../i18n/ui.js";
 import type { Project } from "../projects/types.js";
@@ -11,16 +9,15 @@ import { repositoryName } from "../projects/names.js";
 // width, with a link to each (ADR-0044). The rest are three columns with a
 // color rule on top, each with the
 // home story, one line of GitHub facts and one decision link (the first note)
-// at the bottom. A column shows its screenshot when the owner provides one
-// (keyed by repository). ADR-0041: the title opens the project's detail page,
-// which keeps every fact and link.
+// at the bottom. Screenshots are on the detail pages only (ADR-0046).
+// ADR-0041: the title opens the project's detail page, which keeps every fact
+// and link.
 interface Props {
   locale: Locale;
   projects: Project[];
-  images?: Record<string, ImageMetadata>;
 }
 
-const { locale, projects, images = {} } = Astro.props;
+const { locale, projects } = Astro.props;
 const columns = projects.filter((project) => !project.repositories);
 ---
 
@@ -90,15 +87,6 @@ const columns = projects.filter((project) => !project.repositories);
             data-reveal
             class="group flex min-w-0 flex-col items-start border-t-6 border-accent pt-5.5"
           >
-            {images[project.repository as string] && (
-              <Image
-                src={images[project.repository as string] as ImageMetadata}
-                alt={project.title}
-                widths={[640, 960, 1280]}
-                sizes="(min-width: 900px) 33vw, 100vw"
-                class="mb-5 aspect-video w-full rounded-md object-cover object-top"
-              />
-            )}
             <h3 class="mb-3.5 text-project wrap-anywhere motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:translate-x-2">
               <a href={`/${locale}/projects/${project.slug}/`}>
                 {project.title}

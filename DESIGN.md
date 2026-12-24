@@ -99,5 +99,5 @@ Mobile is designed from the start, not adapted at the end:
 ## Imagery
 
 - The hero shows the owner's real portrait, his GitHub profile photo (`src/assets/personal/portrait.jpg`), framed as it is. GitHub serves it at 460 px at most, so it is never shown larger. No generated avatars.
-- Projects may show a large screenshot provided by the owner; without one, the project is text only.
+- A project page may show a large screenshot; without one, it is text only. The home shows none (ADR-0046).
 - No generic illustrations, stock images, or decorative icons. Functional brand icons that identify a destination (GitHub, LinkedIn) are allowed.

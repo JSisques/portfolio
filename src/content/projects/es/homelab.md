@@ -39,7 +39,7 @@ Un cambio llega al servidor así: pull request con squash merge a `main`, releas
 
 Cada pull request pasa por gitleaks, actionlint, shellcheck, ansible-lint, `tofu validate` y `tofu test`, la validación de la configuración de monitorización, pruebas end-to-end de los servicios de red e IA, y ruff y pytest para el código Python.
 
-[REAL DATA]: qué agentes o harness usaste para construirlo y cómo.
+Lo construí con agentes de IA: uso gentle-shell como harness y sigo ODD (Organic Driven Development) como forma de trabajo.
 
 ## Decisiones
 

@@ -34,7 +34,7 @@ Cada regla está especificada antes de implementarse y fijada con tests unitario
 
 Se publica en npm automáticamente: release-please crea la versión y el flujo de publicación la sube con trusted publishing (OIDC) y procedencia, sin tokens guardados.
 
-[REAL DATA]: qué agentes o harness usaste para construirlo y cómo.
+Lo construí con agentes de IA: uso gentle-shell como harness y sigo ODD (Organic Driven Development) como forma de trabajo.
 
 ## Decisiones
 
