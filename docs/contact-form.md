@@ -56,11 +56,11 @@ pnpm exec wrangler secret put MAIL_FROM
 pnpm exec wrangler secret put TURNSTILE_SECRET_KEY
 ```
 
-| Secret                 | Value                                                                              |
-| ---------------------- | ---------------------------------------------------------------------------------- |
-| `CONTACT_RECIPIENT`    | The verified destination address from step 1.                                      |
-| `MAIL_FROM`            | A sender on `jsisques.net`, for example `contact@jsisques.net`. No mailbox needed. |
-| `TURNSTILE_SECRET_KEY` | The Turnstile secret key from step 2.                                              |
+| Secret                 | Value                                                         |
+| ---------------------- | ------------------------------------------------------------- |
+| `CONTACT_RECIPIENT`    | The verified destination address from step 1.                 |
+| `MAIL_FROM`            | A sender on `jsisques.net`, for example `hello@jsisques.net`. |
+| `TURNSTILE_SECRET_KEY` | The Turnstile secret key from step 2.                         |
 
 Secrets survive later `wrangler deploy` runs.
 
@@ -76,7 +76,7 @@ Or **Settings > Environments > production > Environment variables > Add variable
 
 ## Test real delivery before a release
 
-> **Pending:** real delivery has not been tested yet. The procedure below was validated only in simulation (no remote binding, example values). Run it once with the real destination address before the first release that contains the form (tracked in `odd/tasks/release-0-1-0.md`, T11).
+> **Tested on 2026-12-24:** a local run with the steps below delivered a real email, which landed in spam (#52). After the release of v0.1.0, a message sent from the production form also arrived.
 
 Previews never send email, and production only gets the form with a release. To check that Email Routing, the destination address, and `MAIL_FROM` work, run the Worker locally with a remote `send_email` binding: the code runs on your machine and sends one real email through your Cloudflare account ([docs](https://developers.cloudflare.com/email-service/observability/local-development/sending/)).
 
@@ -92,7 +92,7 @@ Previews never send email, and production only gets the form with a release. To 
    ```ini
    MAIL_ADAPTER=cloudflare
    CONTACT_RECIPIENT=<your verified destination address>
-   MAIL_FROM=contact@jsisques.net
+   MAIL_FROM=hello@jsisques.net
    TURNSTILE_SECRET_KEY=1x0000000000000000000000000000000AA
    ```
 
