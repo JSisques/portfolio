@@ -39,17 +39,21 @@ describe("contact section", () => {
       );
     });
 
-    // ADR-0039: the direct links are icon links; the accessible name carries
-    // the destination and the icon is hidden from assistive technology.
-    it(`renders the direct contact links as named icon links (${locale})`, async () => {
+    // S9: the email is a text link; GitHub and LinkedIn are named icon links.
+    it(`shows the email address as a link (${locale})`, async () => {
+      const html = await render(locale);
+      expect(html).toMatch(
+        /<a\b[^>]*href="mailto:hello@jsisques\.net"[^>]*>\s*hello@jsisques\.net\s*<\/a>/,
+      );
+    });
+
+    it(`renders GitHub and LinkedIn as named icon links (${locale})`, async () => {
       const html = await render(locale);
       const anchors = html.match(/<a\b[^>]*>[\s\S]*?<\/a>/g) ?? [];
-      const expected = [
-        ["mailto:hello@jsisques.net", t(locale, "contactEmailLink")],
-        ["https://www.linkedin.com/in/jsisques", "LinkedIn"],
+      for (const [href, name] of [
         ["https://github.com/JSisques", "GitHub"],
-      ] as const;
-      for (const [href, name] of expected) {
+        ["https://www.linkedin.com/in/jsisques", "LinkedIn"],
+      ] as const) {
         const link = anchors.find((a) => a.includes(`href="${href}"`));
         expect(link).toBeDefined();
         expect(link).toContain(`aria-label="${name}"`);
@@ -83,7 +87,7 @@ describe("contact section", () => {
     it(`renders the Turnstile widget with the site key (${locale})`, async () => {
       const html = await render(locale);
       expect(html).toMatch(
-        /<div\b[^>]*class="cf-turnstile"[^>]*data-sitekey="/,
+        /<div\b[^>]*class="cf-turnstile[ "][^>]*data-sitekey="/,
       );
     });
 

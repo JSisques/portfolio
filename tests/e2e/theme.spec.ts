@@ -63,18 +63,22 @@ test("initial theme is dark when the system declares no preference", async ({
   await expectTheme(page, "dark");
 });
 
-test.describe("theme toggle", () => {
+test.describe("theme button", () => {
   test.use({ colorScheme: "dark" });
+
+  const toLight = "Cambiar a tema claro";
+  const toDark = "Cambiar a tema oscuro";
 
   test("switches from dark to light and stores the choice", async ({
     page,
   }) => {
     await page.goto("/es/");
-    const toggle = page.getByRole("button", { name: "Tema oscuro" });
-    await expect(toggle).toHaveAttribute("aria-pressed", "true");
-    await toggle.click();
+    await page.getByRole("button", { name: toLight }).click();
     await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
-    await expect(toggle).toHaveAttribute("aria-pressed", "false");
+    await expect(page.getByRole("button", { name: toDark })).toHaveAttribute(
+      "title",
+      toDark,
+    );
     expect(await page.evaluate(() => localStorage.getItem("theme"))).toBe(
       "light",
     );
@@ -82,59 +86,36 @@ test.describe("theme toggle", () => {
 
   test("stored choice survives a reload over system dark", async ({ page }) => {
     await page.goto("/es/");
-    await page.getByRole("button", { name: "Tema oscuro" }).click();
+    await page.getByRole("button", { name: toLight }).click();
     await page.reload();
     await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+    await expect(page.getByRole("button", { name: toDark })).toBeVisible();
   });
 
   test("toggles with the keyboard", async ({ page }) => {
     await page.goto("/es/");
-    const toggle = page.getByRole("button", { name: "Tema oscuro" });
-    await toggle.focus();
+    await page.getByRole("button", { name: toLight }).focus();
     await page.keyboard.press("Space");
     await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
-    await expect(toggle).toHaveAttribute("aria-pressed", "false");
   });
 
-  // The pressed state must be visible, not only announced: a switch track
-  // filled with the accent when the dark theme is on, empty when it is off.
-  test("shows its on and off state visually", async ({ page }) => {
+  // S3: an icon button, the moon in the light theme and the sun in the dark.
+  test("shows only the icon of the theme it switches to", async ({ page }) => {
     await page.goto("/es/");
-    const toggle = page.getByRole("button", { name: "Tema oscuro" });
-    const track = toggle.locator("[data-switch-track]");
-    await expect(track).toBeVisible();
-    const accent = () =>
-      page.evaluate(() => {
-        const probe = document.createElement("div");
-        probe.style.backgroundColor = "var(--accent)";
-        document.body.appendChild(probe);
-        const color = getComputedStyle(probe).backgroundColor;
-        probe.remove();
-        return color;
-      });
-    const trackColor = () =>
-      track.evaluate((el) => getComputedStyle(el).backgroundColor);
-    await expect.poll(trackColor).toBe(await accent());
-    await toggle.click();
-    await expect(toggle).toHaveAttribute("aria-pressed", "false");
-    await expect.poll(trackColor).not.toBe(await accent());
-  });
-
-  // The toggle is only a switch: no visible text, but the accessible name
-  // stays, and the label shows as a tooltip on hover.
-  test("is a bare switch with an accessible name", async ({ page }) => {
-    await page.goto("/es/");
-    const toggle = page.getByRole("button", { name: "Tema oscuro" });
-    await expect(toggle).toBeVisible();
-    expect((await toggle.innerText()).trim()).toBe("");
-    await expect(toggle).toHaveAttribute("title", "Tema oscuro");
+    const sun = page.locator('[data-theme-icon="sun"]');
+    const moon = page.locator('[data-theme-icon="moon"]');
+    await expect(sun).toBeVisible();
+    await expect(moon).toBeHidden();
+    await page.getByRole("button", { name: toLight }).click();
+    await expect(moon).toBeVisible();
+    await expect(sun).toBeHidden();
   });
 
   test("is labeled in the page language", async ({ page }) => {
     await page.goto("/en/");
     await expect(
-      page.getByRole("button", { name: "Dark theme" }),
-    ).toHaveAttribute("aria-pressed", "true");
+      page.getByRole("button", { name: "Switch to light theme" }),
+    ).toBeVisible();
   });
 });
 
@@ -186,27 +167,12 @@ test.describe("hover states", () => {
     expect(decoration).toBe("underline");
   });
 
-  test("hovering the theme toggle turns its background surface-colored", async ({
-    page,
-  }) => {
+  test("hovering the theme button changes its color", async ({ page }) => {
     await page.goto("/es/");
-    const toggle = page.getByRole("button", { name: "Tema oscuro" });
+    const toggle = page.getByRole("button", { name: "Cambiar a tema claro" });
+    const color = () => toggle.evaluate((el) => getComputedStyle(el).color);
+    const before = await color();
     await toggle.hover();
-    // Probe: read --surface in the same format the browser computes for a
-    // background-color, so the comparison is format-stable.
-    const isSurface = () =>
-      page.evaluate(() => {
-        const button = document.querySelector<HTMLElement>(
-          "[data-theme-toggle]",
-        );
-        if (!button) return false;
-        const probe = document.createElement("div");
-        probe.style.backgroundColor = "var(--surface)";
-        document.body.appendChild(probe);
-        const surface = getComputedStyle(probe).backgroundColor;
-        probe.remove();
-        return getComputedStyle(button).backgroundColor === surface;
-      });
-    await expect.poll(isSurface).toBe(true);
+    await expect.poll(color).not.toBe(before);
   });
 });

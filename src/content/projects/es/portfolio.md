@@ -5,13 +5,13 @@ visibility: both
 repository: "JSisques/portfolio"
 title: "jsisques.net"
 summary: "Esta web: portfolio en español e inglés, con el CV en PDF generado a partir del mismo contenido."
-story: "La construyo con Astro, TypeScript estricto y Tailwind CSS sobre Cloudflare, con TDD. Agentes de IA escriben el código siguiendo un flujo documentado, y cada decisión queda registrada como ADR en el repositorio."
+story: "Esta web. La escriben agentes de IA con mis reglas, y cada decisión queda explicada en el repositorio."
 notes:
-  - label: "Por qué Astro: ADR-0004"
+  - label: "Por qué elegí Astro"
     href: "https://github.com/JSisques/portfolio/blob/main/docs/adr/0004-astro-as-web-framework.md"
-  - label: "El CV sale del contenido: ADR-0029"
+  - label: "Por qué el CV sale del contenido"
     href: "https://github.com/JSisques/portfolio/blob/main/docs/adr/0029-cv-generated-from-site-content.md"
-  - label: "Reglas para agentes: ADR-0030"
+  - label: "Cómo trabajan los agentes"
     href: "https://github.com/JSisques/portfolio/blob/main/docs/adr/0030-agent-instructions-and-workflow-docs.md"
 ---
 

@@ -1,5 +1,4 @@
 ---
-import type { ImageMetadata } from "astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import {
   defaultLocale,
@@ -10,21 +9,37 @@ import {
 import { t } from "../../i18n/ui.js";
 import { getCollection } from "astro:content";
 import { siteEntries } from "../../content/schemas.js";
+import { loadActivity } from "../../activity/load.js";
+import type { Activity } from "../../activity/types.js";
+import BuildSection from "../../components/BuildSection.astro";
 import AboutSection from "../../components/AboutSection.astro";
 import ExperienceSection from "../../components/ExperienceSection.astro";
 import ProjectsSection from "../../components/ProjectsSection.astro";
 import ContactSection from "../../components/ContactSection.astro";
 import Hero from "../../components/Hero.astro";
-import { featuredRepositories } from "../../projects/featured.js";
+import {
+  featuredProjects,
+  featuredRepositories,
+} from "../../projects/featured.js";
 import { loadRepositoryData } from "../../projects/load.js";
 import { buildProjects } from "../../projects/build.js";
 import { projectImages } from "../../projects/images.js";
 
-export function getStaticPaths() {
+// ADR-0043: the activity is read once for both languages.
+export async function getStaticPaths() {
+  const activity = await loadActivity();
   return locales.map((locale) => ({
     params: { lang: locale },
+    props: { activity },
   }));
 }
+
+// `null` (no token) omits the build section and its link.
+interface Props {
+  activity?: Activity | null;
+}
+
+const { activity } = Astro.props;
 
 // The locale comes from the route param, validated; the fallback covers
 // contexts (e.g. the Astro container) where the param is not set.
@@ -38,21 +53,13 @@ const experience = siteEntries(await getCollection("experience"), locale).map(
 // ADR-0005, ADR-0036: GitHub data is read at build time; any failure throws
 // and fails the build.
 const projects = buildProjects(
-  featuredRepositories,
+  featuredProjects,
   siteEntries(await getCollection("projects"), locale).map(
     (entry) => entry.data,
   ),
   await loadRepositoryData(featuredRepositories),
   locale,
 );
-
-// ADR-0038: the hero portrait is personal content (ADR-0027). The first
-// matching file is used; without one the hero shows a labeled slot.
-const portraits = import.meta.glob<{ default: ImageMetadata }>(
-  "../../assets/personal/portrait.{jpg,jpeg,png,webp,avif}",
-  { eager: true },
-);
-const portrait = Object.values(portraits)[0]?.default;
 
 const images = projectImages(featuredRepositories);
 
@@ -61,16 +68,17 @@ const images = projectImages(featuredRepositories);
 const sections = [
   { id: "about", label: t(locale, "aboutHeading"), shown: about !== undefined },
   {
-    id: "experience",
-    label: t(locale, "experienceHeading"),
-    shown: experience.length > 0,
-  },
-  {
     id: "projects",
     label: t(locale, "projectsHeading"),
     shown: projects.length > 0,
   },
-  { id: "contact", label: t(locale, "contactHeading"), shown: true },
+  { id: "build", label: t(locale, "navBuild"), shown: Boolean(activity) },
+  {
+    id: "experience",
+    label: t(locale, "experienceHeading"),
+    shown: experience.length > 0,
+  },
+  { id: "contact", label: t(locale, "navContact"), shown: true },
 ]
   .filter((section) => section.shown)
   .map(({ id, label }) => ({ id, label }));
@@ -82,11 +90,10 @@ const sections = [
   locale={locale}
   sections={sections}
 >
-  <div class="page-gutter pt-6 pb-24 lg:pb-36">
-    <Hero locale={locale} headline={about?.headline} photo={portrait} />
-  </div>
+  <Hero locale={locale} headline={about?.headline} />
   {about && <AboutSection locale={locale} about={about} />}
-  <ExperienceSection locale={locale} entries={experience} />
   <ProjectsSection locale={locale} projects={projects} images={images} />
+  {activity && <BuildSection locale={locale} activity={activity} />}
+  <ExperienceSection locale={locale} entries={experience} />
   <ContactSection locale={locale} />
 </BaseLayout>

@@ -1,6 +1,6 @@
 import { test, expect } from "./test-base.js";
 import fixture from "./fixtures/github.json" with { type: "json" };
-import { featuredRepositories as FEATURED } from "../../src/projects/featured.js";
+import { featuredProjects } from "../../src/projects/featured.js";
 
 // ADR-0041: every featured project has a detail page per locale, opened from
 // its title on the home page. The build reads `fixtures/github.json`, so no
@@ -11,8 +11,14 @@ const OTHER = { es: "en", en: "es" } as const;
 
 for (const locale of LOCALES) {
   test.describe(`${locale} project pages`, () => {
-    for (const repository of FEATURED) {
-      const slug = repository.split("/")[1] as string;
+    for (const featured of featuredProjects) {
+      const repositories = (
+        typeof featured === "string" ? [featured] : featured.repositories
+      ) as (keyof typeof fixture)[];
+      const slug =
+        typeof featured === "string"
+          ? (featured.split("/")[1] as string)
+          : featured.slug;
       const path = `/${locale}/projects/${slug}/`;
 
       test(`opens ${slug} from the home page`, async ({ page }) => {
@@ -29,9 +35,12 @@ for (const locale of LOCALES) {
           page.getByRole("heading", { level: 1, name }),
         ).toBeVisible();
         await expect(page).toHaveTitle(new RegExp(name));
-        await expect(
-          page.locator(`main header a[href="${fixture[repository].url}"]`),
-        ).toBeVisible();
+        for (const repository of repositories) {
+          const { url } = fixture[repository] as { url: string };
+          await expect(
+            page.locator(`main header a[href="${url}"]`),
+          ).toBeVisible();
+        }
         // docs/project-page-template.md: five body sections.
         await expect(
           page.locator(".project-body").getByRole("heading", { level: 2 }),

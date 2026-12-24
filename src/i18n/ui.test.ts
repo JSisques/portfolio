@@ -18,9 +18,9 @@ describe("ui strings", () => {
     }
   });
 
-  it("labels the language switcher in the target language", () => {
-    expect(t("es", "languageSwitcher")).toBe("English");
-    expect(t("en", "languageSwitcher")).toBe("Español");
+  it("names each language in that language", () => {
+    expect(t("es", "languageName")).toBe("Español");
+    expect(t("en", "languageName")).toBe("English");
   });
 
   it("uses Spanish as the default locale", () => {

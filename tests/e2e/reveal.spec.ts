@@ -14,7 +14,7 @@ test.describe("with motion allowed", () => {
   }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/es/");
-    const row = page.locator("section#projects li").first();
+    const row = page.locator("section#projects > article");
     await expect(row).toHaveAttribute("data-reveal-pending", "");
     await row.scrollIntoViewIfNeeded();
     await expect(row).not.toHaveAttribute("data-reveal-pending", "");

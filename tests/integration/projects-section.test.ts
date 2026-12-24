@@ -9,7 +9,7 @@ import {
 // notes motif next to each entry.
 
 import ProjectsSection from "../../src/components/ProjectsSection.astro";
-import type { Project } from "../../src/projects/types.js";
+import type { Project, RepositoryData } from "../../src/projects/types.js";
 import { locales } from "../../src/i18n/locales.js";
 import { t } from "../../src/i18n/ui.js";
 import type { MarginNote } from "../../src/content/schemas.js";
@@ -26,7 +26,7 @@ async function render(props: Record<string, unknown>) {
   return renderToString(ProjectsSection, { props });
 }
 
-function github(overrides: Partial<Project["github"]> = {}): Project["github"] {
+function github(overrides: Partial<RepositoryData> = {}): RepositoryData {
   return {
     fullName: "JSisques/portfolio",
     language: "TypeScript",
@@ -67,12 +67,8 @@ describe("projects section", () => {
           `<h2\\b[^>]*id="projects-heading"[^>]*>${t(locale, "projectsHeading")}</h2>`,
         ),
       );
-      expect(html).toContain(t(locale, "projectStoryHeading"));
-      expect(html).toContain(t(locale, "projectLanguage"));
-      expect(html).toContain(t(locale, "projectStars"));
+      expect(html).toContain(t(locale, "projectsLead"));
       expect(html).toContain(t(locale, "projectUpdated"));
-      expect(html).toContain(t(locale, "projectRepositoryLink"));
-      expect(html).toContain(t(locale, "projectHomepageLink"));
     },
   );
 
@@ -96,16 +92,14 @@ describe("projects section", () => {
     const html = await render({ locale: "es", projects: [project] });
     for (const text of [
       project.title,
-      project.summary,
       project.story,
       project.github.language,
       `<time datetime="${project.github.updatedAt}">`,
-      `href="${project.github.url}"`,
-      `href="${project.github.homepage}"`,
     ]) {
       expect(html).toContain(text);
     }
-    expect(html).toContain(`<dd>${project.github.stars}</dd>`);
+    // S7: the home shows the story; the summary is for the CV and the page.
+    expect(html).not.toContain(project.summary);
   });
 
   it.each(locales)(
@@ -113,7 +107,9 @@ describe("projects section", () => {
     async (locale) => {
       const updatedAt = "2026-11-01T10:00:00Z";
       const expected = new Intl.DateTimeFormat(locale, {
-        dateStyle: "long",
+        day: "numeric",
+        month: "short",
+        year: "numeric",
         timeZone: "UTC",
       }).format(new Date(updatedAt));
       const html = await render({
@@ -126,55 +122,25 @@ describe("projects section", () => {
     },
   );
 
-  it.each(locales)(
-    "omits the language row when GitHub detects none in %s",
-    async (locale) => {
-      const html = await render({
-        locale,
-        projects: [project({ github: github({ language: null }) })],
-      });
-      expect(html).not.toContain(t(locale, "projectLanguage"));
-    },
-  );
-
-  it.each(locales)(
-    "omits the stars when the repository has none in %s",
-    async (locale) => {
-      const html = await render({
-        locale,
-        projects: [project({ github: github({ stars: 0 }) })],
-      });
-      expect(html).not.toContain(t(locale, "projectStars"));
-      expect(html).not.toContain("<dd>0</dd>");
-    },
-  );
-
-  it("links the repository always and the homepage only when GitHub has one", async () => {
-    const withHomepage = project();
-    const htmlWith = await render({ locale: "es", projects: [withHomepage] });
-    const homeLink = links(htmlWith).find((anchor) =>
-      anchor.includes(`href="${withHomepage.github.homepage}"`),
-    );
-    expect(homeLink).toBeDefined();
-    expect(homeLink).toContain(t("es", "projectHomepageLink"));
-
-    const withoutHomepage = project({ github: github({ homepage: null }) });
-    const htmlWithout = await render({
+  it("names no language when GitHub detects none", async () => {
+    const html = await render({
       locale: "es",
-      projects: [withoutHomepage],
+      projects: [project({ github: github({ language: null }) })],
     });
-    expect(
-      links(htmlWithout).some((anchor) =>
-        anchor.includes(`href="${withoutHomepage.github.url}"`),
-      ),
-    ).toBe(true);
-    expect(
-      links(htmlWithout).some((anchor) =>
-        anchor.includes(`href="${withoutHomepage.github.homepage}"`),
-      ),
-    ).toBe(false);
-    expect(htmlWithout).not.toContain(t("es", "projectHomepageLink"));
+    expect(html).not.toContain("TypeScript");
+    expect(html).toContain(t("es", "projectUpdated"));
   });
+
+  it.each(locales)(
+    "shows no stars, repository or website link in %s",
+    async (locale) => {
+      const p = project();
+      const html = await render({ locale, projects: [p] });
+      expect(html).not.toContain(t(locale, "projectStars"));
+      expect(html).not.toContain(`href="${p.github.url}"`);
+      expect(html).not.toContain(`href="${p.github.homepage}"`);
+    },
+  );
 
   it("renders projects in the given order without mutating them", async () => {
     const first = project({ title: "First project" });
@@ -199,27 +165,6 @@ describe("projects section", () => {
     ]);
   });
 
-  it("gives each link an accessible name that includes the project title", async () => {
-    const a = project();
-    const b = project({
-      title: "Agent Radar",
-      github: github({
-        fullName: "JSisques/agent-radar",
-        url: "https://github.com/JSisques/agent-radar",
-        homepage: null,
-      }),
-    });
-    const html = await render({ locale: "es", projects: [a, b] });
-    for (const p of [a, b]) {
-      const link = links(html).find((anchor) =>
-        anchor.includes(`href="${p.github.url}"`),
-      );
-      expect(link).toBeDefined();
-      expect(link).toContain("sr-only");
-      expect(link).toContain(p.title);
-    }
-  });
-
   // ADR-0041: the title of each row opens the project's detail page.
   it.each(locales)(
     "links each project title to its detail page in %s",
@@ -237,29 +182,22 @@ describe("projects section", () => {
     },
   );
 
-  it("links each note to its target", async () => {
+  it("shows only the first note as the decision link", async () => {
     const notes: MarginNote[] = [
-      { label: "Why Astro: ADR-0004", href: ADR },
-      {
-        label: "Why pnpm: ADR-0009",
-        href: "https://github.com/JSisques/portfolio",
-      },
+      { label: "Why I chose Astro", href: ADR },
+      { label: "Why pnpm", href: "https://github.com/JSisques/portfolio/x" },
     ];
     const html = await render({ locale: "es", projects: [project({ notes })] });
-    expect(html).toMatch(/data-margin-notes/);
-    for (const note of notes) {
-      expect(html).toMatch(
-        new RegExp(`<a\\b[^>]*href="${note.href}"[^>]*>${note.label}</a>`),
-      );
-    }
+    expect(links(html)).toHaveLength(2);
+    expect(html).toMatch(
+      new RegExp(`<a\\b[^>]*href="${ADR}"[^>]*>\\s*Why I chose Astro\\s*</a>`),
+    );
+    expect(html).not.toContain("Why pnpm");
   });
 
-  it("renders no margin notes block for a project without notes", async () => {
-    const html = await render({
-      locale: "es",
-      projects: [project({ notes: [] })],
-    });
-    expect(html).not.toMatch(/data-margin-notes/);
+  it("renders no decision link for a project without notes", async () => {
+    const html = await render({ locale: "es", projects: [project()] });
+    expect(links(html)).toHaveLength(1);
   });
 
   // ADR-0039: a screenshot is shown when the owner provides one, with the
@@ -290,6 +228,63 @@ describe("projects section", () => {
   it("shows no image when no project has a screenshot", async () => {
     const html = await render({ locale: "es", projects: [project()] });
     expect(html).not.toMatch(/<img\b/);
+  });
+
+  // ADR-0044: a project backed by several repositories is the lead item.
+  describe("grouped project", () => {
+    const names = ["ddd-kit", "nestjs-kit", "react-kit"];
+    const group: Project = {
+      slug: "typescript-kits",
+      title: "Kits",
+      summary: "summary",
+      story: "Three libraries.",
+      notes: [{ label: "What goes in a kit", href: ADR }],
+      github: { language: "TypeScript", updatedAt: "2026-12-24T12:00:00Z" },
+      repositories: names.map((name) => ({
+        description: `About ${name}.`,
+        github: github({
+          fullName: `JSisques/${name}`,
+          url: `https://github.com/JSisques/${name}`,
+        }),
+      })),
+    };
+
+    it.each(locales)(
+      "leads the %s section with the detail link, facts and repositories",
+      async (locale) => {
+        const html = await render({
+          locale,
+          projects: [group, project()],
+        });
+        const lead = html.match(/<article\b[\s\S]*?<\/article>/)?.[0] ?? "";
+        expect(lead).toMatch(
+          new RegExp(
+            `<h3\\b[^>]*>\\s*<a\\b[^>]*href="/${locale}/projects/typescript-kits/"[^>]*>Kits</a>\\s*</h3>`,
+          ),
+        );
+        for (const text of [
+          group.story,
+          "TypeScript",
+          '<time datetime="2026-12-24T12:00:00Z">',
+          `href="${ADR}"`,
+        ]) {
+          expect(lead).toContain(text);
+        }
+        for (const name of names) {
+          expect(lead).toMatch(
+            new RegExp(
+              `<a\\b[^>]*href="https://github.com/JSisques/${name}"[^>]*>\\s*${name}\\s*</a>[\\s\\S]*?About ${name}\\.`,
+            ),
+          );
+        }
+        // Title, decision link and one link per repository.
+        expect(links(lead)).toHaveLength(5);
+        expect(html.indexOf(">Kits</a>")).toBeLessThan(
+          html.indexOf(">Portfolio</a>"),
+        );
+        expect(html.match(/<li data-reveal/g)).toHaveLength(1);
+      },
+    );
   });
 
   it("renders nothing without projects", async () => {

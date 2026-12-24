@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* Set by the theme script on <html> (ADR-0028). */
+@custom-variant theme-dark (:root[data-theme="dark"] &);
+
 /* ADR-0034: self-hosted, latin subset only (the site is ES/EN). */
 @font-face {
   font-family: "Archivo Variable";
@@ -15,6 +18,20 @@
 }
 
 @font-face {
+  font-family: "Source Serif 4 Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 900;
+  src: url("@fontsource-variable/source-serif-4/files/source-serif-4-latin-wght-normal.woff2")
+    format("woff2-variations");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
+    U+2215, U+FEFF, U+FFFD;
+}
+
+/* The CV only (ADR-0042): the site never requests this file. */
+@font-face {
   font-family: "Source Sans 3 Variable";
   font-style: normal;
   font-display: swap;
@@ -28,87 +45,89 @@
 }
 
 :root {
-  /* Raw palette (DESIGN.md "Color"): each role per theme, one hex source of truth. */
-  --light-background: #f7f4ef;
-  --light-surface: #ece6dc;
-  --light-body: #2b2824;
-  --light-heading: #1f1d1a;
-  --light-accent: #1f5f74;
-  --light-on-accent: #ffffff;
-  --dark-background: #171513;
-  --dark-surface: #24211d;
-  --dark-body: #d9d3c9;
-  --dark-heading: #f2ede5;
-  --dark-accent: #6bb3c8;
-  --dark-on-accent: #0a1519;
-  /* ADR-0039: ink band in the dark theme, deeper than the background so it
-     stays distinct from both the page and the surface band. */
-  --dark-ink: #0e0d0b;
+  /* "Marino" (ADR-0042): the values of design/home-redesign/09-marino.html.
+     Per theme: */
+  --light-background: #f3f5f7;
+  --light-ink: #111c26;
+  --light-mute: #4c5a67;
+  --light-line: #c0cad3;
+  --light-chrome: #0b1622;
+  --light-accent: #17385f;
+  --light-band: #dce4ec;
+  --light-focus: #17385f;
+  --dark-background: #11181f;
+  --dark-ink: #e9eef3;
+  --dark-mute: #a3afba;
+  --dark-line: #35414d;
+  --dark-chrome: #080c11;
+  --dark-accent: #9cc3ec;
+  --dark-band: #1b2530;
+  --dark-focus: #9cc3ec;
+  /* The same in both themes: the navy fields and what sits on them. */
+  --hero: #17385f;
+  --on-hero: #ffffff;
+  --mark: #9cc3ec;
+  --chrome-mute: #c3c8ce;
+  /* The build calendar, on the dark band of both themes. */
+  --calendar-ink: #eef0f2;
+  --calendar-mute: #b9bfc6;
+  --calendar-rule: #3a4148;
+  --calendar-0: #1f2d3c;
+  --calendar-1: #2f4f74;
+  --calendar-2: #5580ad;
+  --calendar-3: #9cc3ec;
+  --calendar-4: #e8f3ff;
+}
 
-  /* Semantic tokens. Dark is the fallback theme (ADR-0028). */
+/* Dark is the fallback theme (ADR-0028). */
+:root {
   --background: var(--dark-background);
-  --surface: var(--dark-surface);
-  --body: var(--dark-body);
-  --heading: var(--dark-heading);
+  --ink: var(--dark-ink);
+  --mute: var(--dark-mute);
+  --line: var(--dark-line);
+  --chrome: var(--dark-chrome);
   --accent: var(--dark-accent);
-  --on-accent: var(--dark-on-accent);
-  --ink-band: var(--dark-ink);
+  --band: var(--dark-band);
+  --focus: var(--dark-focus);
   color-scheme: dark;
 }
 
 @media (prefers-color-scheme: light) {
   :root:not([data-theme]) {
     --background: var(--light-background);
-    --surface: var(--light-surface);
-    --body: var(--light-body);
-    --heading: var(--light-heading);
+    --ink: var(--light-ink);
+    --mute: var(--light-mute);
+    --line: var(--light-line);
+    --chrome: var(--light-chrome);
     --accent: var(--light-accent);
-    --on-accent: var(--light-on-accent);
-    --ink-band: var(--dark-background);
+    --band: var(--light-band);
+    --focus: var(--light-focus);
     color-scheme: light;
   }
 }
 
 :root[data-theme="light"] {
   --background: var(--light-background);
-  --surface: var(--light-surface);
-  --body: var(--light-body);
-  --heading: var(--light-heading);
+  --ink: var(--light-ink);
+  --mute: var(--light-mute);
+  --line: var(--light-line);
+  --chrome: var(--light-chrome);
   --accent: var(--light-accent);
-  --on-accent: var(--light-on-accent);
-  --ink-band: var(--dark-background);
+  --band: var(--light-band);
+  --focus: var(--light-focus);
   color-scheme: light;
 }
 
 :root[data-theme="dark"] {
   --background: var(--dark-background);
-  --surface: var(--dark-surface);
-  --body: var(--dark-body);
-  --heading: var(--dark-heading);
+  --ink: var(--dark-ink);
+  --mute: var(--dark-mute);
+  --line: var(--dark-line);
+  --chrome: var(--dark-chrome);
   --accent: var(--dark-accent);
-  --on-accent: var(--dark-on-accent);
-  --ink-band: var(--dark-ink);
+  --band: var(--dark-band);
+  --focus: var(--dark-focus);
   color-scheme: dark;
-}
-
-/* ADR-0039 color bands. A band redefines the semantic tokens for everything
-   inside it, so components keep their contrast without overrides. The ink
-   band uses the dark palette: on the dark background in the light theme, on
-   a deeper ink in the dark theme so it still reads as a separate band. */
-[data-band="ink"] {
-  --background: var(--ink-band);
-  --surface: var(--dark-surface);
-  --body: var(--dark-body);
-  --heading: var(--dark-heading);
-  --accent: var(--dark-accent);
-  --on-accent: var(--dark-on-accent);
-  color-scheme: dark;
-  background-color: var(--background);
-  color: var(--body);
-}
-
-[data-band="surface"] {
-  background-color: var(--surface);
 }
 
 /* ADR-0039 (MOTION 2): the reveal script marks blocks below the fold as
@@ -126,52 +145,95 @@
   }
 }
 
-/* Hero height on desktop: the first screen minus the header and the page
-   top padding, so the name, the actions, and the photo fit without
-   scrolling at any width. */
-@utility max-h-hero {
-  max-height: calc(100svh - --spacing(32));
-}
-
-@utility min-h-hero {
-  min-height: calc(100svh - --spacing(32));
-}
-
 /* ADR-0039 full width: side margins instead of a centered maximum width. */
 @utility page-gutter {
-  padding-inline: --spacing(5);
-
-  @media (width >= 40rem) {
-    padding-inline: --spacing(8);
-  }
-
-  @media (width >= 80rem) {
-    padding-inline: --spacing(16);
-  }
+  padding-inline: var(--spacing-gutter);
 }
 
 @theme inline {
   --color-background: var(--background);
-  --color-surface: var(--surface);
-  --color-body: var(--body);
-  --color-heading: var(--heading);
+  --color-ink: var(--ink);
+  --color-mute: var(--mute);
+  --color-line: var(--line);
+  --color-chrome: var(--chrome);
+  --color-chrome-mute: var(--chrome-mute);
   --color-accent: var(--accent);
-  --color-on-accent: var(--on-accent);
-  /* Hairline rule between sections and list entries, derived from the heading
-     color so it follows the theme. Separates by line, never by shadow. */
-  --color-rule: color-mix(in oklab, var(--heading) 15%, transparent);
+  --color-hero: var(--hero);
+  --color-on-hero: var(--on-hero);
+  --color-mark: var(--mark);
+  --color-band: var(--band);
+  --color-calendar-ink: var(--calendar-ink);
+  --color-calendar-mute: var(--calendar-mute);
   --font-display: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Source Sans 3 Variable", ui-sans-serif, system-ui, sans-serif;
-  /* --radius-sm: small controls (buttons, inputs, badges). */
-  --radius-sm: 0.25rem;
-  /* --radius-md: surfaces (cards, panels). */
+  --font-serif: "Source Serif 4 Variable", ui-serif, Georgia, serif;
+  --font-cv: "Source Sans 3 Variable", ui-sans-serif, system-ui, sans-serif;
+  /* --radius-sm: controls (buttons, icon links). */
+  --radius-sm: 0.375rem;
+  /* --radius-md: images. */
   --radius-md: 0.5rem;
+  /* The menu panel is the only elevated surface. */
+  --shadow-panel: 0 18px 30px #0005;
+  /* Home layout of the approved design (ADR-0042). */
+  --spacing-column: 4vw;
+  --spacing-split: 7vw;
+  /* The portrait file is 460 px wide; it is never shown larger. */
+  --spacing-portrait: min(28.75rem, 42vw);
+  --spacing-gutter: clamp(1.125rem, 4vw, 4rem);
+}
+
+@theme {
+  /* Below `wide` the columns stack; from `nav` the header shows its links. */
+  --breakpoint-wide: 56.25rem;
+  --breakpoint-nav: 62.5625rem;
+
+  --text-copy: 1.1875rem;
+  --text-meta: 1.0625rem;
+  --text-wordmark: 1.375rem;
+  --text-menu: 1.75rem;
+  --text-menu--letter-spacing: -0.03em;
+  --text-display: clamp(4rem, 11.8vw, 11.875rem);
+  --text-display--line-height: 0.86;
+  --text-display--letter-spacing: -0.05em;
+  --text-display-stack: 19vw;
+  --text-display-stack--line-height: 0.86;
+  --text-display-stack--letter-spacing: -0.05em;
+  --text-say-stack: 1.5rem;
+  --text-say-stack--line-height: 1.25;
+  --text-say: 1.8125rem;
+  --text-say--line-height: 1.25;
+  --text-action: clamp(0.875rem, 4.5vw, 1.0625rem);
+  --text-section: clamp(2.5rem, 5vw, 4.625rem);
+  --text-section--line-height: 1.05;
+  --text-section--letter-spacing: -0.045em;
+  --text-lead: 1.5rem;
+  --text-lead--line-height: 1.35;
+  --text-about: 1.3125rem;
+  --text-lead-title: clamp(2rem, 3.6vw, 3.375rem);
+  --text-lead-title--line-height: 1.05;
+  --text-lead-title--letter-spacing: -0.04em;
+  --text-project: clamp(1.5625rem, 2.3vw, 2.125rem);
+  --text-project--line-height: 1.05;
+  --text-project--letter-spacing: -0.03em;
+  --text-mail: clamp(1.5625rem, 2.9vw, 2.625rem);
 }
 
 @layer base {
   html {
-    @apply bg-background font-sans text-body;
-    line-height: 1.65;
+    @apply bg-background font-serif text-ink;
+    line-height: 1.5;
+    /* The sticky header must not cover anchor targets or focus. */
+    scroll-padding-top: --spacing(20);
+  }
+
+  /* Section links scroll to their section. */
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    @apply text-copy;
   }
 
   h1,
@@ -181,7 +243,6 @@
   h5,
   h6 {
     @apply font-display;
-    color: var(--heading);
     font-weight: 700;
     letter-spacing: -0.02em;
     line-height: 1.1;
@@ -189,22 +250,20 @@
   }
 
   a {
-    color: var(--accent);
-  }
-
-  a:hover {
+    color: inherit;
     text-decoration-line: underline;
+    text-decoration-thickness: 1px;
     text-underline-offset: 0.2em;
   }
 
   :focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
   }
 
-  /* On an accent-filled block the accent outline would vanish. */
-  [data-on-accent] :focus-visible {
-    outline-color: var(--on-accent);
+  /* The header, hero, contact and footer are dark in both themes. */
+  [data-on-dark] {
+    --focus: var(--on-hero);
   }
 }
 
@@ -212,7 +271,7 @@
    text are underlined, so they do not rely on color alone. */
 @layer components {
   .project-body {
-    @apply text-lg;
+    @apply text-copy;
   }
 
   .project-body > * + * {
@@ -220,7 +279,7 @@
   }
 
   .project-body h2 {
-    @apply mt-14 text-3xl font-black tracking-tight sm:text-4xl;
+    @apply mt-14 text-3xl tracking-tight sm:text-4xl;
   }
 
   .project-body h2 + * {
@@ -244,14 +303,123 @@
   }
 
   .project-body strong {
-    @apply font-semibold text-heading;
+    @apply font-semibold;
   }
 
   .project-body a {
-    @apply underline underline-offset-2;
+    @apply text-accent;
   }
 
   .project-body code {
-    @apply rounded-sm bg-surface px-1 text-base;
+    @apply rounded-sm bg-band px-1 text-base;
+  }
+}
+
+/* ADR-0043: the build calendar, 365 cells and a detail the browser script
+   redraws, styled by class to keep the markup small. */
+@layer components {
+  /* Right to left so that a narrow screen starts at the latest days, with or
+     without JavaScript. The padding keeps the outlines from being cut. */
+  .calendar-scroll {
+    direction: rtl;
+    overflow-x: auto;
+    padding: 5px;
+  }
+
+  /* Wide enough to keep each day far enough from its neighbors to tap. */
+  .calendar {
+    direction: ltr;
+    min-width: 72rem;
+  }
+
+  .calendar-months,
+  .calendar-grid {
+    display: grid;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    gap: 4px;
+  }
+
+  .calendar-months {
+    @apply mb-1 text-meta text-calendar-mute;
+    white-space: nowrap;
+  }
+
+  /* A month starting in the last weeks grows to the left, not off the grid. */
+  .calendar-months span:nth-last-child(-n + 2) {
+    justify-self: end;
+  }
+
+  .calendar-grid {
+    grid-template-rows: repeat(7, auto);
+  }
+
+  .calendar-grid button {
+    aspect-ratio: 1;
+    border-radius: 3px;
+    cursor: pointer;
+  }
+
+  .calendar-grid button[aria-pressed="true"]:not(:focus-visible) {
+    outline: 2.5px solid var(--on-hero);
+    outline-offset: 2px;
+  }
+
+  .level-0 {
+    background: var(--calendar-0);
+  }
+
+  .level-1 {
+    background: var(--calendar-1);
+  }
+
+  .level-2 {
+    background: var(--calendar-2);
+  }
+
+  .level-3 {
+    background: var(--calendar-3);
+  }
+
+  .level-4 {
+    background: var(--calendar-4);
+  }
+
+  .calendar-key {
+    @apply mt-3 flex items-center justify-end gap-1.5 text-meta text-calendar-mute;
+  }
+
+  .calendar-key i {
+    @apply size-4 rounded-xs;
+  }
+
+  .calendar-detail {
+    @apply mt-9 grid min-h-58 content-start gap-7.5 wide:grid-cols-[1fr_2fr] wide:gap-split;
+  }
+
+  .calendar-detail h3 {
+    @apply text-3xl;
+  }
+
+  .calendar-detail p,
+  .calendar-detail span {
+    @apply text-calendar-mute;
+  }
+
+  .calendar-detail li {
+    @apply flex items-center justify-between gap-5 border-b py-1;
+    border-color: var(--calendar-rule);
+  }
+
+  .calendar-detail li:first-child {
+    @apply text-2xl wide:text-menu;
+  }
+
+  .calendar-detail li a {
+    @apply inline-flex min-h-11 min-w-0 items-center wrap-anywhere;
+  }
+
+  .calendar-detail li span {
+    @apply shrink-0;
   }
 }

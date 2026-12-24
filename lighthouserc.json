@@ -6,7 +6,9 @@
         "http://localhost:4321/es/",
         "http://localhost:4321/en/",
         "http://localhost:4321/es/projects/portfolio/",
-        "http://localhost:4321/en/projects/portfolio/"
+        "http://localhost:4321/en/projects/portfolio/",
+        "http://localhost:4321/es/projects/typescript-kits/",
+        "http://localhost:4321/en/projects/typescript-kits/"
       ],
       "numberOfRuns": 3
     },

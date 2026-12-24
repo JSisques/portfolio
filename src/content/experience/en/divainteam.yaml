@@ -5,6 +5,8 @@ order: 3
 role: "Full Stack Team Leader"
 company: "DIVAINteam SL"
 period: "Oct 2024 – Dec 2024"
+# Home page (ADR-0029): the lists below are what the CV prints.
+siteText: "I led a team of three developers, myself included, and a freelancer. I set the priorities and defined the architecture."
 responsibilities:
   - "Led a team of 3 developers, myself included, plus a freelancer, and set the development priorities."
   - "Analyzed the functional and technical requirements with the business before each development."

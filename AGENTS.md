@@ -30,6 +30,7 @@ Single source of project rules for every AI agent working in this repository (AD
 - Follow TDD: every behavior starts with a failing test, then the minimal implementation, then refactoring while tests stay green (ADR-0015). Test behavior, not static copy.
 - Tests never call real external services (GitHub, email). Use test doubles or mocked HTTP.
 - Use the design tokens defined in the Tailwind theme. Avoid arbitrary one-off values (ADR-0017).
+- The build calendar reads GitHub GraphQL and publishes public repositories only (ADR-0043). It needs `GITHUB_TOKEN`; without it, the build warns and omits the section.
 - Pin exact dependency versions (ADR-0032). `pnpm-lock.yaml` is the only lockfile.
 - Security headers and the CSP are defined once in `src/security/headers.ts` (ADR-0033). The build writes them to `dist/client/_headers` for Cloudflare, `astro preview` serves them locally, and the container's Node server (`src/server/main.ts`) applies them to every response. Any new script, style, or external origin needs a CSP update; inline scripts are allowed only by hash.
 - Two build targets (ADR-0013): the default Cloudflare build and `BUILD_TARGET=node` for the container image. Code that only one target can load (for example `cloudflare:workers` or the SMTP adapter) lives in that target's contact route (`src/contact/routes/`). Files the Node server loads directly (`src/server/`, `src/security/headers.ts`, `src/contact/site-key.ts`) use `.ts` import paths, because Node runs them with type stripping.

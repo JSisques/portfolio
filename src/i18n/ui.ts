@@ -3,29 +3,41 @@ import type { Locale } from "./locales.js";
 interface UiStrings {
   siteDescription: string;
   skipLink: string;
-  languageSwitcher: string;
+  languageLabel: string;
+  languageName: string;
   navLabel: string;
-  themeToggle: string;
+  menuOpen: string;
+  menuClose: string;
+  themeToDark: string;
+  themeToLight: string;
   heroContact: string;
   heroCv: string;
   sourceCode: string;
-  footerNavLabel: string;
-  backToTop: string;
   decisionRecords: string;
   contactIntro: string;
-  contactEmailLink: string;
   aboutHeading: string;
+  aboutTitle: string;
   experienceHeading: string;
+  experiencePresent: string;
   responsibilitiesHeading: string;
   impactHeading: string;
   projectsHeading: string;
-  projectStoryHeading: string;
-  projectLanguage: string;
+  projectsLead: string;
   projectStars: string;
   projectUpdated: string;
   projectRepositoryLink: string;
   projectHomepageLink: string;
   projectBackLink: string;
+  navContact: string;
+  navBuild: string;
+  buildHeading: string;
+  /** `{commits}` and `{repositories}` are replaced with the totals. */
+  buildIntro: string;
+  buildIntroOne: string;
+  buildGridLabel: string;
+  buildEmptyDay: string;
+  buildLess: string;
+  buildMore: string;
   contactHeading: string;
   contactName: string;
   contactEmail: string;
@@ -45,30 +57,43 @@ interface UiStrings {
 const es: UiStrings = {
   siteDescription: "Web personal y portfolio de Javier Plaza Sisqués.",
   skipLink: "Saltar al contenido",
-  languageSwitcher: "English",
+  languageLabel: "Idioma",
+  languageName: "Español",
   navLabel: "Principal",
-  themeToggle: "Tema oscuro",
+  menuOpen: "Abrir menú",
+  menuClose: "Cerrar menú",
+  themeToDark: "Cambiar a tema oscuro",
+  themeToLight: "Cambiar a tema claro",
   heroContact: "Escríbeme",
   heroCv: "Descargar CV (PDF)",
   sourceCode: "Código fuente de esta web",
-  footerNavLabel: "Pie de página",
-  backToTop: "Volver arriba",
   decisionRecords: "Decisiones documentadas (ADR)",
-  contactIntro: "Escríbeme directamente o usa el formulario.",
-  contactEmailLink: "Correo: hello@jsisques.net",
+  contactIntro: "Por correo, por LinkedIn o con este formulario.",
   aboutHeading: "Sobre mí",
+  aboutTitle: "La IA escribe código, yo diseño el sistema",
   experienceHeading: "Experiencia",
+  experiencePresent: "hoy",
   responsibilitiesHeading: "Responsabilidades",
   impactHeading: "Impacto",
   projectsHeading: "Proyectos",
-  projectStoryHeading: "Cómo se construyó",
-  projectLanguage: "Lenguaje",
-  projectStars: "Estrellas",
-  projectUpdated: "Última actualización",
+  projectsLead: "Lo que construyo fuera del trabajo.",
+  projectStars: "estrellas",
+  projectUpdated: "actualizado el",
   projectRepositoryLink: "Repositorio",
   projectHomepageLink: "Sitio web",
   projectBackLink: "Todos los proyectos",
-  contactHeading: "Contacto",
+  navContact: "Contacto",
+  navBuild: "Qué construyo",
+  buildHeading: "Qué construyo cada día",
+  buildIntro:
+    "Mis commits públicos del último año: {commits} en {repositories} repositorios. Pulsa un día para ver en qué trabajé.",
+  buildIntroOne:
+    "Mis commits públicos del último año: {commits} en {repositories} repositorio. Pulsa un día para ver en qué trabajé.",
+  buildGridLabel: "Días del último año",
+  buildEmptyDay: "Sin commits públicos",
+  buildLess: "Menos",
+  buildMore: "Más",
+  contactHeading: "Escríbeme",
   contactName: "Nombre",
   contactEmail: "Correo electrónico",
   contactMessage: "Mensaje",
@@ -90,30 +115,43 @@ const es: UiStrings = {
 const en: UiStrings = {
   siteDescription: "Personal website and portfolio of Javier Plaza Sisqués.",
   skipLink: "Skip to content",
-  languageSwitcher: "Español",
+  languageLabel: "Language",
+  languageName: "English",
   navLabel: "Main",
-  themeToggle: "Dark theme",
+  menuOpen: "Open menu",
+  menuClose: "Close menu",
+  themeToDark: "Switch to dark theme",
+  themeToLight: "Switch to light theme",
   heroContact: "Write to me",
   heroCv: "Download CV (PDF)",
   sourceCode: "Source code of this site",
-  footerNavLabel: "Footer",
-  backToTop: "Back to top",
   decisionRecords: "Documented decisions (ADRs)",
-  contactIntro: "Write to me directly or use the form.",
-  contactEmailLink: "Email: hello@jsisques.net",
+  contactIntro: "By email, on LinkedIn or with this form.",
   aboutHeading: "About me",
+  aboutTitle: "AI writes code, I design the system",
   experienceHeading: "Experience",
+  experiencePresent: "today",
   responsibilitiesHeading: "Responsibilities",
   impactHeading: "Impact",
   projectsHeading: "Projects",
-  projectStoryHeading: "How it was built",
-  projectLanguage: "Language",
-  projectStars: "Stars",
-  projectUpdated: "Last update",
+  projectsLead: "What I build outside work.",
+  projectStars: "stars",
+  projectUpdated: "updated",
   projectRepositoryLink: "Repository",
   projectHomepageLink: "Website",
   projectBackLink: "All projects",
-  contactHeading: "Contact",
+  navContact: "Contact",
+  navBuild: "What I build",
+  buildHeading: "What I build each day",
+  buildIntro:
+    "My public commits of the last year: {commits} in {repositories} repositories. Pick a day to see what I worked on.",
+  buildIntroOne:
+    "My public commits of the last year: {commits} in {repositories} repository. Pick a day to see what I worked on.",
+  buildGridLabel: "Days of the last year",
+  buildEmptyDay: "No public commits",
+  buildLess: "Less",
+  buildMore: "More",
+  contactHeading: "Write to me",
   contactName: "Name",
   contactEmail: "Email address",
   contactMessage: "Message",

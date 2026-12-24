@@ -13,6 +13,7 @@ import {
 // GitHub API, and does not depend on content collections (empty under Vitest).
 // The projects section is covered by its integration test and by e2e.
 vi.mock("../../src/projects/featured.js", () => ({
+  featuredProjects: [],
   featuredRepositories: [],
 }));
 
@@ -79,7 +80,7 @@ describe("localized home page", () => {
     const html = await renderHome("es");
     expect(html).toMatch(/<section\b[^>]*id="contact"/);
     expect(html).toMatch(/<a\b[^>]*href="#contact"/);
-    for (const id of ["about", "experience", "projects"]) {
+    for (const id of ["about", "experience", "projects", "build"]) {
       expect(html).not.toMatch(new RegExp(`<section\\b[^>]*id="${id}"`));
       expect(html).not.toContain(`href="#${id}"`);
     }
@@ -96,17 +97,18 @@ describe("localized home page", () => {
     },
   );
 
-  it("links the Spanish home to the English home, labeled in English", async () => {
-    const html = await renderHome("es");
-    expect(html).toMatch(
-      /<a\b[^>]*href="\/en\/"[^>]*lang="en"[^>]*>English<\/a>/,
-    );
-  });
-
-  it("links the English home to the Spanish home, labeled in Spanish", async () => {
-    const html = await renderHome("en");
-    expect(html).toMatch(
-      /<a\b[^>]*href="\/es\/"[^>]*lang="es"[^>]*>Espa\u00f1ol<\/a>/,
-    );
-  });
+  it.each([
+    ["es", "en", "English"],
+    ["en", "es", "Español"],
+  ] as const)(
+    "links the %s home to the %s home, named in its own language",
+    async (from, to, name) => {
+      const html = await renderHome(from);
+      expect(html).toMatch(
+        new RegExp(
+          `<a\\b[^>]*href="/${to}/"[^>]*lang="${to}"[^>]*aria-label="${to.toUpperCase()}, ${name}"`,
+        ),
+      );
+    },
+  );
 });

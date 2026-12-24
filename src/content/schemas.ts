@@ -32,6 +32,9 @@ export const aboutSchema = z.object({
   ...entryBase,
   // DESIGN.md: one line under the name in the home hero.
   headline: z.string().min(1),
+  // ADR-0029: the two paragraphs of the home page. The CV prints the fields
+  // below.
+  siteText: z.array(z.string().min(1)).length(2),
   summary: z.string().min(1),
   stack: z.string().min(1),
   workingStyle: z.string().min(1),
@@ -43,20 +46,43 @@ export const experienceSchema = z.object({
   order: z.number().int(),
   role: z.string().min(1),
   company: z.string().min(1),
+  // The CV prints it as written; the home page shows only its years.
   period: z.string().min(1),
+  // The one short text of the home page (ADR-0029).
+  siteText: z.string().min(1),
   responsibilities: z.array(z.string().min(1)).min(1),
   impact: z.array(z.string().min(1)).min(1),
 });
 export type Experience = z.infer<typeof experienceSchema>;
 
-export const projectSchema = z.object({
+const projectText = {
   ...entryBase,
-  repository: z.string().regex(/^[\w.-]+\/[\w.-]+$/),
   title: z.string().min(1),
   summary: z.string().min(1),
   story: z.string().min(1),
-});
+};
+
+// One repository, or a group of several with a translated line for each
+// (ADR-0044). Not `slug`: the content loader takes that key as the entry id.
+export const projectSchema = z.union([
+  z.object({
+    ...projectText,
+    repository: z.string().regex(/^[\w.-]+\/[\w.-]+$/),
+  }),
+  z.object({
+    ...projectText,
+    group: z.string().regex(/^[a-z0-9-]+$/),
+    descriptions: z.record(z.string(), z.string().min(1)),
+  }),
+]);
 export type ProjectNarrative = z.infer<typeof projectSchema>;
+
+/** What identifies a narrative: its repository, or its group. */
+export function projectKey(
+  narrative: { repository: string } | { group: string },
+): string {
+  return "repository" in narrative ? narrative.repository : narrative.group;
+}
 
 // CV-only data (ADR-0029): the site has no education section.
 export const educationSchema = z.object({

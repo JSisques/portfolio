@@ -20,6 +20,7 @@ const about = {
   summary: "[REAL DATA]",
   stack: "[REAL DATA]",
   workingStyle: "[REAL DATA]",
+  siteText: ["[REAL DATA]", "[REAL DATA]"],
 };
 
 const experience = {
@@ -31,6 +32,7 @@ const experience = {
   period: "[REAL DATA]",
   responsibilities: ["[REAL DATA]"],
   impact: ["[REAL DATA]"],
+  siteText: "[REAL DATA]",
 };
 
 describe("visibility", () => {
@@ -58,6 +60,24 @@ describe("about", () => {
     const withoutHeadline: Partial<typeof about> = { ...about };
     delete withoutHeadline.headline;
     expect(aboutSchema.safeParse(withoutHeadline).success).toBe(false);
+  });
+});
+
+// ADR-0029, ADR-0042: the home page has its own short copy; the CV keeps the
+// long fields.
+describe("site copy", () => {
+  it("requires two site paragraphs in about", () => {
+    for (const siteText of [undefined, ["one"], ["a", "b", "c"]]) {
+      expect(aboutSchema.safeParse({ ...about, siteText }).success).toBe(false);
+    }
+  });
+
+  it("requires the short site text of a role", () => {
+    for (const siteText of [undefined, ""]) {
+      expect(
+        experienceSchema.safeParse({ ...experience, siteText }).success,
+      ).toBe(false);
+    }
   });
 });
 
@@ -117,7 +137,7 @@ describe("project", () => {
   it("accepts a valid entry and defaults notes to []", () => {
     const parsed = projectSchema.parse(project);
     expect(parsed.notes).toEqual([]);
-    expect(parsed.repository).toBe("JSisques/portfolio");
+    expect(parsed).toMatchObject({ repository: "JSisques/portfolio" });
   });
 
   it.each(["no-slash", "owner/", "/name", "owner/name/extra", "owner/na me"])(
@@ -201,4 +221,25 @@ describe("education", () => {
       ).toBe(false);
     },
   );
+});
+
+// ADR-0044: a grouped project is named by its group and has one line per
+// repository. `slug` is not used: the content loader takes it as the entry id.
+describe("grouped project narrative", () => {
+  const group = {
+    locale: "es",
+    visibility: "both",
+    group: "typescript-kits",
+    descriptions: { "JSisques/ddd-kit": "Base." },
+    title: "Kits",
+    summary: "summary",
+    story: "story",
+  };
+
+  it("is accepted with its group and descriptions", () => {
+    expect(projectSchema.parse(group)).toMatchObject({
+      group: "typescript-kits",
+      descriptions: group.descriptions,
+    });
+  });
 });

@@ -3,96 +3,98 @@ import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { contrastRatio } from "./contrast";
 
-const THEMES = ["light", "dark"] as const;
-const ROLES = [
-  "background",
-  "surface",
-  "body",
-  "heading",
-  "accent",
-  "on-accent",
-] as const;
+const read = (path: string) =>
+  readFileSync(fileURLToPath(new URL(path, import.meta.url)), "utf8");
 
-type Theme = (typeof THEMES)[number];
-type Role = (typeof ROLES)[number];
+const css = read("./global.css");
+// The owner-approved design (ADR-0042) is the source of the color values.
+const reference = read("../../design/home-redesign/09-marino.html");
 
-/** Foreground/background pairs that must meet WCAG 2 AA (4.5:1). */
-const PAIRS: ReadonlyArray<readonly [Role, Role]> = [
-  ["body", "background"],
-  ["heading", "background"],
-  ["accent", "background"],
-  ["body", "surface"],
-  ["accent", "surface"],
-  ["on-accent", "accent"],
-];
+/** Token name in global.css -> token name in the reference. */
+const ROLES = {
+  background: "bg",
+  ink: "ink",
+  mute: "mute",
+  line: "line",
+  chrome: "k",
+  accent: "acc",
+  hero: "hero",
+  "on-hero": "heroInk",
+  mark: "mark",
+  band: "band",
+  focus: "focus",
+  "calendar-0": "l0",
+  "calendar-1": "l1",
+  "calendar-2": "l2",
+  "calendar-3": "l3",
+  "calendar-4": "l4",
+} as const;
+// Text colors the reference writes in the calendar rules, not as tokens.
+type Role = keyof typeof ROLES | "calendar-ink" | "calendar-mute";
+type Theme = "light" | "dark";
 
-const MIN_RATIO = 4.5;
-
-function readThemeTokens(): Record<Theme, Partial<Record<Role, string>>> {
-  const css = readFileSync(
-    fileURLToPath(new URL("./global.css", import.meta.url)),
-    "utf8",
+function referenceTokens(selector: RegExp): Record<string, string> {
+  const rule = selector.exec(reference)?.[1] ?? "";
+  return Object.fromEntries(
+    [...rule.matchAll(/--([\w]+):(#[0-9a-f]{6})/gi)].map((m) => [m[1], m[2]]),
   );
-  const tokens: Record<Theme, Partial<Record<Role, string>>> = {
-    light: {},
-    dark: {},
-  };
-  const pattern = /--(light|dark)-([a-z][a-z-]*):\s*(#[0-9a-f]{6})\b/gi;
-  for (const match of css.matchAll(pattern)) {
-    const theme = match[1] as Theme;
-    const role = match[2] as Role;
-    const hex = match[3];
-    if (THEMES.includes(theme) && ROLES.includes(role) && hex !== undefined) {
-      tokens[theme][role] = hex.toLowerCase();
-    }
-  }
-  return tokens;
+}
+const base = referenceTokens(/:root\{(--bg[^}]*)\}/);
+const expected = {
+  light: base,
+  dark: { ...base, ...referenceTokens(/\[data-theme=dark\]\{(--bg[^}]*)\}/) },
+};
+
+// A token is either per theme (`--light-x`, `--dark-x`) or shared (`--x`).
+function token(theme: Theme, role: Role): string {
+  const match =
+    new RegExp(`--${theme}-${role}:\\s*(#[0-9a-f]{6})`, "i").exec(css) ??
+    new RegExp(`--${role}:\\s*(#[0-9a-f]{6})`, "i").exec(css);
+  return match?.[1]?.toLowerCase() ?? `--${theme}-${role} is missing`;
 }
 
-describe("DESIGN.md palette contrast (WCAG 2 AA)", () => {
-  const tokens = readThemeTokens();
+/** Text pairs, WCAG 2 AA (4.5:1). */
+const PAIRS: ReadonlyArray<readonly [Role, Role]> = [
+  ["ink", "background"],
+  ["mute", "background"],
+  ["accent", "background"],
+  ["ink", "band"],
+  ["on-hero", "hero"],
+  ["on-hero", "chrome"],
+  ["mark", "chrome"],
+  ["calendar-ink", "chrome"],
+  ["calendar-mute", "chrome"],
+];
 
-  it("defines all six roles for both themes in global.css", () => {
-    for (const theme of THEMES) {
-      for (const role of ROLES) {
-        expect(tokens[theme][role], `--${theme}-${role} is missing`).toMatch(
-          /^#[0-9a-f]{6}$/,
-        );
-      }
-    }
-  });
-
-  for (const theme of THEMES) {
-    it(`${theme} theme pairs meet a 4.5:1 contrast ratio`, () => {
-      for (const [foreground, background] of PAIRS) {
-        const fg = tokens[theme][foreground];
-        const bg = tokens[theme][background];
-        expect(fg, `--${theme}-${foreground} is missing`).toBeDefined();
-        expect(bg, `--${theme}-${background} is missing`).toBeDefined();
-        const ratio = contrastRatio(fg as string, bg as string);
-        expect(
-          ratio,
-          `${theme} ${foreground}/${background} is ${ratio.toFixed(2)}`,
-        ).toBeGreaterThanOrEqual(MIN_RATIO);
+describe.each(["light", "dark"] as const)(
+  "Marino palette, %s theme",
+  (theme) => {
+    it("uses the values of the approved design", () => {
+      for (const [role, name] of Object.entries(ROLES)) {
+        expect(token(theme, role as Role), role).toBe(expected[theme][name]);
       }
     });
-  }
 
-  // ADR-0039: the ink band puts the dark palette on --dark-ink in the dark
-  // theme, so its text and links must hold AA there too.
-  it("dark ink band pairs meet a 4.5:1 contrast ratio", () => {
-    const css = readFileSync(
-      fileURLToPath(new URL("./global.css", import.meta.url)),
-      "utf8",
-    );
-    const ink = /--dark-ink:\s*(#[0-9a-f]{6})\b/i.exec(css)?.[1];
-    expect(ink, "--dark-ink is missing").toBeDefined();
-    for (const role of ["body", "heading", "accent"] as const) {
-      const ratio = contrastRatio(tokens.dark[role] as string, ink as string);
-      expect(
-        ratio,
-        `dark ${role}/ink is ${ratio.toFixed(2)}`,
-      ).toBeGreaterThanOrEqual(MIN_RATIO);
-    }
-  });
+    it("meets a 4.5:1 contrast ratio in every text pairing", () => {
+      for (const [fg, bg] of PAIRS) {
+        const ratio = contrastRatio(token(theme, fg), token(theme, bg));
+        expect(ratio, `${fg}/${bg}`).toBeGreaterThanOrEqual(4.5);
+      }
+    });
+
+    // WCAG 2 non-text contrast: the focus ring against the page and the band.
+    it("keeps the focus ring at 3:1", () => {
+      for (const bg of ["background", "band"] as const) {
+        const ratio = contrastRatio(token(theme, "focus"), token(theme, bg));
+        expect(ratio, `focus/${bg}`).toBeGreaterThanOrEqual(3);
+      }
+    });
+  },
+);
+
+// ADR-0042: the favicon takes the navy of the design.
+it("draws the favicon on the navy", () => {
+  expect(read("../../public/personal/favicon.svg")).toContain(
+    `fill="${base["acc"]}"`,
+  );
 });

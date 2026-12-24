@@ -75,7 +75,7 @@ describe("project detail", () => {
     const html = await render({ locale: "en", project: p });
     for (const text of [
       p.github.language as string,
-      `<dd>${p.github.stars}</dd>`,
+      `stars: ${p.github.stars}`,
       `<time datetime="${p.github.updatedAt}">`,
       `href="${p.github.url}"`,
       `href="${p.github.homepage}"`,
@@ -83,6 +83,46 @@ describe("project detail", () => {
       expect(html).toContain(text);
     }
   });
+
+  // ADR-0044: a grouped project lists every repository with links and facts.
+  it.each(locales)(
+    "lists each repository of a grouped project in %s",
+    async (locale) => {
+      const repositories = ["ddd-kit", "nestjs-kit", "react-kit"].map(
+        (name, index) => ({
+          description: `About ${name}.`,
+          github: {
+            fullName: `JSisques/${name}`,
+            language: "TypeScript",
+            stars: 0,
+            updatedAt: `2026-12-2${index}T10:00:00Z`,
+            url: `https://github.com/JSisques/${name}`,
+            homepage: null,
+          },
+        }),
+      );
+      const html = await render({
+        locale,
+        project: project({
+          repository: undefined,
+          slug: "typescript-kits",
+          github: {
+            language: "TypeScript",
+            updatedAt: "2026-12-22T10:00:00Z",
+          },
+          repositories,
+        }),
+      });
+      const header = html.match(/<header\b[\s\S]*?<\/header>/)?.[0] ?? "";
+      for (const { description, github } of repositories) {
+        expect(header).toContain(description);
+        expect(header).toContain(`href="${github.url}"`);
+        expect(header).toContain(`<time datetime="${github.updatedAt}">`);
+      }
+      expect(header).toContain(t(locale, "projectRepositoryLink"));
+      expect(header).not.toContain(t(locale, "projectStars"));
+    },
+  );
 
   it("renders the body passed to it", async () => {
     const html = await render(

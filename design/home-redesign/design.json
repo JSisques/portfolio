@@ -1,0 +1,77 @@
+{
+  "title": "Rediseño de la home",
+  "brief": "Nueva dirección visual de jsisques.net con el retrato como protagonista, más personalidad, y las issues #37 (calendario de construcción) y #38 (blog)",
+  "artboards": [
+    {
+      "file": "01-retrato.html",
+      "title": "Retrato",
+      "tradeoff": "La más cercana a tus referencias: monocroma y dominada por la foto. Depende por completo de tener una foto muy buena.",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "02-el-ano.html",
+      "title": "El año",
+      "tradeoff": "Tu actividad real en GitHub estructura la página y es lo primero que se ve. Las semanas sin commits también se ven.",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "03-senaletica.html",
+      "title": "Señalética",
+      "tradeoff": "Señalización de aeropuerto, por tu sector: la más reconocible y con más color. Se aleja del monocromo de tus referencias.",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "04-mezcla-amarilla.html",
+      "title": "Mezcla, amarillo y azul",
+      "tradeoff": "Tu selección con los colores de cada pieza elegida: portada amarilla y azul en el resto. La más llamativa; dos colores fuertes conviven en la página.",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "05-mezcla-azul.html",
+      "title": "Mezcla, solo azul",
+      "tradeoff": "La misma página con un único color. Más sobria y cercana a tus referencias; la portada llama menos la atención.",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "06-un-color.html",
+      "title": "Home, sin Gantt y con cuatro colores",
+      "tradeoff": "Experiencia y formación en filas simples, por años. Artículos muestra los 3 últimos. El selector de abajo a la derecha cambia el color.",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "07-articulos.html",
+      "title": "Página de artículos",
+      "tradeoff": "Listado completo en su propia página. Queda oculta hasta que exista el primer artículo.",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "08-azules.html",
+      "title": "Home en azul con textos nuevos",
+      "tradeoff": "Cuatro azules para elegir, sin artículos, con menú hamburguesa en móvil y todos los textos revisados.",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "09-marino.html",
+      "title": "Home final en azul marino",
+      "tradeoff": "La versión que se implementa: marino, textos más cortos y con un hilo común, y los dos botones de la portada en la misma fila.",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "10-kits.html",
+      "title": "Home con los kits como proyecto",
+      "tradeoff": "Los tres kits forman un único proyecto destacado a todo el ancho; los otros tres siguen en columnas. La sección crece.",
+      "width": 1440,
+      "height": 900
+    }
+  ],
+  "feature": "odd/tasks/redesign-v3.md"
+}

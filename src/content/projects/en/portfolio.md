@@ -5,13 +5,13 @@ visibility: both
 repository: "JSisques/portfolio"
 title: "jsisques.net"
 summary: "This website: a portfolio in Spanish and English, with the CV PDF generated from the same content."
-story: "I build it with Astro, strict TypeScript and Tailwind CSS on Cloudflare, test first. AI agents write the code following a documented workflow, and every decision is recorded as an ADR in the repository."
+story: "This website. AI agents write it under my rules, and every decision is explained in the repository."
 notes:
-  - label: "Why Astro: ADR-0004"
+  - label: "Why I chose Astro"
     href: "https://github.com/JSisques/portfolio/blob/main/docs/adr/0004-astro-as-web-framework.md"
-  - label: "The CV comes from the content: ADR-0029"
+  - label: "Why the CV comes from the content"
     href: "https://github.com/JSisques/portfolio/blob/main/docs/adr/0029-cv-generated-from-site-content.md"
-  - label: "Rules for agents: ADR-0030"
+  - label: "How the agents work"
     href: "https://github.com/JSisques/portfolio/blob/main/docs/adr/0030-agent-instructions-and-workflow-docs.md"
 ---
 

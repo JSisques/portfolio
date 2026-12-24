@@ -1,6 +1,6 @@
 # 39. Color bands, subtle motion, full width, and contact icons
 
-- Status: Accepted
+- Status: Superseded by ADR-0042
 - Date: 2026-11-29
 
 ## Context

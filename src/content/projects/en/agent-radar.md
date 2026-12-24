@@ -5,11 +5,11 @@ visibility: both
 repository: "JSisques/agent-radar"
 title: "opencode-agent-radar"
 summary: "OpenCode TUI plugin that shows what every subagent is doing: current tool, elapsed time, context, tokens and cost."
-story: "I work with an orchestrator agent that delegates to subagents, and when I launched several at once I only knew they were working. I built it to see one line per subagent in the sidebar and a panel with the details of the session, and to learn how OpenCode works inside. It is open source and published on npm."
+story: "An OpenCode plugin that shows live what each subagent is doing, how long it takes and how much it costs."
 notes:
-  - label: "One row per launch: ADR-0002"
+  - label: "Why each launch gets its own row"
     href: "https://github.com/JSisques/agent-radar/blob/main/apps/docs/src/content/docs/adr/0002-one-row-per-launch.md"
-  - label: "Aggregation rules: ADR-0003"
+  - label: "How I aggregate the data"
     href: "https://github.com/JSisques/agent-radar/blob/main/apps/docs/src/content/docs/adr/0003-aggregation-rules.md"
 ---
 
