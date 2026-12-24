@@ -53,7 +53,6 @@ Archivo for headings, header, footer, and buttons. Source Serif 4 for body text.
 | --- | --- |
 | `--font-display` | `"Archivo Variable", ui-sans-serif, system-ui, sans-serif` |
 | `--font-serif` | `"Source Serif 4 Variable", ui-serif, Georgia, serif` |
-| `--font-cv` | `"Source Sans 3 Variable", ui-sans-serif, system-ui, sans-serif` |
 | `--text-copy` | `1.1875rem` |
 | `--text-meta` | `1.0625rem` |
 | `--text-wordmark` | `1.375rem` |
