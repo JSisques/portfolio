@@ -39,15 +39,17 @@ Branch: `docs/architecture-docs`, based on `main` e14abf5. Delivery: one pull re
 
 ## Tasks
 
-| ID  | Specs      | Title                                                                                     | Route              | Status  | Commit |
-| --- | ---------- | ----------------------------------------------------------------------------------------- | ------------------ | ------- | ------ |
-| T1  | S3, S5, S6 | ADR-0048, `AGENTS.md` rule, front matter on the ADRs and the existing documents           | inline             | pending |        |
-| T2  | S2, S4, S7 | `docs/architecture/`, `docs/security/`, `docs/operations/`                                | delegated (writer) | pending |        |
-| T3  | S2, S7     | `docs/features/`                                                                          | delegated (writer) | pending |        |
-| T4  | S1, S2, S7 | `docs/glossary.md`, `docs/README.md`, link from `README.md`, `docs-check`, final readback | inline             | pending |        |
+| ID  | Specs      | Title                                                                                     | Route              | Status | Commit  |
+| --- | ---------- | ----------------------------------------------------------------------------------------- | ------------------ | ------ | ------- |
+| T1  | S3, S5, S6 | ADR-0048, `AGENTS.md` rule, front matter on the ADRs and the existing documents           | inline             | done   | 69ca660 |
+| T2  | S2, S4, S7 | `docs/architecture/`, `docs/security/`, `docs/operations/`                                | delegated (writer) | done   | see L2  |
+| T3  | S2, S7     | `docs/features/`                                                                          | delegated (writer) | done   | see L2  |
+| T4  | S1, S2, S7 | `docs/glossary.md`, `docs/README.md`, link from `README.md`, `docs-check`, final readback | inline             | done   | see L2  |
 
 Risk: none (documentation only).
 
 ## Log
 
 - **L1** Owner: "init" (with the `architecture-docs` skill). The plan was presented and the owner chose: "Full plan (Recommended)", "Publish gaps openly (Recommended)", "Add front matter only", "Yes, as Accepted (Recommended)".
+- **L2** T2 to T4 are the commits after `69ca660`, one per area: features, then architecture, security and operations, then glossary and index. The parent read every document against the code. All 16 Mermaid diagrams parse with `mermaid.parse`; `docs-check` reports no finding.
+- **L3** Finding outside the plan: the container's request listener parses the path outside its error handling, so a path that cannot be parsed stops the process. The parent reproduced it against `src/server/listener.ts`. Not fixed (S8); the owner decides.
