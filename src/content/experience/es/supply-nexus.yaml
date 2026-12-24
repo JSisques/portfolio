@@ -6,6 +6,8 @@ order: 4
 role: "Programador junior"
 company: "Supply Nexus"
 period: "nov. 2021 – oct. 2023"
+# Home page (ADR-0029): the lists below are what the CV prints.
+siteText: "Desarrollé extensiones en C# y JavaScript, procedimientos en PL/SQL e interfaces en React."
 responsibilities:
   - "Desarrollé extensiones en C# y JavaScript y procedimientos en PL/SQL, y resolví incidencias técnicas con SQL."
   - "Di soporte técnico relacionado con logística."

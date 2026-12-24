@@ -15,53 +15,29 @@ const { locale, project } = Astro.props;
 
 const formatUpdated = (iso: string) =>
   new Intl.DateTimeFormat(locale, {
-    dateStyle: "long",
+    day: "numeric",
+    month: "short",
+    year: "numeric",
     timeZone: "UTC",
   }).format(new Date(iso));
+
+const { language, stars, updatedAt, url, homepage } = project.github;
 ---
 
-<dl class="mt-6 flex flex-wrap gap-x-6 gap-y-1 text-sm">
-  {
-    project.github.language !== null && (
-      <div class="flex gap-1.5">
-        <dt class="font-semibold text-heading">
-          {t(locale, "projectLanguage")}
-        </dt>
-        <dd>{project.github.language}</dd>
-      </div>
-    )
+<p class="mt-3.5 text-meta text-mute first-letter:uppercase">
+  {language && `${language}, `}{t(locale, "projectUpdated")}{" "}
+  <time datetime={updatedAt}>{formatUpdated(updatedAt)}</time>{
+    stars > 0 && `, ${t(locale, "projectStars")}: ${stars}`
   }
-  {
-    project.github.stars > 0 && (
-      <div class="flex gap-1.5">
-        <dt class="font-semibold text-heading">{t(locale, "projectStars")}</dt>
-        <dd>{project.github.stars}</dd>
-      </div>
-    )
-  }
-  <div class="flex gap-1.5">
-    <dt class="font-semibold text-heading">{t(locale, "projectUpdated")}</dt>
-    <dd>
-      <time datetime={project.github.updatedAt}>
-        {formatUpdated(project.github.updatedAt)}
-      </time>
-    </dd>
-  </div>
-</dl>
-<p class="mt-3 flex flex-wrap gap-x-6">
-  <a
-    href={project.github.url}
-    class="inline-flex min-h-11 items-center font-semibold"
-  >
+</p>
+<p class="flex flex-wrap gap-x-6 text-meta">
+  <a href={url} class="inline-flex min-h-11 items-center">
     <span class="sr-only">{project.title}: </span>
     {t(locale, "projectRepositoryLink")}
   </a>
   {
-    project.github.homepage && (
-      <a
-        href={project.github.homepage}
-        class="inline-flex min-h-11 items-center font-semibold"
-      >
+    homepage && (
+      <a href={homepage} class="inline-flex min-h-11 items-center">
         <span class="sr-only">{project.title}: </span>
         {t(locale, "projectHomepageLink")}
       </a>

@@ -32,6 +32,9 @@ export const aboutSchema = z.object({
   ...entryBase,
   // DESIGN.md: one line under the name in the home hero.
   headline: z.string().min(1),
+  // ADR-0029: the two paragraphs of the home page. The CV prints the fields
+  // below.
+  siteText: z.array(z.string().min(1)).length(2),
   summary: z.string().min(1),
   stack: z.string().min(1),
   workingStyle: z.string().min(1),
@@ -43,7 +46,10 @@ export const experienceSchema = z.object({
   order: z.number().int(),
   role: z.string().min(1),
   company: z.string().min(1),
+  // The CV prints it as written; the home page shows only its years.
   period: z.string().min(1),
+  // The one short text of the home page (ADR-0029).
+  siteText: z.string().min(1),
   responsibilities: z.array(z.string().min(1)).min(1),
   impact: z.array(z.string().min(1)).min(1),
 });

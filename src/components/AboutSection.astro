@@ -2,13 +2,11 @@
 import type { About } from "../content/schemas.js";
 import type { Locale } from "../i18n/locales.js";
 import { t } from "../i18n/ui.js";
-import MarginNotes from "./MarginNotes.astro";
 
 // Presentational (L3 in the task doc): the page reads the collection and
 // hands the visible entry in as a prop; no collection access here.
-// DESIGN.md (ADR-0038): the summary reads as a lead statement in the display
-// face; the text spans seven of twelve columns so the margin notes fit
-// beside it.
+// DESIGN.md (ADR-0042): a tinted band with a short heading and the two site
+// paragraphs side by side.
 interface Props {
   locale: Locale;
   about: About;
@@ -20,25 +18,15 @@ const { locale, about } = Astro.props;
 <section
   id="about"
   aria-labelledby="about-heading"
-  class="page-gutter pb-24 lg:grid lg:grid-cols-12 lg:gap-x-12 lg:pb-36"
+  class="bg-band page-gutter py-19 wide:py-27.5"
 >
-  <h2
-    data-reveal
-    id="about-heading"
-    class="text-5xl font-black tracking-tighter sm:text-6xl lg:col-span-12"
-  >
-    {t(locale, "aboutHeading")}
+  <h2 data-reveal id="about-heading" class="text-section">
+    {t(locale, "aboutTitle")}
   </h2>
-  <div data-reveal class="relative mt-8 lg:col-span-7 lg:mt-12">
-    <p
-      class="max-w-3xl font-display text-2xl leading-snug font-semibold tracking-tight text-heading sm:text-3xl"
-    >
-      {about.summary}
-    </p>
-    <div class="mt-8 max-w-2xl space-y-5 text-lg">
-      <p>{about.stack}</p>
-      <p>{about.workingStyle}</p>
-    </div>
-    <MarginNotes notes={about.notes} />
+  <div
+    data-reveal
+    class="mt-9 grid max-w-310 gap-7.5 text-about wide:grid-cols-2 wide:gap-column"
+  >
+    {about.siteText.map((paragraph) => <p>{paragraph}</p>)}
   </div>
 </section>

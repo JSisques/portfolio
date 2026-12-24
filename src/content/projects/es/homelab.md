@@ -5,13 +5,13 @@ visibility: both
 repository: "JSisques/homelab"
 title: "homelab"
 summary: "Infraestructura como código para mi homelab: un servidor Proxmox que se reconstruye entero desde un único repositorio."
-story: "El repositorio y un archivo de secretos bastan para levantarlo todo con Proxmox, OpenTofu, Ansible y Docker Compose, sin Kubernetes. Cada versión publicada la aplica un agente dentro de la red local, así que nada entra desde internet para desplegar."
+story: "Mi servidor de casa, definido en código. Puedo reconstruirlo entero con el repositorio y un archivo de secretos."
 notes:
-  - label: "Un único camino de despliegue: ADR-0001"
+  - label: "Por qué hay un solo camino de despliegue"
     href: "https://github.com/JSisques/homelab/blob/main/docs/decisions/0001-single-deployment-path.md"
-  - label: "Despliegue por pull: ADR-0004"
+  - label: "Por qué se despliega desde dentro de casa"
     href: "https://github.com/JSisques/homelab/blob/main/docs/decisions/0004-pull-based-deployment.md"
-  - label: "Gestión de secretos: ADR-0006"
+  - label: "Cómo gestiono los secretos"
     href: "https://github.com/JSisques/homelab/blob/main/docs/decisions/0006-secrets-management.md"
 ---
 

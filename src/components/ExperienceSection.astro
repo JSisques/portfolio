@@ -2,13 +2,9 @@
 import type { Experience } from "../content/schemas.js";
 import type { Locale } from "../i18n/locales.js";
 import { t } from "../i18n/ui.js";
-import MarginNotes from "./MarginNotes.astro";
 
-// DESIGN.md (ADR-0038): the experience is a timeline beside a sticky
-// heading: a rule along the roles with a marker per role, the period first
-// so the chronology reads at a glance. The timeline spans five of twelve
-// columns so the margin notes fit beside it. ADR-0039: it sits on the ink
-// band.
+// DESIGN.md (ADR-0042): plain rows with the years, the company and role, and
+// one short text. The exact months and the full detail are in the CV.
 interface Props {
   locale: Locale;
   entries: Experience[];
@@ -16,6 +12,14 @@ interface Props {
 
 const { locale, entries } = Astro.props;
 const roles = [...entries].sort((a, b) => a.order - b.order);
+
+// "ago. 2025 – actualidad" reads "2025 – hoy": a range that ends without a
+// year is ongoing.
+const years = (period: string) => {
+  const [from, to] = period.split("–").map((part) => /\d{4}/.exec(part)?.[0]);
+  if (!period.includes("–") || from === to) return from;
+  return `${from} – ${to ?? t(locale, "experiencePresent")}`;
+};
 ---
 
 {
@@ -23,47 +27,25 @@ const roles = [...entries].sort((a, b) => a.order - b.order);
     <section
       id="experience"
       aria-labelledby="experience-heading"
-      data-band="ink"
-      class="page-gutter py-24 lg:grid lg:grid-cols-12 lg:gap-x-12 lg:py-36"
+      class="page-gutter py-19 wide:py-30"
     >
-      <h2
-        data-reveal
-        id="experience-heading"
-        class="text-5xl font-black tracking-tighter sm:text-6xl lg:sticky lg:top-8 lg:col-span-4 lg:self-start"
-      >
+      <h2 data-reveal id="experience-heading" class="text-section">
         {t(locale, "experienceHeading")}
       </h2>
-      <ol class="mt-10 border-l-2 border-rule lg:col-span-5 lg:mt-3">
+      <ol class="mt-11 border-b border-line">
         {roles.map((entry) => (
-          <li data-reveal class="relative pb-14 pl-8 last:pb-0">
-            <span
-              aria-hidden="true"
-              class="absolute top-1.5 -left-1.5 size-2.5 rounded-full bg-heading ring-4 ring-background"
-            />
-            <p class="text-sm font-semibold tabular-nums">{entry.period}</p>
-            <h3 class="mt-1 text-3xl font-extrabold tracking-tight">
-              {entry.role}
-            </h3>
-            <p class="mt-1 text-lg">{entry.company}</p>
-            <div class="relative">
-              <h4 class="mt-6 font-sans text-sm font-semibold">
-                {t(locale, "responsibilitiesHeading")}
-              </h4>
-              <ul class="mt-2 list-disc space-y-1 pl-5">
-                {entry.responsibilities.map((item) => (
-                  <li>{item}</li>
-                ))}
-              </ul>
-              <h4 class="mt-6 font-sans text-sm font-semibold">
-                {t(locale, "impactHeading")}
-              </h4>
-              <ul class="mt-2 list-disc space-y-1 pl-5">
-                {entry.impact.map((item) => (
-                  <li>{item}</li>
-                ))}
-              </ul>
-              <MarginNotes notes={entry.notes} />
+          <li
+            data-reveal
+            class="grid gap-2 border-t border-line py-8 wide:grid-cols-12 wide:gap-column"
+          >
+            <p class="font-display text-2xl font-bold tracking-tight tabular-nums wide:col-span-3">
+              {years(entry.period)}
+            </p>
+            <div class="wide:col-span-3">
+              <h3 class="text-2xl tracking-tight">{entry.company}</h3>
+              <p class="mt-1.5 text-mute">{entry.role}</p>
             </div>
+            <p class="wide:col-span-6">{entry.siteText}</p>
           </li>
         ))}
       </ol>

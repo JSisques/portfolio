@@ -30,15 +30,14 @@ for (const locale of LOCALES) {
       ).toBeVisible();
     });
 
-    test("margin notes link to files that exist in this repository", async ({
+    test("decision links point to files that exist in this repository", async ({
       page,
     }) => {
       await page.goto(`/${locale}/`);
-      const hrefs = await page
-        .locator("[data-margin-notes] a")
-        .evaluateAll((links) =>
-          links.map((link) => link.getAttribute("href") ?? ""),
-        );
+      const links = page.locator("[data-margin-notes] a");
+      const hrefs = await links.evaluateAll((elements) =>
+        elements.map((link) => link.getAttribute("href") ?? ""),
+      );
       expect(hrefs.length).toBeGreaterThan(0);
       for (const href of hrefs) {
         expect(href).toMatch(/^https:\/\//);
@@ -46,40 +45,34 @@ for (const locale of LOCALES) {
           expect(existsSync(href.slice(REPO_BLOB.length))).toBe(true);
         }
       }
+      // S11: they read as sentences, without ADR numbers.
+      for (const label of await links.allTextContents()) {
+        expect(label).not.toMatch(/ADR|\d{4}/);
+      }
     });
 
-    test("margin notes sit inline below the text on mobile", async ({
+    test("project page notes sit inline below the text on mobile", async ({
       page,
     }) => {
       await page.setViewportSize(MOBILE_VIEWPORT);
-      await page.goto(`/${locale}/`);
-      const notes = page.locator("section#about [data-margin-notes]");
-      const text = page.locator("section#about p").first();
-      const noteBox = await box(notes);
-      const textBox = await box(text);
-      expect(noteBox.y).toBeGreaterThan(textBox.y);
+      await page.goto(`/${locale}/projects/homelab/`);
+      const noteBox = await box(page.locator("[data-margin-notes]"));
+      const textBox = await box(page.locator(".project-body"));
+      expect(noteBox.y).toBeGreaterThanOrEqual(textBox.y + textBox.height);
       expect(noteBox.x + noteBox.width).toBeLessThanOrEqual(
         MOBILE_VIEWPORT.width,
       );
-      const scrollWidth = await page.evaluate(
-        () => document.documentElement.scrollWidth,
-      );
-      expect(scrollWidth).toBeLessThanOrEqual(MOBILE_VIEWPORT.width);
     });
 
-    test("margin notes sit in the margin beside the text on desktop", async ({
+    test("project page notes sit in the margin on desktop", async ({
       page,
     }) => {
       await page.setViewportSize(DESKTOP_VIEWPORT);
-      await page.goto(`/${locale}/`);
-      const noteBox = await box(
-        page.locator("section#about [data-margin-notes]"),
-      );
-      const textBox = await box(page.locator("section#about p").first());
-      // Beside the text, not below it: right of the text column, starting
-      // at the height of the block it annotates.
+      await page.goto(`/${locale}/projects/homelab/`);
+      const noteBox = await box(page.locator("[data-margin-notes]"));
+      const textBox = await box(page.locator(".project-body"));
       expect(noteBox.x).toBeGreaterThanOrEqual(textBox.x + textBox.width);
-      expect(noteBox.y).toBeLessThanOrEqual(textBox.y + textBox.height);
+      expect(noteBox.y).toBeLessThan(textBox.y + textBox.height);
       expect(noteBox.x + noteBox.width).toBeLessThanOrEqual(
         DESKTOP_VIEWPORT.width,
       );

@@ -1,28 +1,34 @@
 ---
 import type { MarginNote } from "../content/schemas.js";
 
-// DESIGN.md identity motif. Place it inside a `relative` block next to the
-// text it annotates: inline in the text flow on small screens, in the right
-// margin from the `xl` breakpoint, where the page leaves room for it.
+// DESIGN.md identity motif: links to the decisions behind a project. On a
+// detail page, place it inside a `relative` block next to the text it
+// annotates: inline on small screens, in the right margin from the `xl`
+// breakpoint. `inline` closes a column of the home page instead.
 interface Props {
   notes: MarginNote[];
+  inline?: boolean;
 }
 
-const { notes } = Astro.props;
+const { notes, inline = false } = Astro.props;
 ---
 
 {
   notes.length > 0 && (
     <aside
       data-margin-notes
-      class="mt-4 border-l-2 border-accent pl-3 xl:absolute xl:top-0 xl:left-full xl:mt-0 xl:ml-10 xl:w-56"
+      class:list={
+        inline
+          ? "mt-auto pt-2"
+          : "mt-4 border-l-2 border-accent pl-3 xl:absolute xl:top-0 xl:left-full xl:mt-0 xl:ml-10 xl:w-56"
+      }
     >
       <ul>
         {notes.map((note) => (
           <li>
             <a
               href={note.href}
-              class="inline-flex min-h-11 items-center text-sm leading-snug font-semibold text-accent underline-offset-2 hover:underline focus-visible:underline"
+              class="inline-flex min-h-11 items-center text-meta leading-snug text-accent"
             >
               {note.label}
             </a>

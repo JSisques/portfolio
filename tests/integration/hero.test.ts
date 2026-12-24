@@ -29,7 +29,9 @@ describe("hero", () => {
   it.each(locales)("names the owner in the only h1 (%s)", async (locale) => {
     const html = await render({ locale, headline: "Headline" });
     expect(html.match(/<h1\b/g)).toHaveLength(1);
-    expect(html).toMatch(/<h1\b[^>]*>\s*Javier Plaza Sisqués\s*<\/h1>/);
+    expect(html).toMatch(
+      /<h1\b[^>]*>\s*Javier\s*<br>\s*Plaza\s*<br>\s*Sisqués\s*<\/h1>/,
+    );
   });
 
   it("shows the headline it is given", async () => {
@@ -58,7 +60,9 @@ describe("hero", () => {
   // shows an explicitly labeled slot, never a generated image.
   it("shows a labeled photo slot and no image without a portrait", async () => {
     const html = await render({ locale: "es", headline: "Headline" });
-    expect(html).toMatch(/data-photo-placeholder[^>]*>[\s\S]*\[FOTO\]/);
+    expect(html).toMatch(
+      /<svg\b[^>]*data-photo-placeholder[^>]*>[\s\S]*\[FOTO\]<\/text>/,
+    );
     expect(html).not.toMatch(/<img\b/);
   });
 

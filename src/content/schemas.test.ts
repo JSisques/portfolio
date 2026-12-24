@@ -20,6 +20,7 @@ const about = {
   summary: "[REAL DATA]",
   stack: "[REAL DATA]",
   workingStyle: "[REAL DATA]",
+  siteText: ["[REAL DATA]", "[REAL DATA]"],
 };
 
 const experience = {
@@ -31,6 +32,7 @@ const experience = {
   period: "[REAL DATA]",
   responsibilities: ["[REAL DATA]"],
   impact: ["[REAL DATA]"],
+  siteText: "[REAL DATA]",
 };
 
 describe("visibility", () => {
@@ -58,6 +60,24 @@ describe("about", () => {
     const withoutHeadline: Partial<typeof about> = { ...about };
     delete withoutHeadline.headline;
     expect(aboutSchema.safeParse(withoutHeadline).success).toBe(false);
+  });
+});
+
+// ADR-0029, ADR-0042: the home page has its own short copy; the CV keeps the
+// long fields.
+describe("site copy", () => {
+  it("requires two site paragraphs in about", () => {
+    for (const siteText of [undefined, ["one"], ["a", "b", "c"]]) {
+      expect(aboutSchema.safeParse({ ...about, siteText }).success).toBe(false);
+    }
+  });
+
+  it("requires the short site text of a role", () => {
+    for (const siteText of [undefined, ""]) {
+      expect(
+        experienceSchema.safeParse({ ...experience, siteText }).success,
+      ).toBe(false);
+    }
   });
 });
 

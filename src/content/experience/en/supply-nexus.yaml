@@ -7,6 +7,8 @@ order: 4
 role: "Junior Developer"
 company: "Supply Nexus"
 period: "Nov 2021 – Oct 2023"
+# Home page (ADR-0029): the lists below are what the CV prints.
+siteText: "I built C# and JavaScript extensions, PL/SQL procedures and React interfaces."
 responsibilities:
   - "Built extensions in C# and JavaScript and PL/SQL procedures, and solved technical issues with SQL."
   - "Provided technical support related to logistics."

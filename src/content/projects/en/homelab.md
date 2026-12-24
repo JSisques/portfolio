@@ -5,13 +5,13 @@ visibility: both
 repository: "JSisques/homelab"
 title: "homelab"
 summary: "Infrastructure as code for my homelab: one Proxmox server, rebuilt entirely from a single repository."
-story: "The repository and one secrets file are enough to rebuild everything with Proxmox, OpenTofu, Ansible and Docker Compose, without Kubernetes. Every release is applied by an agent inside the local network, so nothing enters from the internet to deploy."
+story: "My home server, defined in code. I can rebuild all of it from the repository and one secrets file."
 notes:
-  - label: "One deployment path: ADR-0001"
+  - label: "Why there is only one way to deploy"
     href: "https://github.com/JSisques/homelab/blob/main/docs/decisions/0001-single-deployment-path.md"
-  - label: "Pull-based deployment: ADR-0004"
+  - label: "Why it deploys from inside my home"
     href: "https://github.com/JSisques/homelab/blob/main/docs/decisions/0004-pull-based-deployment.md"
-  - label: "Secrets management: ADR-0006"
+  - label: "How I manage secrets"
     href: "https://github.com/JSisques/homelab/blob/main/docs/decisions/0006-secrets-management.md"
 ---
 

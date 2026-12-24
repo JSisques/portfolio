@@ -5,6 +5,8 @@ order: 2
 role: "Full Stack Engineer"
 company: "Enso"
 period: "dic. 2024 – ago. 2025"
+# Home page (ADR-0029): the lists below are what the CV prints.
+siteText: "Desarrollé la web de una startup que recomienda productos con IA según los intereses de cada persona."
 responsibilities:
   - "Startup de recomendación de productos con LLMs: construí el frontend con Next.js y TypeScript y mantuve el backend en NestJS."
   - "Ajusté los prompts de los modelos de lenguaje que generan las recomendaciones."

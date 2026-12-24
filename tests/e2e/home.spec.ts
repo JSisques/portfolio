@@ -1,6 +1,7 @@
 import { type Page } from "@playwright/test";
 import { test, expect } from "./test-base.js";
 import AxeBuilder from "@axe-core/playwright";
+import { t } from "../../src/i18n/ui.js";
 
 // ADR-0016, ADR-0023: e2e tests - run against the built site and
 // check accessibility with axe-core WCAG tags.
@@ -36,6 +37,13 @@ test.describe("home page", () => {
             "data-theme",
             scheme,
           );
+          await expectNoAxeViolations(page);
+        });
+
+        test(`${locale} project page passes accessibility audit in ${scheme} theme`, async ({
+          page,
+        }) => {
+          await page.goto(`/${locale}/projects/homelab/`);
           await expectNoAxeViolations(page);
         });
       }
@@ -79,14 +87,49 @@ test.describe("home page", () => {
     });
   }
 
-  test("has no horizontal overflow at 320px", async ({ page }) => {
-    await page.setViewportSize(MOBILE_VIEWPORT);
+  for (const path of ["/es/", "/en/", "/es/projects/homelab/"]) {
+    test(`${path} has no horizontal overflow at 320px`, async ({ page }) => {
+      await page.setViewportSize(MOBILE_VIEWPORT);
+      await page.goto(path);
+      const scrollWidth = await page.evaluate(
+        () => document.documentElement.scrollWidth,
+      );
+      expect(scrollWidth).toBeLessThanOrEqual(MOBILE_VIEWPORT.width);
+    });
+  }
+
+  // S5: both hero buttons share one row at every width.
+  for (const locale of ["es", "en"] as const) {
+    for (const width of [320, 390, 768, 1440]) {
+      test(`${locale} hero buttons share one row at ${width}px`, async ({
+        page,
+      }) => {
+        await page.setViewportSize({ width, height: 900 });
+        await page.goto(`/${locale}/`);
+        const boxes = [];
+        for (const name of [t(locale, "heroContact"), t(locale, "heroCv")]) {
+          const link = page.getByRole("link", { name, exact: true });
+          boxes.push((await link.boundingBox())!);
+        }
+        const [first, second] = boxes as [(typeof boxes)[0], (typeof boxes)[0]];
+        expect(second.y).toBe(first.y);
+        expect(second.x).toBeGreaterThan(first.x + first.width);
+        expect(second.x + second.width).toBeLessThanOrEqual(width);
+      });
+    }
+  }
+
+  // The header links follow the order of the sections.
+  test("lists the sections in page order", async ({ page }) => {
     await page.goto("/es/");
-    const scrollWidth = await page.evaluate(
-      () => document.documentElement.scrollWidth,
-    );
-    const innerWidth = await page.evaluate(() => window.innerWidth);
-    expect(scrollWidth).toBeLessThanOrEqual(innerWidth);
+    const ids = await page
+      .locator("main section")
+      .evaluateAll((sections) => sections.map((section) => `#${section.id}`));
+    expect(ids).toEqual(["#about", "#projects", "#experience", "#contact"]);
+    const hrefs = await page
+      .locator("header nav a")
+      .evaluateAll((links) => links.map((a) => a.getAttribute("href")));
+    expect(hrefs).toEqual(ids);
   });
 
   test("header interactive elements are at least 44px tap targets", async ({

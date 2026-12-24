@@ -67,8 +67,7 @@ describe("projects section", () => {
           `<h2\\b[^>]*id="projects-heading"[^>]*>${t(locale, "projectsHeading")}</h2>`,
         ),
       );
-      expect(html).toContain(t(locale, "projectStoryHeading"));
-      expect(html).toContain(t(locale, "projectLanguage"));
+      expect(html).toContain(t(locale, "projectsLead"));
       expect(html).toContain(t(locale, "projectStars"));
       expect(html).toContain(t(locale, "projectUpdated"));
       expect(html).toContain(t(locale, "projectRepositoryLink"));
@@ -96,7 +95,6 @@ describe("projects section", () => {
     const html = await render({ locale: "es", projects: [project] });
     for (const text of [
       project.title,
-      project.summary,
       project.story,
       project.github.language,
       `<time datetime="${project.github.updatedAt}">`,
@@ -105,7 +103,9 @@ describe("projects section", () => {
     ]) {
       expect(html).toContain(text);
     }
-    expect(html).toContain(`<dd>${project.github.stars}</dd>`);
+    expect(html).toContain(`estrellas: ${project.github.stars}`);
+    // S7: the home shows the story; the summary is for the CV and the page.
+    expect(html).not.toContain(project.summary);
   });
 
   it.each(locales)(
@@ -113,7 +113,9 @@ describe("projects section", () => {
     async (locale) => {
       const updatedAt = "2026-11-01T10:00:00Z";
       const expected = new Intl.DateTimeFormat(locale, {
-        dateStyle: "long",
+        day: "numeric",
+        month: "short",
+        year: "numeric",
         timeZone: "UTC",
       }).format(new Date(updatedAt));
       const html = await render({
@@ -126,16 +128,14 @@ describe("projects section", () => {
     },
   );
 
-  it.each(locales)(
-    "omits the language row when GitHub detects none in %s",
-    async (locale) => {
-      const html = await render({
-        locale,
-        projects: [project({ github: github({ language: null }) })],
-      });
-      expect(html).not.toContain(t(locale, "projectLanguage"));
-    },
-  );
+  it("names no language when GitHub detects none", async () => {
+    const html = await render({
+      locale: "es",
+      projects: [project({ github: github({ language: null }) })],
+    });
+    expect(html).not.toContain("TypeScript");
+    expect(html).toContain(t("es", "projectUpdated"));
+  });
 
   it.each(locales)(
     "omits the stars when the repository has none in %s",
@@ -145,7 +145,6 @@ describe("projects section", () => {
         projects: [project({ github: github({ stars: 0 }) })],
       });
       expect(html).not.toContain(t(locale, "projectStars"));
-      expect(html).not.toContain("<dd>0</dd>");
     },
   );
 

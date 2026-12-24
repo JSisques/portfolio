@@ -75,7 +75,7 @@ describe("project detail", () => {
     const html = await render({ locale: "en", project: p });
     for (const text of [
       p.github.language as string,
-      `<dd>${p.github.stars}</dd>`,
+      `stars: ${p.github.stars}`,
       `<time datetime="${p.github.updatedAt}">`,
       `href="${p.github.url}"`,
       `href="${p.github.homepage}"`,

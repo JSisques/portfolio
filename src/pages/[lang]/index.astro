@@ -61,16 +61,16 @@ const images = projectImages(featuredRepositories);
 const sections = [
   { id: "about", label: t(locale, "aboutHeading"), shown: about !== undefined },
   {
-    id: "experience",
-    label: t(locale, "experienceHeading"),
-    shown: experience.length > 0,
-  },
-  {
     id: "projects",
     label: t(locale, "projectsHeading"),
     shown: projects.length > 0,
   },
-  { id: "contact", label: t(locale, "contactHeading"), shown: true },
+  {
+    id: "experience",
+    label: t(locale, "experienceHeading"),
+    shown: experience.length > 0,
+  },
+  { id: "contact", label: t(locale, "navContact"), shown: true },
 ]
   .filter((section) => section.shown)
   .map(({ id, label }) => ({ id, label }));
@@ -82,11 +82,9 @@ const sections = [
   locale={locale}
   sections={sections}
 >
-  <div class="page-gutter pt-6 pb-24 lg:pb-36">
-    <Hero locale={locale} headline={about?.headline} photo={portrait} />
-  </div>
+  <Hero locale={locale} headline={about?.headline} photo={portrait} />
   {about && <AboutSection locale={locale} about={about} />}
-  <ExperienceSection locale={locale} entries={experience} />
   <ProjectsSection locale={locale} projects={projects} images={images} />
+  <ExperienceSection locale={locale} entries={experience} />
   <ContactSection locale={locale} />
 </BaseLayout>

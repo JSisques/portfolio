@@ -33,6 +33,7 @@ const about: About = {
   summary: "Shared summary",
   stack: "Shared stack",
   workingStyle: "Shared working style",
+  siteText: ["Site only paragraph", "Site only closing"],
 };
 
 const experience: Experience = {
@@ -45,6 +46,7 @@ const experience: Experience = {
   period: "2024",
   responsibilities: ["Shared responsibility"],
   impact: ["Shared impact"],
+  siteText: "Site only role text",
 };
 
 const project: ProjectNarrative = {
@@ -92,6 +94,19 @@ describe("CV document", () => {
     expect(html).toContain("Shared impact");
     expect(html).toContain("Shared project summary");
     expect(html).toContain('href="https://github.com/JSisques/portfolio"');
+  });
+
+  // ADR-0029: the short copy of the home page never reaches the CV.
+  it("prints none of the site-only copy", async () => {
+    const html = await render({
+      locale: "es",
+      about,
+      experience: [experience],
+      projects: [],
+      education: [],
+    });
+    expect(html).not.toContain("Site only");
+    expect(html).not.toContain(about.headline);
   });
 
   it("renders the CV-only entries", async () => {

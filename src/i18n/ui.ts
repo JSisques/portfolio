@@ -15,19 +15,20 @@ interface UiStrings {
   sourceCode: string;
   decisionRecords: string;
   contactIntro: string;
-  contactEmailLink: string;
   aboutHeading: string;
+  aboutTitle: string;
   experienceHeading: string;
+  experiencePresent: string;
   responsibilitiesHeading: string;
   impactHeading: string;
   projectsHeading: string;
-  projectStoryHeading: string;
-  projectLanguage: string;
+  projectsLead: string;
   projectStars: string;
   projectUpdated: string;
   projectRepositoryLink: string;
   projectHomepageLink: string;
   projectBackLink: string;
+  navContact: string;
   contactHeading: string;
   contactName: string;
   contactEmail: string;
@@ -58,21 +59,22 @@ const es: UiStrings = {
   heroCv: "Descargar CV (PDF)",
   sourceCode: "Código fuente de esta web",
   decisionRecords: "Decisiones documentadas (ADR)",
-  contactIntro: "Escríbeme directamente o usa el formulario.",
-  contactEmailLink: "Correo: hello@jsisques.net",
+  contactIntro: "Por correo, por LinkedIn o con este formulario.",
   aboutHeading: "Sobre mí",
+  aboutTitle: "La IA escribe código, yo diseño el sistema",
   experienceHeading: "Experiencia",
+  experiencePresent: "hoy",
   responsibilitiesHeading: "Responsabilidades",
   impactHeading: "Impacto",
   projectsHeading: "Proyectos",
-  projectStoryHeading: "Cómo se construyó",
-  projectLanguage: "Lenguaje",
-  projectStars: "Estrellas",
-  projectUpdated: "Última actualización",
+  projectsLead: "Lo que construyo fuera del trabajo.",
+  projectStars: "estrellas",
+  projectUpdated: "actualizado el",
   projectRepositoryLink: "Repositorio",
   projectHomepageLink: "Sitio web",
   projectBackLink: "Todos los proyectos",
-  contactHeading: "Contacto",
+  navContact: "Contacto",
+  contactHeading: "Escríbeme",
   contactName: "Nombre",
   contactEmail: "Correo electrónico",
   contactMessage: "Mensaje",
@@ -105,21 +107,22 @@ const en: UiStrings = {
   heroCv: "Download CV (PDF)",
   sourceCode: "Source code of this site",
   decisionRecords: "Documented decisions (ADRs)",
-  contactIntro: "Write to me directly or use the form.",
-  contactEmailLink: "Email: hello@jsisques.net",
+  contactIntro: "By email, on LinkedIn or with this form.",
   aboutHeading: "About me",
+  aboutTitle: "AI writes code, I design the system",
   experienceHeading: "Experience",
+  experiencePresent: "today",
   responsibilitiesHeading: "Responsibilities",
   impactHeading: "Impact",
   projectsHeading: "Projects",
-  projectStoryHeading: "How it was built",
-  projectLanguage: "Language",
-  projectStars: "Stars",
-  projectUpdated: "Last update",
+  projectsLead: "What I build outside work.",
+  projectStars: "stars",
+  projectUpdated: "updated",
   projectRepositoryLink: "Repository",
   projectHomepageLink: "Website",
   projectBackLink: "All projects",
-  contactHeading: "Contact",
+  navContact: "Contact",
+  contactHeading: "Write to me",
   contactName: "Name",
   contactEmail: "Email address",
   contactMessage: "Message",

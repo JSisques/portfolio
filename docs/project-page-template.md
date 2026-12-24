@@ -4,17 +4,17 @@ Every featured project has a detail page (ADR-0041). Its text lives in `src/cont
 
 ## Frontmatter
 
-The fields shared with the home row and the CV (ADR-0029):
+The fields of the home column and the CV (ADR-0029):
 
 ```yaml
 locale: es # or en
 visibility: both # site, cv, or both
 repository: "JSisques/<slug>"
 title: "Display name"
-summary: "One sentence: what it is."
-story: "One short paragraph for the home row: why and how it was built."
-notes: # optional margin notes, absolute https links only
-  - label: "Why X: ADR-0001"
+summary: "One sentence: what it is. Shown on the detail page and the CV."
+story: "One or two short sentences for the home column."
+notes: # optional decision links, absolute https links only
+  - label: "Why I chose X" # a sentence, without ADR numbers (ADR-0042)
     href: "https://github.com/JSisques/<slug>/blob/main/docs/adr/0001-x.md"
 ```
 

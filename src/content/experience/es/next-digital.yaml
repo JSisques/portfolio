@@ -5,6 +5,8 @@ order: 1
 role: "Ingeniero de software"
 company: "NEXT DIGITAL"
 period: "ago. 2025 – actualidad"
+# Home page (ADR-0029): the lists below are what the CV prints.
+siteText: "Desarrollo una plataforma de operaciones para aeropuertos. He hecho el módulo que procesa la información de carga de los vuelos de salida y el sistema con el que el personal de handling gestiona cientos de movimientos de aviones al día."
 responsibilities:
   - "Desarrollo para un cliente del sector aeronáutico una plataforma de operaciones que usan varios aeropuertos españoles, con TypeScript, NestJS, GraphQL, MikroORM, PostgreSQL, BullMQ, React y AWS."
   - "Diseño los módulos con DDD y CQRS sobre una arquitectura orientada a eventos, y expongo sus datos con resolvers de GraphQL."
